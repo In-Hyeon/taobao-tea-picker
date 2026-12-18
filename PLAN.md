@@ -170,6 +170,14 @@ TypeScript 코드를 Dart로 다시 짜야 하고, 앱스토어 비용·심사�
 | Apple Design (커뮤니티, lifefarmer) | 미설치 | **모바일 사용성 검토 전용**: 누르기 영역, 안전 영역, 글자 크기, 대비 | 애플처럼 보이게 바꾸는 용도로 쓰지 않는다. 웹 페이지라 안드로이드에서 어색해지고, SF 글꼴은 웹에 못 쓴다. 설치 전 스킬 내용을 읽어 본다 |
 | Superpowers (Jesse Vincent, v7.1) | 미설치 | 계획 → 서브에이전트 구현 → 리뷰 → 브랜치 마무리를 정해진 절차로 연습 | 아래 "Superpowers 시험 방법"을 따른다 |
 | Design (Anthropic) | 미설치, 선택 | 접근성 검토, 디자인 비평, UX 문구 | Figma·Slack 등 딸린 연결은 쓰지 않는다 |
+| Impeccable (Paul Bakaus, `pbakaus/impeccable`) | 미설치, **`frontend-design` 교체 후보** | 이미 있는 화면 비평·점검·다듬기 (`/critique`, `/audit`, 다듬기 등 명령 약 20개) | 아래 "Impeccable 교체 기준"을 따른다 |
+
+**Impeccable 교체 기준**
+- 바꾸는 시점: 모바일 확장 때 `frontend-design`으로 다듬어 봤는데 비평·점검이 부족하다고 느껴질 때만. 그 전에는 바꾸지 않는다 (공식·설치됨·스크립트 없음인 `frontend-design`이 기본).
+- 둘은 같은 계열이라 **동시에 켜지 않는다.** 바꿀 때 `frontend-design`을 끄고 Impeccable 하나만 둔다.
+- Anthropic 디렉터리에 없는 커뮤니티 스킬이라 공식 저장소나 impeccable.style 기준으로 설치한다. 검색되는 사본·복제본은 쓰지 않는다.
+- 세션마다 맥락 스크립트를, 새 프로젝트면 색상 스크립트를 실행하므로 설치 전에 스크립트 내용을 읽는다.
+- 참고로 검토한 Taste(`Leonxlnx/taste-skill`)는 쓰지 않는다. 랜딩 페이지·애니메이션(GSAP) 지향이라 목록 페이지와 "런타임 라이브러리 없음" 규칙에 맞지 않는다.
 
 **Superpowers 시험 방법**
 - 이 프로젝트에만 적용되게 **프로젝트 범위로 설치**한다 (CLI `--scope project` 옵션은 설치 전에 확인). 세션 시작 훅이 있어 사용자 범위로 깔면 모든 프로젝트에 적용된다.
