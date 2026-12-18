@@ -1,1 +1,42 @@
-[]
+[
+  {
+    "id": "580656059688",
+    "url": "https://detail.tmall.com/item.htm?id=580656059688",
+    "type": "보이차 숙차",
+    "brand": "下关沱茶",
+    "shop": "下关沱茶旗舰店",
+    "title_zh": "【4盒】下关沱茶 圆盒销法沱 普洱熟茶 焦糖香400g 2025年销法沱",
+    "summary_ko": "100g 퉈차 네 통 묶음. 캐러멜 같은 단맛이 나고 값이 싸서 매일 마시는 숙차로 많이 산다.",
+    "sku": "4盒圆盒销法沱",
+    "price_cny": 164,
+    "weight_g": 400,
+    "checks": { "tmall": true, "flagship": true, "laozihao": true, "feiyi": true },
+    "ships_abroad": null,
+    "sales": "已售 4000+",
+    "reviews": 700,
+    "review_pros": "발효 냄새와 잡맛이 없고 대추향과 단맛이 난다. 여러 번 우려도 맛이 남고 포장이 단단하다.",
+    "review_cons": "생산 연도가 최근 것이라 묵은 맛은 적다. 값만큼의 입문용이라는 평도 있다.",
+    "tier": "입문",
+    "checked_at": "2026-12-19"
+  },
+  {
+    "id": "15706809702",
+    "url": "https://detail.tmall.com/item.htm?id=15706809702",
+    "type": "보이차 숙차",
+    "brand": "大益",
+    "shop": "大益茶叶旗舰店",
+    "title_zh": "大益普洱茶经典150g7572标杆熟茶叶云南勐海茶厂自己喝官方旗舰店",
+    "summary_ko": "멍하이차창이 1975년 배합으로 만드는 숙차의 기준 7572. 150g 작은 병차라 숙차를 처음 사 보기에 부담이 적다.",
+    "sku": "【熟茶标杆】7572 / 150.0g 正装【全新上市 2601批次】",
+    "price_cny": 88,
+    "weight_g": 150,
+    "checks": { "tmall": true, "flagship": true, "laozihao": true, "feiyi": true },
+    "ships_abroad": null,
+    "sales": "已售 6万+",
+    "reviews": 8000,
+    "review_pros": "잡맛 없이 깔끔하고 단맛이 적당하다. 여러 번 우려도 색이 유지되고 매일 마시기 무난하다.",
+    "review_cons": "새 배치(2026년)는 묵은 향이 적고 연하다는 평이 있다. 차 송곳 증정이 없고 택배 상자가 찌그러져 왔다는 후기가 있다.",
+    "tier": "고급",
+    "checked_at": "2026-12-19"
+  }
+]
