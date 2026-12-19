@@ -2,13 +2,13 @@ import './style.css';
 import data from '../data/teas.json'; // 예시 데이터: '../data/sample.json'
 import { TEA_TYPES, pricePer100g, type Tea } from './types.ts';
 import { FAMILIES } from './guide.ts';
-import { art } from './art.ts';
 
 // 타오바오에서 온 글(상품명, 상점, 요약, 리뷰 등)은 모두 textContent로만 넣는다.
-// innerHTML에는 guide.ts·art.ts의 상수와 숫자만 들어간다.
+// innerHTML에는 guide.ts의 상수만 들어간다.
 const teas = data as Tea[];
 const $ = (id: string) => document.getElementById(id)!;
 const yuan = (n: number) => '¥' + n.toLocaleString('ko-KR', { maximumFractionDigits: 0 });
+const num = (n: number) => n.toLocaleString('ko-KR');
 const ship = (s: boolean | null) => (s === null ? '상품 페이지에서 확인' : s ? '가능' : '불가');
 
 console.assert(FAMILIES.flatMap((f) => f.types).length === TEA_TYPES.length, 'guide.ts에 빠진 차 종류가 있다');
@@ -16,33 +16,29 @@ console.assert(FAMILIES.flatMap((f) => f.types).length === TEA_TYPES.length, 'gu
 const families = FAMILIES
   .map((f) => ({ ...f, types: f.types.filter((i) => teas.some((t) => t.type === i.type)) }))
   .filter((f) => f.types.length);
-const count = (type: string) => teas.filter((t) => t.type === type).length;
 
-// 7. 차 고르기: 사이드바(휴대폰은 '차 고르기' 목록)
-$('types').innerHTML = families.map((f) => `<li><p class="f">${f.name}</p><ul>${f.types.map((i) =>
-  `<li><a href="#${i.slug}"><i class="dot" style="--k:${i.color}"></i>${i.type}<small>${count(i.type)}</small></a></li>`).join('')}</ul></li>`).join('');
+// 차 고르기: 분류별 목차 (휴대폰은 '차 고르기' 목록)
+$('types').innerHTML = families.map((f) => `<section><h2>${f.name}</h2><ul>${f.types.map((i) =>
+  `<li><a href="#${i.slug}">${i.type}</a></li>`).join('')}</ul></section>`).join('');
 
-// 9. 상품 카드 하나
-const card = (t: Tea, max: number) => {
+// 차림표 한 줄
+const item = (t: Tea) => {
   const c = (document.getElementById('card-tpl') as HTMLTemplateElement).content.cloneNode(true) as DocumentFragment;
   const q = (s: string) => c.querySelector<HTMLElement>(s)!;
-  const p = pricePer100g(t);
-  if (t.tier === '입문') q('.row').classList.add('cheap'); else q('.low').remove();
   q('.brand').textContent = t.brand;
+  q('.p span').textContent = yuan(pricePer100g(t));
   q('.shop').textContent = t.shop;
-  const certs = [t.checks.laozihao && '中华老字号', t.checks.feiyi && '非遗'].filter(Boolean).join(', ');
+  if (t.tier !== '입문') q('.low').remove();
+  const certs = [t.checks.laozihao && '老字号 (오래된 상호 인증)', t.checks.feiyi && '非遗 (무형문화유산)'].filter(Boolean).join(', ');
   if (certs) q('.certs').textContent = certs; else q('.certs').remove();
-  q('.yuan span').textContent = yuan(p);
-  q('.meter i').style.width = `${(p / max) * 100}%`;
+  q('.spec').textContent = `정가 ${yuan(t.price_cny)}, ${num(t.weight_g)}g`;
   q('.sum').textContent = t.summary_ko;
-  q('.spec').textContent = `정가 ${yuan(t.price_cny)}, ${t.weight_g.toLocaleString('ko-KR')}g, 리뷰 ${t.reviews.toLocaleString('ko-KR')}개`;
-  const a = q('.btn') as HTMLAnchorElement;
+  const a = q('.go') as HTMLAnchorElement;
   if (t.url.startsWith('https://')) a.href = t.url; else a.setAttribute('aria-disabled', 'true');
   const rows: [string, string, boolean?][] = [
     ['상품명', t.title_zh, true], ['옵션', t.sku, true],
-    ['정가', `${yuan(t.price_cny)} (할인 전), ${t.weight_g.toLocaleString('ko-KR')}g`],
     ['좋은 점', t.review_pros], ['불만', t.review_cons],
-    ['리뷰 수', `${t.reviews.toLocaleString('ko-KR')}개`], ['판매량', t.sales, true],
+    ['리뷰 수', `${num(t.reviews)}개`], ['판매량', t.sales, true],
     ['해외 배송', ship(t.ships_abroad)], ['확인 날짜', t.checked_at],
   ];
   q('dl').append(...rows.flatMap(([k, v, zh]) => {
@@ -58,36 +54,30 @@ const card = (t: Tea, max: number) => {
 // 보는 종류는 주소 끝(#longjing)으로 정한다. 카톡으로 특정 차를 보낼 수 있고 뒤로 가기도 된다
 const show = () => {
   const fam = families.find((f) => f.types.some((i) => '#' + i.slug === location.hash)) ?? families[0];
-  if (!fam) { $('name').textContent = '아직 등록된 상품이 없습니다.'; return; }
+  if (!fam) { $('name').textContent = '아직 등록된 상품이 없습니다'; return; }
   const cur = fam.types.find((i) => '#' + i.slug === location.hash) ?? fam.types[0];
   const rows = teas.filter((t) => t.type === cur.type).sort((a, b) => pricePer100g(a) - pricePer100g(b));
-  const hi = pricePer100g(rows.at(-1)!);
 
   for (const a of $('types').querySelectorAll('a')) {
     if (a.hash === '#' + cur.slug) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
   }
   document.documentElement.style.setProperty('--c', cur.color);
-  document.title = `${cur.type}: 타오바오 중국차 목록`;
+  document.title = `${cur.type}: 타오바오 중국차 차림표`;
 
-  // 8. 종류 소개
-  $('art').innerHTML = art(cur);
-  $('name').textContent = cur.type;
   $('zh').textContent = cur.zh;
+  $('name').textContent = cur.type;
+  $('kind').textContent = `${fam.name}, ${cur.hint}`;
   $('desc').textContent = cur.desc;
-  $('hint').textContent = cur.hint;
   $('fam-title').textContent = `${fam.name}란`;
   $('fam-desc').textContent = fam.desc;
   const sibs = fam.types.filter((i) => i !== cur);
   $('sibs').hidden = $('sibs-title').hidden = !sibs.length;
   $('sibs-title').textContent = `같은 ${fam.name}`;
-  $('sibs').innerHTML = sibs.map((i) => `<a href="#${i.slug}"><i class="dot" style="--k:${i.color}"></i>${i.type}</a>`).join('');
+  $('sibs').innerHTML = sibs.map((i) => `<a href="#${i.slug}">${i.type}</a>`).join('');
 
-  // 9. 상품 비교 (한 눈금의 100g당 정가)
   $('cmp-title').textContent = `${cur.type} ${rows.length}개, 100g당 정가가 낮은 순`;
-  $('cards').replaceChildren(...rows.map((t) => card(t, hi)));
+  $('cards').replaceChildren(...rows.map(item));
 };
-
-$('notice').textContent = '가격은 확인 날짜의 정가(할인 전)입니다. 행사·쿠폰으로 실제 가격은 더 낮은 경우가 많으니 링크에서 확인하세요.';
 
 addEventListener('hashchange', () => {
   const nav = $('nav');
@@ -99,7 +89,7 @@ addEventListener('hashchange', () => {
     scrollTo(0, 0);
     $('name').focus();
   } else if ($('intro').getBoundingClientRect().top < 0) {
-    // 아래쪽 '다른 녹차' 등에서 골랐으면 소개가 보이게
+    // 아래쪽 '같은 녹차' 등에서 골랐으면 소개가 보이게
     $('intro').scrollIntoView();
   }
 });

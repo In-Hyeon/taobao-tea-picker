@@ -4,51 +4,47 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" content="#fafaf8" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#121413" media="(prefers-color-scheme: dark)">
-  <title>타오바오 중국차 목록</title>
+  <meta name="theme-color" content="#f6f7f5" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#172320" media="(prefers-color-scheme: dark)">
+  <title>타오바오 중국차 차림표</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&family=Noto+Sans+SC:wght@400;500&family=Noto+Serif+SC:wght@600&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&family=Noto+Serif+SC:wght@400;700&display=swap">
 </head>
 <body>
-<div class="shell">
-  <header class="top">
-    <b>타오바오 중국차 목록</b>
+<div class="page">
+  <header class="bar">
+    <b>타오바오 중국차 차림표</b>
     <button type="button" popovertarget="nav">차 고르기</button>
   </header>
 
-  <!-- 데스크톱: 왼쪽 사이드바, 휴대폰: '차 고르기'로 여는 전체 화면 목록 -->
+  <!-- 데스크톱: 왼쪽 차림표 목차, 휴대폰: '차 고르기'로 여는 전체 화면 목록 -->
   <nav id="nav" popover aria-label="차 종류">
-    <p class="brand">타오바오 중국차 목록</p>
+    <p class="title">타오바오 중국차 차림표</p>
     <div class="close"><b>차 고르기</b><button type="button" popovertarget="nav" popovertargetaction="hide">닫기</button></div>
-    <ul id="types"></ul>
+    <div id="types"></div>
   </nav>
 
   <main>
-    <!-- 고른 차 종류 소개: 글은 왼쪽, 찻잔은 오른쪽 -->
-    <section class="intro" id="intro" aria-labelledby="name">
-      <div class="text">
-        <p class="family" id="family"></p>
+    <!-- 고른 차: 세로 한자 이름이 이 페이지의 그림이다 -->
+    <section class="head" id="intro" aria-labelledby="name">
+      <p class="v" id="zh" lang="zh-CN" translate="no"></p>
+      <div>
         <h1 id="name" tabindex="-1"></h1>
-        <p class="zh" id="zh" lang="zh-CN" translate="no"></p>
+        <p class="kind"><i class="dot"></i><span id="kind"></span></p>
         <p class="desc" id="desc"></p>
         <dl class="facts">
-          <dt>맛과 향</dt><dd id="hint"></dd>
           <dt id="fam-title"></dt><dd id="fam-desc"></dd>
           <dt id="sibs-title"></dt><dd id="sibs"></dd>
         </dl>
       </div>
-      <div class="cup" id="art"></div>
     </section>
 
-    <!-- 상품 비교: 같은 눈금의 100g당 정가 -->
-    <section class="cmp" aria-labelledby="cmp-title">
-      <div class="cmp-head">
-        <h2 id="cmp-title"></h2>
-        <p id="notice"></p>
-      </div>
-      <ol class="rows" id="cards"></ol>
+    <!-- 차림표: 100g당 정가가 낮은 순 -->
+    <section class="menu" aria-labelledby="cmp-title">
+      <h2 id="cmp-title"></h2>
+      <p id="notice">정가는 할인 전 가격입니다. 행사나 쿠폰으로 실제로는 더 싼 경우가 많으니 링크에서 확인하세요.</p>
+      <ol id="cards"></ol>
     </section>
 
     <footer id="foot"></footer>
@@ -56,22 +52,22 @@
 </div>
 
 <template id="card-tpl">
-  <li class="row">
-    <div class="who">
+  <li>
+    <div class="line">
       <h3 class="brand" lang="zh-CN" translate="no"></h3>
-      <p class="shop" lang="zh-CN" translate="no"></p>
-      <p class="certs" lang="zh-CN"></p>
+      <span class="dots" aria-hidden="true"></span>
+      <p class="p"><span></span> <small>/ 100g</small></p>
     </div>
-    <div class="price">
-      <p class="yuan"><span></span><small> / 100g</small></p>
-      <p class="low">100g당 가장 저렴</p>
-    </div>
-    <div class="meter" aria-hidden="true"><i></i></div>
+    <p class="meta">
+      <span class="shop" lang="zh-CN" translate="no"></span>
+      <span class="low">100g당 가장 저렴</span>
+      <span class="certs"></span>
+      <span class="spec"></span>
+    </p>
     <p class="sum"></p>
-    <p class="spec"></p>
-    <a class="btn" target="_blank" rel="noopener noreferrer">타오바오에서 보기<span class="sr">(새 탭)</span></a>
+    <a class="go" target="_blank" rel="noopener noreferrer">타오바오에서 열기<span class="sr">(새 탭)</span></a>
     <details class="more">
-      <summary>자세히 보기</summary>
+      <summary>자세히</summary>
       <dl></dl>
     </details>
   </li>

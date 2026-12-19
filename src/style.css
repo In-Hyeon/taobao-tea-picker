@@ -1,16 +1,11 @@
-/* 디자인 기준: docs/design-guide.md. 바탕은 백자처럼 조용하게, 색은 찻잔 속 찻물에만 */
+/* 디자인 기준: docs/design-guide.md. 찻집 차림표: 청자색 잉크 한 가지, 찻물 색은 작은 견본 점 하나에만 */
 :root {
   color-scheme: light dark;
-  --bg: light-dark(#fafaf8, #121413);
-  --side: light-dark(#f3f4f1, #0e100f);
-  --raised: light-dark(#ebece8, #1f2321);
-  --ink: light-dark(#1a1c1b, #e9ebe8);
-  --ink2: light-dark(#4d524f, #b0b6b1);
-  --mute: light-dark(#6a6f6b, #8c938e);
-  --line: light-dark(rgb(26 28 27 / .1), rgb(233 235 232 / .1));
-  --rim: light-dark(#fff, #dfe2de); /* 찻잔 테두리 (찻물 점) */
-  --bar: light-dark(rgb(26 28 27 / .22), rgb(233 235 232 / .24));
-  --pri: light-dark(#2f6b5a, #9fd3c1); /* 청자색: 선택과 가장 저렴한 상품에만 */
+  --bg: light-dark(#f6f7f5, #172320);
+  --ink: light-dark(#2a5e50, #a9d6c6);    /* 글자, 선, 테두리 모두 이 잉크 */
+  --ink2: light-dark(#4f7569, #87b3a4);   /* 보조 글 */
+  --line: light-dark(rgb(42 94 80 / .22), rgb(169 214 198 / .22));
+  --wash: light-dark(rgb(42 94 80 / .07), rgb(169 214 198 / .08)); /* 눌렀을 때 아주 옅게 */
   --c: #d8d77f; /* 고른 종류의 찻물 색, main.ts가 바꾼다 */
   --ease: cubic-bezier(.22, 1, .36, 1);
 }
@@ -23,127 +18,110 @@ body {
   margin: 0;
   background: var(--bg);
   color: var(--ink);
-  font: 400 15px/1.65 "IBM Plex Sans KR", system-ui, sans-serif;
+  font: 400 15px/1.7 "IBM Plex Sans KR", system-ui, sans-serif;
   word-break: keep-all;
   overflow-wrap: anywhere;
 }
-:lang(zh-CN) { font-family: "Noto Sans SC", "IBM Plex Sans KR", sans-serif; line-break: strict; }
+:lang(zh-CN) { font-family: "Noto Serif SC", "IBM Plex Sans KR", serif; line-break: strict; }
 p, h1, h2, h3, ul, ol, dl, dd { margin: 0; padding: 0; }
 ul, ol { list-style: none; }
-a { color: inherit; text-decoration: none; }
+a { color: inherit; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; }
 button { font: inherit; color: inherit; cursor: pointer; }
-:focus-visible { outline: 2px solid var(--pri); outline-offset: 2px; border-radius: 4px; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; border-radius: 4px; }
 [hidden] { display: none !important; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
-/* 찻물 점: 위에서 본 작은 찻잔. 차 종류 이름 옆에만 쓴다 */
-.dot { width: 12px; height: 12px; flex: none; border-radius: 50%; background: var(--k); box-shadow: 0 0 0 2px var(--rim), 0 0 0 3px var(--line); }
-
-/* 버튼: 테두리만 있는 조용한 버튼 하나로 통일 */
-.btn, .top button, #nav .close button {
-  display: inline-flex; justify-content: center; align-items: center; min-height: 44px; padding: 0 16px;
-  border: 1px solid light-dark(rgb(26 28 27 / .24), rgb(233 235 232 / .28)); border-radius: 8px;
-  background: transparent; font-weight: 500; white-space: nowrap;
-  transition: background-color 150ms var(--ease), border-color 150ms var(--ease);
+/* 틀: 데스크톱은 왼쪽 목차 + 본문 */
+.page { display: grid; grid-template-columns: 216px minmax(0, 1fr); max-width: 1120px; margin: 0 auto; min-height: 100vh; }
+.bar { display: none; }
+.bar button, #nav .close button {
+  min-height: 44px; padding: 0 16px; border: 1px solid var(--ink); border-radius: 8px; background: transparent; font-weight: 500;
+  transition: background-color 150ms var(--ease);
 }
-.btn:hover, .top button:hover, #nav .close button:hover { background: var(--raised); }
-.btn:active { transform: scale(.98); }
-.btn[aria-disabled="true"] { opacity: .45; pointer-events: none; }
+.bar button:hover, #nav .close button:hover { background: var(--wash); }
 
-/* 틀: 데스크톱은 왼쪽 사이드바 + 본문 */
-.shell { display: grid; grid-template-columns: 248px minmax(0, 1fr); min-height: 100vh; }
-.top { display: none; }
 #nav {
-  /* popover 기본 모양을 지우고 사이드바로 쓴다 */
+  /* popover 기본 모양을 지우고 목차로 쓴다 */
   display: block; position: sticky; inset: auto; top: 0; width: auto; height: 100vh; margin: 0;
-  overflow: auto; scrollbar-width: thin; padding: 24px 12px 32px; border: 0; border-right: 1px solid var(--line);
-  background: var(--side); color: inherit;
+  overflow: auto; scrollbar-width: thin; padding: 40px 24px; border: 0; border-right: 1px solid var(--line);
+  background: transparent; color: inherit;
 }
-#nav .brand { font-weight: 700; padding: 0 8px; }
+#nav .title { font-weight: 700; margin-bottom: 8px; }
 #nav .close { display: none; }
-#nav .f { font-size: 13px; color: var(--mute); padding: 24px 8px 8px; }
-#nav li li + li { margin-top: 2px; }
-#nav a { display: flex; align-items: center; gap: 12px; min-height: 36px; padding: 0 8px; border-radius: 8px; font-size: 14px; color: var(--ink2); transition: background-color 150ms var(--ease), color 150ms var(--ease); }
-#nav a:hover { background: var(--raised); color: var(--ink); }
-#nav a small { margin-left: auto; font-size: 12px; color: var(--mute); font-variant-numeric: tabular-nums; }
-#nav a[aria-current="page"] { background: var(--raised); color: var(--ink); font-weight: 500; }
+#types section { padding-top: 24px; } /* 휴대폰 2단에서 위쪽이 잘리지 않게 margin 대신 padding */
+#nav h2 { font-size: 13px; font-weight: 400; color: var(--ink2); margin-bottom: 4px; }
+#nav a { display: flex; align-items: center; min-height: 32px; text-decoration: none; }
+#nav a:hover { text-decoration: underline; }
+#nav a[aria-current="page"] { font-weight: 500; text-decoration: underline; }
 
-main { display: grid; gap: 64px; align-content: start; width: 100%; max-width: 1080px; padding: 48px 40px 64px; }
+main { padding: 48px 56px 64px; min-width: 0; }
 
-/* 소개: 글은 왼쪽, 찻잔은 오른쪽 */
-.intro { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 420px); gap: 32px; align-items: center; }
-.intro h1 { font-size: 44px; line-height: 1.15; font-weight: 700; letter-spacing: -.01em; text-wrap: balance; }
-.zh { margin-top: 4px; font: 600 24px/1.3 "Noto Serif SC", "Noto Sans SC", serif; color: var(--ink2); letter-spacing: .04em; }
-.desc { max-width: 34em; margin-top: 20px; font-size: 16px; line-height: 1.75; }
-.facts { display: grid; grid-template-columns: 88px minmax(0, 1fr); margin-top: 32px; border-bottom: 1px solid var(--line); }
-.facts dt, .facts dd { padding: 12px 0; border-top: 1px solid var(--line); }
-.facts dt { font-size: 13px; color: var(--mute); padding-top: 14px; }
-#sibs { display: flex; flex-wrap: wrap; gap: 0 20px; padding-block: 4px; }
-#sibs a { display: inline-flex; align-items: center; gap: 10px; min-height: 36px; color: var(--ink2); transition: color 150ms var(--ease); }
-#sibs a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
-.cup svg { display: block; width: 100%; height: auto; }
+/* 고른 차: 세로 한자 이름 + 소개 */
+.head { display: grid; grid-template-columns: auto minmax(0, 34em); justify-content: start; gap: 40px; align-items: start; }
+.v { writing-mode: vertical-rl; font: 700 88px/1 "Noto Serif SC", serif; letter-spacing: .08em; padding-right: 28px; border-right: 1px solid var(--line); }
+h1 { font-size: 40px; line-height: 1.2; font-weight: 700; text-wrap: balance; }
+.kind { display: flex; align-items: center; gap: 10px; margin-top: 8px; color: var(--ink2); }
+.dot { width: 14px; height: 14px; flex: none; border-radius: 50%; background: var(--c); box-shadow: 0 0 0 1px var(--ink); }
+.desc { margin-top: 20px; font-size: 17px; line-height: 1.8; }
+.facts { display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 12px 16px; margin-top: 28px; }
+.facts dt { font-size: 13px; color: var(--ink2); padding-top: 2px; }
+#sibs { display: flex; flex-wrap: wrap; gap: 0 20px; }
 
-/* 상품 비교: 줄마다 같은 눈금의 막대 */
-.cmp-head { display: grid; gap: 4px; padding-bottom: 16px; }
-.cmp-head h2 { font-size: 20px; line-height: 1.4; font-weight: 700; }
-#notice { font-size: 13px; color: var(--mute); max-width: 44em; }
-.row {
-  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr) auto; column-gap: 32px; row-gap: 12px;
-  grid-template-areas: "who sum price" "who spec price" "meter meter meter" "more more btn";
-  padding: 24px 0; border-top: 1px solid var(--line);
-}
-.row:last-child { border-bottom: 1px solid var(--line); }
-.who { grid-area: who; }
-.brand { font: 600 22px/1.3 "Noto Serif SC", "Noto Sans SC", serif; }
-.shop { margin-top: 2px; font-size: 13px; color: var(--mute); }
-.certs { margin-top: 8px; font-size: 13px; color: var(--ink2); }
-.price { grid-area: price; text-align: right; }
-.yuan { font-size: 28px; line-height: 1.2; font-weight: 500; font-variant-numeric: tabular-nums; white-space: nowrap; }
-.yuan small { font-size: 13px; font-weight: 400; color: var(--mute); }
-.low { margin-top: 4px; font-size: 13px; font-weight: 500; color: var(--pri); }
-.meter { grid-area: meter; height: 6px; border-radius: 3px; background: var(--line); }
-.meter i { display: block; height: 100%; border-radius: inherit; background: var(--bar); }
-.row.cheap .meter i { background: var(--pri); }
-.sum { grid-area: sum; font-size: 15px; }
-.spec { grid-area: spec; font-size: 13px; color: var(--mute); font-variant-numeric: tabular-nums; }
-.btn { grid-area: btn; align-self: start; }
-.more { grid-area: more; }
-.more summary { display: inline-flex; align-items: center; min-height: 44px; font-size: 14px; color: var(--ink2); cursor: pointer; text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 4px; }
-.more summary:hover { color: var(--ink); }
-.more dl { display: grid; grid-template-columns: 88px minmax(0, 1fr); gap: 8px 16px; max-width: 720px; padding: 8px 0 4px; font-size: 14px; }
-.more dt { color: var(--mute); }
+/* 차림표 */
+.menu { margin-top: 64px; }
+.menu h2 { font-size: 17px; font-weight: 500; }
+#notice { margin-top: 4px; padding-bottom: 12px; border-bottom: 1px solid var(--ink); font-size: 13px; color: var(--ink2); }
+#cards > li { padding: 24px 0; border-bottom: 1px solid var(--line); }
+.line { display: flex; align-items: baseline; gap: 12px; }
+.brand { font: 700 24px/1.3 "Noto Serif SC", serif; }
+.dots { flex: 1; min-width: 24px; border-bottom: 2px dotted var(--line); transform: translateY(-6px); }
+.p { font-size: 22px; font-weight: 500; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.p small { font-size: 13px; font-weight: 400; color: var(--ink2); }
+.meta { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; margin-top: 4px; font-size: 14px; color: var(--ink2); font-variant-numeric: tabular-nums; }
+.low { color: var(--ink); font-size: 13px; font-weight: 500; border: 1px solid var(--ink); border-radius: 4px; padding: 0 6px; }
+.sum { margin-top: 8px; max-width: 38em; }
 
-footer { display: grid; gap: 12px; font-size: 13px; color: var(--mute); }
+/* 링크와 '자세히': 링크는 왼쪽에 띄우고, 펼친 내용은 그 아래 전체 폭으로 */
+.go, .more summary { display: inline-flex; align-items: center; min-height: 44px; font-size: 14px; }
+.go { float: left; margin: 8px 20px 0 0; font-weight: 500; text-decoration: underline; }
+.go[aria-disabled="true"] { opacity: .45; pointer-events: none; }
+.more { margin-top: 8px; }
+.more summary { list-style: none; cursor: pointer; text-decoration: underline; color: var(--ink2); }
+.more summary::-webkit-details-marker { display: none; }
+.more summary:hover { color: var(--ink); text-decoration-thickness: 2px; }
+.more[open] summary { color: var(--ink); }
+.more dl { clear: left; display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 8px 16px; max-width: 44em; padding: 12px 0 4px; font-size: 14px; }
+.more dt { color: var(--ink2); }
+#cards > li::after { content: ""; display: block; clear: both; }
 
-/* 휴대폰: 사이드바는 '차 고르기' 버튼으로 여는 목록 */
-@media (max-width: 860px) {
+footer { margin-top: 48px; font-size: 13px; color: var(--ink2); }
+footer:empty { display: none; }
+
+/* 휴대폰: 목차는 '차 고르기' 버튼으로 여는 목록 */
+@media (max-width: 760px) {
   html { scroll-padding-top: 76px; }
-  .shell { grid-template-columns: minmax(0, 1fr); }
-  .top {
+  .page { grid-template-columns: minmax(0, 1fr); }
+  .bar {
     display: flex; position: sticky; top: 0; z-index: 2; align-items: center; justify-content: space-between; gap: 12px;
-    min-height: 64px; padding: 8px max(16px, env(safe-area-inset-right)) 8px max(16px, env(safe-area-inset-left));
+    min-height: 64px; padding: 8px max(20px, env(safe-area-inset-right)) 8px max(20px, env(safe-area-inset-left));
     background: var(--bg); border-bottom: 1px solid var(--line);
   }
-  .top b { font-weight: 700; }
   #nav:not(:popover-open) { display: none; }
-  #nav { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 5; padding: max(12px, env(safe-area-inset-top)) 16px 32px; border: 0; background: var(--bg); }
-  #nav .brand { display: none; }
-  #nav .close { display: flex; justify-content: space-between; align-items: center; min-height: 52px; padding: 0 8px; }
+  #nav { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 5; padding: max(8px, env(safe-area-inset-top)) 20px 32px; background: var(--bg); }
+  #nav .title { display: none; }
+  #nav .close { display: flex; justify-content: space-between; align-items: center; min-height: 64px; border-bottom: 1px solid var(--line); }
   #nav a { min-height: 44px; }
-  #types { columns: 2; column-gap: 16px; }
-  #types > li { break-inside: avoid; }
-  main { gap: 48px; padding: 24px 20px max(48px, env(safe-area-inset-bottom)); }
-  /* 글 → 찻잔 → 설명 순서로 */
-  .intro { grid-template-columns: minmax(0, 1fr); gap: 0; }
-  .intro .text { display: contents; }
-  .intro h1 { font-size: 34px; }
-  .cup { order: 1; max-width: 340px; margin: 0 0 -8px -12px; }
-  .desc, .facts { order: 2; }
-  .desc { margin-top: 16px; }
-  .facts { grid-template-columns: 76px minmax(0, 1fr); margin-top: 24px; }
-  #sibs a { min-height: 44px; }
-  .row { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "who price" "meter meter" "sum sum" "spec spec" "btn btn" "more more"; column-gap: 16px; }
+  #types { columns: 2; column-gap: 20px; }
+  #types > section { break-inside: avoid; }
+  main { padding: 24px 20px max(48px, env(safe-area-inset-bottom)); }
+  .head { gap: 20px; }
+  .v { font-size: 52px; padding-right: 16px; }
+  h1 { font-size: 30px; }
+  .desc { font-size: 16px; }
+  .facts { grid-template-columns: 64px minmax(0, 1fr); }
+  #sibs a { display: inline-flex; align-items: center; min-height: 44px; }
+  .menu { margin-top: 48px; }
   .brand { font-size: 20px; }
-  .yuan { font-size: 24px; }
-  .btn { width: 100%; margin-top: 4px; }
+  .p { font-size: 18px; }
 }
