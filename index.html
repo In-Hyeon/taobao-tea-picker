@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f7f6f2" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#131715" media="(prefers-color-scheme: dark)">
+  <title>타오바오 중국차 목록</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600&family=Noto+Sans+SC:wght@500&display=swap">
+</head>
+<body>
+<div class="shell">
+  <header class="top">
+    <b>타오바오 중국차 목록</b>
+    <button type="button" popovertarget="nav">차 고르기</button>
+  </header>
+
+  <!-- 데스크톱: 왼쪽 사이드바, 휴대폰: '차 고르기'로 여는 전체 화면 목록 -->
+  <nav id="nav" popover aria-label="차 종류">
+    <p class="brand">타오바오 중국차 목록</p>
+    <div class="close"><b>차 고르기</b><button type="button" popovertarget="nav" popovertargetaction="hide">닫기</button></div>
+    <ul id="types"></ul>
+  </nav>
+
+  <main>
+    <!-- 벤토: 고른 차 종류 소개 -->
+    <section class="bento" id="intro" aria-labelledby="name">
+      <div class="tile hero">
+        <div id="art"></div>
+        <h1 id="name"></h1>
+        <p><span id="zh" lang="zh-CN" translate="no"></span> <span id="family"></span></p>
+        <p id="desc"></p>
+      </div>
+      <div class="tile taste"><p class="k">맛과 향</p><p id="hint"></p></div>
+      <div class="tile range"><p class="k">100g당 정가</p><p><span id="range"></span><small id="range-note"></small></p></div>
+      <div class="tile fam"><p class="k" id="fam-title"></p><p id="fam-desc"></p></div>
+      <div class="tile sibs"><p class="k" id="sibs-title"></p><div id="sibs"></div></div>
+      <div class="tile note"><p id="notice"></p></div>
+    </section>
+
+    <!-- 카드 그리드: 상품 비교 -->
+    <section class="cmp" aria-labelledby="cmp-title">
+      <h2 id="cmp-title"></h2>
+      <ol class="cards" id="cards"></ol>
+    </section>
+
+    <footer id="foot"></footer>
+  </main>
+</div>
+
+<template id="card-tpl">
+  <li class="card">
+    <p class="low">100g당 최저가</p>
+    <h3 class="brand" lang="zh-CN" translate="no"></h3>
+    <p class="shop" lang="zh-CN" translate="no"></p>
+    <p class="certs"></p>
+    <p class="yuan"><span></span> <small>100g당 정가</small></p>
+    <div class="meter"><i></i></div>
+    <p class="sum"></p>
+    <p class="spec"></p>
+    <a class="btn" target="_blank" rel="noopener noreferrer">타오바오에서 보기<span class="sr">(새 탭)</span></a>
+    <details class="more">
+      <summary>자세히 보기</summary>
+      <dl></dl>
+    </details>
+  </li>
+</template>
+
+<script type="module" src="./src/main.ts"></script>
+</body>
+</html>
