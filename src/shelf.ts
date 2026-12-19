@@ -144,3 +144,20 @@ export const scrollArt = (ch: string) => `<svg viewBox="0 0 92 196" aria-hidden=
   <rect x="6" y="184" width="80" height="7" rx="3.5" fill="#3b2516"/>
   <rect x="2" y="184" width="8" height="7" rx="2" fill="#24150c"/><rect x="82" y="184" width="8" height="7" rx="2" fill="#24150c"/>
 </svg>`;
+
+// 한지 질감: 은은한 얼룩 + 고운 결 + 섬유 가닥. 600px 조각을 반복한다 (외부 이미지 없음)
+export const hanji = () => {
+  let seed = 11;
+  const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const fibers = Array.from({ length: 220 }, (_, k) => {
+    const x = rnd() * 600, y = rnd() * 600, a = rnd() * Math.PI * 2, l = 14 + rnd() * 50, b = (rnd() - 0.5) * 18;
+    const x2 = x + Math.cos(a) * l, y2 = y + Math.sin(a) * l;
+    const light = k % 4 === 0; // 네 가닥 중 하나는 종이보다 밝은 섬유
+    return `<path d="M${x.toFixed(1)} ${y.toFixed(1)}Q${((x + x2) / 2 + b).toFixed(1)} ${((y + y2) / 2 - b).toFixed(1)} ${x2.toFixed(1)} ${y2.toFixed(1)}" stroke="${light ? '#fffaf0' : '#8a7454'}" stroke-opacity="${light ? 0.75 : (0.08 + rnd() * 0.14).toFixed(2)}" stroke-width="${(0.5 + rnd() * 0.8).toFixed(1)}" fill="none"/>`;
+  }).join('');
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600">
+    <filter id="m"><feTurbulence type="fractalNoise" baseFrequency=".008" numOctaves="3" seed="2" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 .45 0 0 0 0 .36 0 0 0 0 .22 0 0 0 .32 -.11"/></filter>
+    <filter id="g"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="5" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 .3 0 0 0 0 .25 0 0 0 0 .18 0 0 0 .14 0"/></filter>
+    <rect width="600" height="600" filter="url(#m)"/><rect width="600" height="600" filter="url(#g)"/>${fibers}</svg>`;
+  return `url("data:image/svg+xml,${encodeURIComponent(svg)}")`;
+};

@@ -84,7 +84,15 @@ h1 { font-size: 40px; line-height: 1.2; font-weight: 700; text-wrap: balance; }
 
 /* 링크와 '자세히': 링크는 왼쪽에 띄우고, 펼친 내용은 그 아래 전체 폭으로 */
 .go, .more summary { display: inline-flex; align-items: center; min-height: 44px; font-size: 14px; }
-.go { float: left; margin: 8px 20px 0 0; font-weight: 500; text-decoration: underline; }
+/* '타오바오에서 열기': 차통 라벨과 같은 주칠 인장. 화면에서 유일한 붉은색이라 자연스럽게 눈에 띈다 */
+.go {
+  float: left; margin: 8px 16px 0 0; padding: 0 18px; border-radius: 4px; font-weight: 500; text-decoration: none;
+  background: var(--plaster), #a4372a; color: #f7efe1;
+  box-shadow: inset 0 0 0 3px #a4372a, inset 0 0 0 4px rgb(247 239 225 / .55), 0 1px 1px rgb(60 20 10 / .25);
+  transition: background-color 150ms var(--ease), box-shadow 150ms var(--ease);
+}
+.go:hover { background-color: #8e2d22; box-shadow: inset 0 0 0 3px #8e2d22, inset 0 0 0 4px rgb(247 239 225 / .6), 0 1px 1px rgb(60 20 10 / .25); }
+.go:active { transform: translateY(1px); }
 .go[aria-disabled="true"] { opacity: .45; pointer-events: none; }
 .more { margin-top: 8px; }
 .more summary { list-style: none; cursor: pointer; text-decoration: underline; color: var(--ink2); }
@@ -248,4 +256,38 @@ footer:empty { display: none; }
   .cubby ul { flex-wrap: wrap; gap: 4px 2px; }
   .cubby a { padding-inline: 2px; font-size: 12px; }
   .cubby svg { height: 88px; }
+}
+
+/* ── 종류 화면: 찻집 벽에 족자처럼 건 한지 차림표 ── */
+/* 종이는 실제 물건이라 다크 모드에서도 밝다. 글자는 먹색 */
+body[data-view="tea"] {
+  color-scheme: light;
+  --paper: #f0e8d6;
+  --bg: var(--paper);
+  --ink: #2b2622; --ink2: #5d5348;
+  --line: rgb(43 38 34 / .2); --wash: rgb(43 38 34 / .06);
+  background: var(--plaster), linear-gradient(#2e2a25, #25221e) fixed;
+}
+body[data-view="tea"] .page {
+  position: relative; margin: 48px auto; min-height: calc(100vh - 96px);
+  background: var(--hanji), var(--paper);
+  box-shadow: 0 0 0 1px rgb(0 0 0 / .3), 0 28px 44px -16px rgb(0 0 0 / .7), inset 0 0 80px rgb(120 90 50 / .14);
+}
+/* 위아래 월넛 막대 */
+body[data-view="tea"] .page::before, body[data-view="tea"] .page::after {
+  content: ""; position: absolute; left: -16px; right: -16px; height: 16px; border-radius: 8px;
+  background: var(--grain), linear-gradient(#8a5c37, #5e3c22 60%, #3f2614);
+  box-shadow: 0 4px 8px rgb(0 0 0 / .5);
+}
+body[data-view="tea"] .page::before { top: -12px; }
+body[data-view="tea"] .page::after { bottom: -12px; }
+body[data-view="tea"] #nav { max-height: 100%; }
+body[data-view="tea"] #notice { border-bottom-color: rgb(43 38 34 / .75); }
+/* 종이 위에서는 선반 없이 차통만 (그림자는 그림 안에 있다) */
+body[data-view="tea"] .pick::after { display: none; }
+@media (max-width: 760px) {
+  body[data-view="tea"] .page { margin: 0; min-height: 100vh; box-shadow: none; }
+  body[data-view="tea"] .page::before, body[data-view="tea"] .page::after { display: none; }
+  body[data-view="tea"] .bar, body[data-view="tea"] #nav { background: var(--hanji), var(--paper); }
+  body[data-view="tea"] #nav { max-height: none; }
 }
