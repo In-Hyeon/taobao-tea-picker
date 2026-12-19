@@ -26,7 +26,7 @@ export const FAMILIES: Family[] = [
     name: '백차',
     desc: '백차는 덖거나 비비지 않고 시들려 말린 차. 맛이 순하고 은은하게 달다.',
     types: [
-      { type: '백차', zh: '福鼎白茶', slug: 'baicha', color: '#e5cc84', hint: '싹과 잎, 순한 단맛',
+      { type: '푸딩 백차', zh: '福鼎白茶', slug: 'baicha', color: '#e5cc84', hint: '싹과 잎, 순한 단맛',
         desc: '푸젠성 푸딩의 백차. 백모단·수미처럼 싹과 잎을 함께 쓰고 맛이 순하고 달큰하다. 눌러 굳힌 병차도 많다.' },
       { type: '백호은침', zh: '白毫银针', slug: 'yinzhen', color: '#efe7b5', hint: '흰 솜털 싹만',
         desc: '흰 솜털 덮인 싹만 따서 만든 백차. 찻물이 아주 연하고, 맛이 순하며 은은한 단맛이 난다.' },
