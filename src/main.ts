@@ -93,6 +93,8 @@ const show = () => {
   const fam = families.find((f) => f.types.some((i) => '#' + i.slug === location.hash));
   const cur = fam?.types.find((i) => '#' + i.slug === location.hash);
   document.body.dataset.view = cur ? 'tea' : 'shelf';
+  // 폰 브라우저 윗줄 색: 종류 화면(폰)은 한지 상단 바, 나머지는 회벽
+  $('theme').setAttribute('content', cur && matchMedia('(max-width: 760px)').matches ? '#f0e8d6' : '#2e2a25');
   if (!fam || !cur) { document.title = '타오바오 중국차 차림표'; return; }
   const rows = teas.filter((t) => t.type === cur.type).sort((a, b) => pricePer100g(a) - pricePer100g(b));
 
