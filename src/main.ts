@@ -16,18 +16,16 @@ const families = FAMILIES
   .map((f) => ({ ...f, types: f.types.filter((i) => teas.some((t) => t.type === i.type)) }))
   .filter((f) => f.types.length);
 
-const card = (t: Tea, max: number) => {
+const row = (t: Tea, max: number) => {
   const p = pricePer100g(t);
-  const seals = [t.checks.laozihao && '老字号', t.checks.feiyi && '非遗'].filter(Boolean);
+  const certs = [t.checks.laozihao && '老字号', t.checks.feiyi && '非遗'].filter(Boolean);
   return `<li class="p">
-  ${t.tier === '입문' ? '<p class="low">100g당 최저가</p>' : ''}
-  <h3 lang="zh-CN">${esc(t.brand)}</h3>
-  <p class="shop" lang="zh-CN">${esc(t.shop)}</p>
-  ${seals.length ? `<p class="seals">${seals.map((s) => `<span class="seal" lang="zh-CN">${s}</span>`).join('')}</p>` : ''}
+  <div class="who"><h3 lang="zh-CN" translate="no">${esc(t.brand)}</h3><p class="shop" lang="zh-CN" translate="no">${esc(t.shop)}</p></div>
+  <p class="per"><span class="yuan">¥${num(p)}</span> <span class="unit">100g당 정가</span>${t.tier === '입문' ? ' <span class="low">100g당 최저가</span>' : ''}</p>
+  <div class="meter" aria-hidden="true"><i style="width:${((p / max) * 100).toFixed(1)}%"></i></div>
   <p class="sum">${esc(t.summary_ko)}</p>
-  <p class="per"><strong>¥${num(p)}</strong> 100g당 정가</p>
-  <div class="meter" title="이 종류 안에서 100g당 정가 비교"><i style="width:${((p / max) * 100).toFixed(1)}%"></i></div>
-  <a class="go" href="${esc(t.url.startsWith('https://') ? t.url : '#')}" target="_blank" rel="noopener noreferrer">타오바오에서 보기<span class="sr"> (새 탭)</span></a>
+  ${certs.length ? `<p class="cert">인증 ${certs.map((c) => `<b lang="zh-CN">${c}</b>`).join(', ')}</p>` : ''}
+  <a class="ts-button go" href="${esc(t.url.startsWith('https://') ? t.url : '#')}" target="_blank" rel="noopener noreferrer">타오바오에서 보기<span class="sr"> (새 탭)</span></a>
   <details class="more">
     <summary>자세히 보기</summary>
     <dl>
@@ -45,28 +43,38 @@ const card = (t: Tea, max: number) => {
 </li>`;
 };
 
+// 고르는 목록은 한 번만 그리고, 고를 때는 표시만 바꾼다 (누른 링크의 초점이 남게)
+$('fams').innerHTML = families.map((f, n) => `<a href="#${f.types[0].slug}" data-f="${n}">${esc(f.name)}</a>`).join('');
+$('types').innerHTML = families.map((f, n) => f.types.map((i) =>
+  `<a href="#${i.slug}" data-f="${n}" style="--c:${i.color}"><b>${esc(i.type)}</b><span>${esc(i.hint)}</span></a>`).join('')).join('');
+
 // 보는 종류는 주소 끝(#longjing)으로 정한다. 카톡으로 특정 차를 보낼 수 있게
 const show = () => {
   const fam = families.find((f) => f.types.some((i) => '#' + i.slug === location.hash)) ?? families[0];
-  if (!fam) { $('famdesc').textContent = '아직 등록된 상품이 없습니다.'; return; }
+  if (!fam) { $('name').textContent = '아직 등록된 상품이 없습니다.'; return; }
   const cur = fam.types.find((i) => '#' + i.slug === location.hash) ?? fam.types[0];
   const rows = teas.filter((t) => t.type === cur.type).sort((a, b) => pricePer100g(a) - pricePer100g(b));
-  const on = (b: boolean) => (b ? ' aria-current="true"' : '');
+  const f = String(families.indexOf(fam));
 
-  $('fams').innerHTML = families.map((f) => `<a href="#${f.types[0].slug}"${on(f === fam)}>${f.name}</a>`).join('');
+  for (const a of $('pick').querySelectorAll<HTMLAnchorElement>('a')) {
+    const now = a.parentElement!.id === 'fams' ? a.dataset.f === f : a.hash === '#' + cur.slug;
+    if (now) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+    if (a.parentElement!.id === 'types') a.hidden = a.dataset.f !== f;
+  }
+  $('spot').style.setProperty('--c', cur.color);
+  $('name').textContent = cur.type;
+  $('fam').innerHTML = `<span lang="zh-CN">${esc(cur.zh)}</span> ${esc(fam.name)}`;
+  $('desc').textContent = cur.desc;
   $('famdesc').textContent = fam.desc;
-  $('types').innerHTML = fam.types.map((i) =>
-    `<a href="#${i.slug}" style="--c:${i.color}"${on(i === cur)}><b>${i.type}</b><span>${i.hint}</span></a>`).join('');
-  $('about').style.setProperty('--c', cur.color);
-  $('about').innerHTML = `<h2>${cur.type} <span lang="zh-CN">${cur.zh}</span></h2><p>${cur.desc}</p><p class="sub">상품 ${rows.length}개, 100g당 정가가 낮은 순</p>`;
-  $('products').style.setProperty('--c', cur.color);
-  $('products').innerHTML = rows.map((t) => card(t, pricePer100g(rows.at(-1)!))).join('');
+  $('cmp').textContent = `상품 ${rows.length}개, 100g당 정가가 낮은 순`;
+  $('products').innerHTML = rows.map((t) => row(t, pricePer100g(rows.at(-1)!))).join('');
   $('fams').querySelector('[aria-current]')?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
 };
 
 addEventListener('hashchange', () => {
   show();
-  if ($('pick').getBoundingClientRect().top < 0) $('pick').scrollIntoView();
+  // 아래에서 분류 탭을 눌렀으면 종류 목록이 보이게
+  if ($('types').getBoundingClientRect().top < 0) $('pick').scrollIntoView();
 });
 
 const dates = teas.map((t) => t.checked_at).sort();

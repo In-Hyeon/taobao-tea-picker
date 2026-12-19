@@ -4,51 +4,59 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>타오바오 중국차 목록</title>
-<meta name="claude:search" content="티몰 브랜드 공식 스토어(旗舰店)의 중국차 상품 정보와 타오바오 링크를 종류별로 모은 한국어 목록. 녹차·우롱차·보이차 같은 분류 탭에서 차 종류를 고르면 맛과 향 소개를 읽고 같은 종류 상품 2~3개를 100g당 정가, 老字号·非遗 도장으로 나란히 비교한다. 한지 질감 바탕에 다갈색 먹과 청자색, 찻물 색을 쓴 차 가게 같은 화면.">
+<meta name="claude:search" content="티몰 브랜드 공식 스토어(旗舰店)의 중국차 상품 정보와 타오바오 링크를 종류별로 모은 한국어 목록. 녹차·우롱차·보이차 같은 분류에서 차 종류를 고르면 그 차의 찻물 색과 소개가 크게 나오고, 같은 종류 상품 2~3개를 100g당 정가 막대로 나란히 비교한 뒤 타오바오 상품 페이지로 간다. 밝은 종이색과 짙은 찻잎색, 찻물 색을 쓴 휴대폰 중심 화면.">
+<meta name="theme-color" content="#f4f3ee" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121714" media="(prefers-color-scheme: dark)">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@400;500;700&family=Noto+Sans+SC:wght@400&family=Noto+Serif+SC:wght@600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600&family=Instrument+Sans:wght@400..700&family=Noto+Sans+SC:wght@400;500&display=swap">
 </head>
 <body>
-<header class="band top">
-  <div class="wrap">
-    <h1><svg class="leaf" viewBox="0 0 48 48" aria-hidden="true"><path d="M23 46C23 34 24 21 27 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M27 6c-4 5-4 12-1 17 4-5 4-12 1-17z" fill="currentColor"/><path d="M24 27C17 20 8 21 3 26c6 7 15 7 21 1z" fill="currentColor" opacity=".8"/><path d="M23.5 36c7-7 16-7 21-3-5 7-14 8-21 3z" fill="currentColor" opacity=".62"/></svg>타오바오 중국차 목록</h1>
-    <p class="lead">티몰 브랜드 공식 스토어(旗舰店)에서 파는 중국차의 상품 정보와 링크를 종류별로 모았습니다. 맛·품질을 보증하지 않으니 구매 판단은 상품 페이지에서 하세요.</p>
-    <details class="rules">
-      <summary>상품 기준과 도장 뜻</summary>
-      <dl>
-        <dt>모든 상품이 통과한 기준</dt>
-        <dd><b>티몰(天猫) 입점</b> 입점 심사와 정품 보증이 있는 타오바오 안 쇼핑몰</dd>
-        <dd><b>브랜드 공식 스토어(旗舰店)</b> 브랜드가 직접 운영하는 상점</dd>
-        <dt>상품에 따라 붙는 도장</dt>
-        <dd><span class="seal" lang="zh-CN">老字号</span> 중국 상무부가 인증한 역사 있는 브랜드(中华老字号)</dd>
-        <dd><span class="seal" lang="zh-CN">非遗</span> 국가가 지정한 무형문화유산 제다 기술</dd>
-        <dd>도장은 상세페이지의 인증 로고로 확인한 경우만 붙였습니다.</dd>
-      </dl>
-    </details>
-  </div>
+<header class="top">
+  <p class="brand">타오바오 중국차 목록</p>
+  <p class="lead">티몰 브랜드 공식 스토어(旗舰店)에서 파는 중국차를 종류별로 모았습니다. 종류를 고르고, 같은 종류 상품을 100g당 가격으로 비교한 뒤 타오바오에서 확인하세요.</p>
+  <details class="rules">
+    <summary>상품 기준과 인증 뜻</summary>
+    <dl>
+      <dt>모든 상품이 통과한 기준</dt>
+      <dd><b>티몰(天猫) 입점</b> 입점 심사와 정품 보증이 있는 타오바오 안 쇼핑몰</dd>
+      <dd><b>브랜드 공식 스토어(旗舰店)</b> 브랜드가 직접 운영하는 상점</dd>
+      <dt>상품에 따라 붙는 인증</dt>
+      <dd><b lang="zh-CN">老字号</b> 중국 상무부가 인증한 역사 있는 브랜드(中华老字号)</dd>
+      <dd><b lang="zh-CN">非遗</b> 국가가 지정한 무형문화유산 제다 기술</dd>
+      <dd>인증은 상세페이지의 인증 로고로 확인한 경우만 적었습니다. 맛이나 품질을 보증하는 목록이 아닙니다.</dd>
+    </dl>
+  </details>
 </header>
-<nav class="fams" aria-label="차 분류"><div id="fams" class="tabs"></div></nav>
-<main class="band">
-  <div class="wrap">
-    <section id="pick" class="pick" aria-label="차 종류 고르기">
-      <p id="famdesc" class="famdesc"></p>
-      <div id="types" class="types"></div>
-    </section>
-    <section id="about" class="about" aria-live="polite"></section>
+
+<nav id="pick" class="pick" aria-label="차 종류 고르기">
+  <div id="fams" class="fams"></div>
+  <div id="types" class="types"></div>
+</nav>
+
+<main id="spot" class="spot">
+  <div class="title">
+    <h1 id="name"></h1>
+    <p id="fam" class="fam"></p>
+  </div>
+  <aside class="detail" aria-label="이 종류 소개">
+    <p id="desc" class="desc"></p>
+    <p id="famdesc" class="famdesc"></p>
     <div class="notes">
       <p>가격은 확인 날짜의 정가(할인 전)입니다. 행사·쿠폰으로 실제 가격은 더 낮은 경우가 많으니 링크에서 확인하세요.</p>
       <p>해외 배송 가능 여부는 상품 페이지에서 확인하세요.</p>
+      <p id="note" hidden>예시 데이터입니다. 브랜드만 실제이고 상품명·가격·리뷰·링크는 가상값입니다.</p>
     </div>
-    <p id="note" class="notes" hidden>예시 데이터입니다. 브랜드만 실제이고 상품명·가격·리뷰·링크는 가상값입니다.</p>
+  </aside>
+  <section class="work" aria-labelledby="cmp">
+    <h2 id="cmp" class="cmp"></h2>
     <ol id="products" class="products"></ol>
-  </div>
+  </section>
 </main>
-<footer class="band">
-  <div class="wrap">
-    <p id="count"></p>
-    <p>이 목록은 상품 정보 모음이며 맛이나 품질을 보증하지 않습니다. 가격은 쿠폰·회원가·행사를 뺀 정가(할인 전)이고 확인 날짜 뒤에 바뀌었을 수 있습니다. 차 종류 소개는 일반적인 설명입니다. 구매 전에 상품 페이지에서 가격, 옵션, 배송을 확인하세요.</p>
-  </div>
+
+<footer class="foot">
+  <p id="count"></p>
+  <p>이 목록은 상품 정보 모음이며 맛이나 품질을 보증하지 않습니다. 가격은 쿠폰·회원가·행사를 뺀 정가(할인 전)이고 확인 날짜 뒤에 바뀌었을 수 있습니다. 차 종류 소개는 일반적인 설명입니다. 구매 전에 상품 페이지에서 가격, 옵션, 배송을 확인하세요.</p>
 </footer>
 <script type="module" src="./src/main.ts"></script>
 </body>

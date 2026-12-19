@@ -1,105 +1,179 @@
+/* 찻잎·찻물에서 가져온 색. 강한 색은 '타오바오에서 보기' 하나에만 쓴다 */
 :root {
   color-scheme: light dark;
-  --bg: light-dark(#f1ead9, #221811);      /* 한지 / 밤의 다갈색 */
-  --card: light-dark(#faf6ec, #2c2018);
-  --ink: light-dark(#33251a, #ecdfca);     /* 다갈색 먹 */
-  --mute: light-dark(#6f5c49, #bba991);
-  --line: light-dark(#dacdb2, #47372a);
-  --celadon: light-dark(#477560, #9fc6b0); /* 청자 */
-  --seal: light-dark(#a8321f, #e5806a);    /* 인주 */
-  --btn: light-dark(#3d2b1e, #e6d8bf);
-  --btn-ink: light-dark(#f7f1e4, #2a1d15);
-  /* 한지 섬유 질감: 가로로 늘인 노이즈 */
-  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9 .3' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .42 0 0 0 0 .3 0 0 0 0 .18 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  --title: 'Gowun Batang', 'Noto Serif KR', serif;
-  --sans: 'Noto Sans KR', 'Noto Sans SC', system-ui, sans-serif;
-  --han: 'Noto Serif SC', 'Noto Sans SC', serif;
+  --paper: light-dark(#f4f3ee, #121714);
+  --surface: light-dark(#fcfbf8, #1a201c);
+  --ink: light-dark(#1d2620, #e5e9e1);
+  --mute: light-dark(#56615a, #a3ada4);
+  --line: light-dark(#d9dbd2, #2e3731);
+  --act: light-dark(#2d5a3b, #a6d2b0);      /* 찻잎 */
+  --act-ink: light-dark(#ffffff, #0f2318);
+  --sans: "Instrument Sans", "IBM Plex Sans KR", system-ui, sans-serif;
+  --gap: clamp(1rem, 3vw, 2.5rem);
 }
-:root[data-theme=light] { color-scheme: light; }
-:root[data-theme=dark] { color-scheme: dark; }
-* { box-sizing: border-box; min-width: 0; }
-body { margin: 0; background: var(--grain), var(--bg); color: var(--ink); font: 16px/1.65 var(--sans); overflow-x: clip; word-break: keep-all; overflow-wrap: anywhere; }
-:lang(zh-CN) { font-family: 'Noto Sans SC', var(--sans); }
-:focus-visible { outline: 3px solid var(--celadon); outline-offset: 2px; }
-p, h1, h2, h3, ol, dl, dd { margin: 0; }
-ol { padding: 0; list-style: none; }
-a { color: inherit; }
-b { font-weight: 700; }
-.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
 
-.band { padding-block: clamp(24px, 4vw, 48px); padding-inline: max(5vw, 16px); }
-.wrap { max-width: 1100px; margin-inline: auto; }
-
-/* 머리말: 짧게 */
-.top { padding-bottom: 20px; }
-h1 { display: flex; align-items: center; gap: 10px; font: 700 clamp(30px, 6.4vw, 46px)/1.1 var(--title); letter-spacing: -0.02em; }
-.leaf { width: 1.1em; height: 1.1em; flex: none; color: var(--celadon); }
-.lead { margin-top: 12px; max-width: 38em; }
-.rules { margin-top: 12px; max-width: 38em; }
-.rules summary { display: inline-flex; align-items: center; min-height: 44px; cursor: pointer; color: var(--celadon); font-weight: 700; }
-.rules dl { padding: 4px 0 8px; font-size: 15px; }
-.rules dt { margin-top: 10px; font-weight: 700; color: var(--mute); }
-.rules dd { margin-top: 6px; }
-.rules b { margin-right: 6px; }
-
-/* 도장 */
-.seal {
-  display: inline-block; padding: 0 6px; border: 2px solid currentColor; border-radius: 3px;
-  color: var(--seal); font: 700 14px/1.5 var(--han); white-space: nowrap; rotate: -2deg;
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: 56px; } /* 위에 붙은 분류 탭이 초점 요소를 가리지 않게 */
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 1rem/1.6 var(--sans);
+  word-break: keep-all;
+  overflow-wrap: break-word;
 }
+:lang(zh-CN) { font-family: "Instrument Sans", "Noto Sans SC", sans-serif; }
+p, h1, h2, h3, dl, dd, ol { margin: 0; }
+a { color: inherit; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+h1, h2, h3 { text-wrap: balance; }
+p, dd { text-wrap: pretty; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; border-radius: 4px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
-/* 분류 탭: 위에 붙는다 */
-.fams { position: sticky; top: 0; z-index: 5; background: var(--grain), var(--bg); border-block: 1px solid var(--line); }
-.tabs { display: flex; gap: 2px; max-width: calc(1100px + 2 * max(5vw, 16px)); margin-inline: auto; padding-inline: max(5vw, 16px); overflow-x: auto; scrollbar-width: none; }
-.tabs a { flex: none; display: inline-flex; align-items: center; min-height: 52px; padding: 0 14px; color: var(--mute); font-weight: 500; text-decoration: none; }
-.tabs a[aria-current] { color: var(--ink); font-weight: 700; box-shadow: inset 0 -3px 0 var(--celadon); }
+.top, .pick, .spot, .foot { max-width: 72rem; margin-inline: auto; padding-inline: var(--gap); }
 
-/* 종류 고르기 */
-.pick { scroll-margin-top: 64px; }
-.famdesc { font: 400 18px/1.6 var(--title); }
-.types { margin-top: 14px; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 160px), 1fr)); gap: 8px; }
+/* 머리말: 이름, 한 문장, 접힌 기준 */
+.top { padding-block: 1.5rem 1rem; display: grid; gap: .5rem; }
+.brand { font-weight: 600; font-size: 1rem; }
+.lead { color: var(--mute); max-width: 40em; }
+.rules summary, .more summary {
+  display: inline-flex; align-items: center; min-height: 44px; cursor: pointer;
+  color: var(--mute); text-decoration: underline; text-underline-offset: .2em;
+}
+.rules dl { display: grid; gap: .35rem; padding: .25rem 0 .75rem; max-width: 40em; color: var(--mute); font-size: .9375rem; }
+.rules dt { color: var(--ink); font-weight: 600; margin-top: .5rem; }
+.rules b { color: var(--ink); font-weight: 500; margin-right: .4em; }
+
+/* 고르기: 분류 탭은 위에 붙고, 그 아래 종류 */
+.fams {
+  position: sticky; top: 0; z-index: 2;
+  display: flex; overflow-x: auto; scrollbar-width: none;
+  margin-inline: calc(var(--gap) * -1); padding-inline: var(--gap);
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+}
+.fams::-webkit-scrollbar { display: none; }
+.fams a {
+  flex: none; display: flex; align-items: center; min-height: 48px; padding: 0 .9rem;
+  text-decoration: none; color: var(--mute); font-weight: 500;
+  border-bottom: 3px solid transparent; margin-bottom: -1px;
+}
+.fams a:first-child { padding-left: 0; }
+.fams a[aria-current] { color: var(--ink); font-weight: 600; border-color: var(--act); }
+.types {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(min(10rem, 100%), 1fr));
+  gap: .5rem; padding-block: 1rem 1.5rem;
+}
 .types a {
-  display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 10px; align-content: center;
-  min-height: 60px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px;
-  background: var(--card); text-decoration: none; line-height: 1.35;
+  display: grid; grid-template-columns: auto 1fr; column-gap: .6rem; align-items: center;
+  min-height: 56px; padding: .55rem .75rem; text-decoration: none;
+  background: var(--surface); border: 1px solid var(--line); border-radius: 10px;
 }
-.types a::before { content: ''; grid-row: span 2; width: 14px; height: 14px; margin-top: 3px; border-radius: 50%; background: var(--c); box-shadow: 0 0 0 1px #0000001f; }
-.types a span { font-size: 13px; color: var(--mute); }
-.types a[aria-current] { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); background: linear-gradient(color-mix(in srgb, var(--c) 30%, transparent) 0 0), var(--card); }
-.types a[aria-current] span { color: var(--ink); }
-
-/* 고른 종류 소개: 찻물 색 바탕 */
-.about { margin-top: 20px; padding: clamp(18px, 3vw, 28px); border-radius: 14px; background: linear-gradient(color-mix(in srgb, var(--c) 34%, transparent) 0 0), var(--card); }
-.about h2 { font: 700 clamp(28px, 4.6vw, 36px)/1.15 var(--title); }
-.about h2 span { margin-left: 4px; font: 600 0.55em var(--han); color: var(--mute); }
-.about p { margin-top: 10px; max-width: 40em; font-size: 17px; }
-.about .sub { font-size: 14px; color: var(--mute); }
-.notes { margin-top: 16px; font-size: 14px; color: var(--mute); }
-
-/* 같은 종류 상품 나란히 */
-.products { margin-top: 16px; display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr)); }
-.p { display: flex; flex-direction: column; gap: 8px; padding: 20px; background: var(--card); border: 1px solid var(--line); border-radius: 14px; }
-.low { align-self: flex-start; padding: 0 10px; border: 1px solid var(--celadon); border-radius: 999px; color: var(--celadon); font-size: 13px; font-weight: 700; }
-.p h3 { font: 700 28px/1.2 var(--han); }
-.shop { margin-top: -6px; font-size: 14px; color: var(--mute); }
-.seals { display: flex; gap: 8px; padding-top: 2px; }
-.sum { margin-top: 2px; }
-.per { margin-top: auto; padding-top: 6px; color: var(--mute); font-size: 14px; }
-.per strong { margin-right: 4px; color: var(--ink); font-size: 30px; font-weight: 700; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
-.meter { height: 6px; border-radius: 3px; background: var(--line); overflow: hidden; }
-.meter i { display: block; height: 100%; background: color-mix(in srgb, var(--c) 80%, var(--ink)); }
-.go {
-  margin-top: 8px; display: flex; align-items: center; justify-content: center; min-height: 48px;
-  border-radius: 10px; background: var(--btn); color: var(--btn-ink); font-weight: 700; text-decoration: none;
+.types a::before {
+  content: ""; grid-row: span 2; width: 1.1rem; aspect-ratio: 1; border-radius: 50%;
+  background: var(--c); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ink) 18%, transparent);
 }
-.go:hover { background: color-mix(in srgb, var(--btn) 85%, var(--celadon)); }
-.more summary { display: flex; align-items: center; min-height: 44px; cursor: pointer; color: var(--mute); font-size: 15px; font-weight: 500; }
-.more dl { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 6px 14px; padding: 4px 0 4px; border-top: 1px solid var(--line); padding-top: 12px; font-size: 15px; }
+.types b { font-weight: 600; }
+.types span { color: var(--mute); font-size: .8125rem; line-height: 1.35; }
+.types a[aria-current] { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+
+/* 고른 종류: 찻물 색 원과 큰 이름이 이 화면의 중심 */
+.spot {
+  display: grid; gap: 1.25rem var(--gap);
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: "title" "detail" "work";
+}
+.title {
+  grid-area: title;
+  display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; column-gap: clamp(1rem, 3vw, 1.75rem);
+  padding: clamp(1.25rem, 4vw, 2.25rem);
+  margin-inline: calc(var(--gap) * -1);
+  /* 어두운 화면에서는 진한 찻물 색이 묻히지 않게 더 섞는다 */
+  background: light-dark(color-mix(in srgb, var(--c) 24%, #f4f3ee), color-mix(in srgb, var(--c) 36%, #121714));
+}
+.title::before {
+  content: ""; grid-row: span 2; width: min(16vw, 7rem); aspect-ratio: 1; border-radius: 50%;
+  background: var(--c);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ink) 30%, transparent), 0 0 0 .4rem color-mix(in srgb, var(--ink) 10%, transparent);
+}
+.title h1 { word-break: normal; font-size: clamp(2.25rem, 1.4rem + 4vw, 4rem); font-weight: 600; line-height: 1.1; letter-spacing: -.01em; }
+.fam { font-size: 1.0625rem; margin-top: .35rem; } /* 찻물 색 바탕 위라 흐린 글씨를 쓰지 않는다 */
+.fam span { font-weight: 500; margin-right: .5em; }
+
+.detail { grid-area: detail; display: grid; gap: .75rem; align-content: start; max-width: 40em; }
+.desc { font-size: 1.0625rem; }
+.famdesc { color: var(--mute); }
+.notes { display: grid; gap: .35rem; color: var(--mute); font-size: .875rem; padding-top: .25rem; }
+
+.work { grid-area: work; }
+.cmp { font-size: 1rem; font-weight: 500; color: var(--mute); padding-bottom: .5rem; }
+.products { list-style: none; padding: 0; }
+
+/* 상품 한 줄: 왼쪽은 무엇인지, 오른쪽은 가격 근거와 행동 */
+.p {
+  display: grid; gap: .5rem;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: "who" "per" "meter" "sum" "cert" "go" "more";
+  padding-block: 1.25rem .5rem;
+  border-top: 1px solid var(--line);
+}
+.who { grid-area: who; }
+.who h3 { font-size: 1.375rem; font-weight: 500; line-height: 1.3; }
+.shop { color: var(--mute); font-size: .875rem; }
+.per { grid-area: per; display: flex; flex-wrap: wrap; align-items: baseline; column-gap: .5rem; }
+.yuan { font-family: "Instrument Sans", sans-serif; font-size: 2rem; font-weight: 600; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.unit { color: var(--mute); font-size: .875rem; }
+.low { color: var(--act); font-size: .875rem; font-weight: 600; }
+.meter { grid-area: meter; height: .625rem; border-radius: 99px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); overflow: hidden; }
+.meter i { display: block; height: 100%; min-width: .5rem; border-radius: inherit; background: var(--c); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ink) 40%, transparent); }
+.sum { grid-area: sum; }
+.cert { grid-area: cert; color: var(--mute); font-size: .875rem; }
+.cert b { color: var(--ink); font-weight: 500; }
+.more { grid-area: more; }
+.more dl { display: grid; grid-template-columns: 5.5rem 1fr; gap: .4rem 1rem; padding: .25rem 0 1rem; font-size: .9375rem; }
 .more dt { color: var(--mute); }
 
-footer { margin-top: 24px; border-top: 1px solid var(--line); color: var(--mute); font-size: 14px; }
-footer p + p { margin-top: 8px; max-width: 46em; }
+.ts-button {
+  grid-area: go; justify-self: stretch;
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 48px; padding: .5em 1.25em; border-radius: .5em;
+  background: var(--act); color: var(--act-ink);
+  font-weight: 600; text-decoration: none; touch-action: manipulation;
+}
+.ts-button:focus-visible { outline-offset: 3px; }
+@media (hover: hover) and (pointer: fine) {
+  .ts-button:hover { background: color-mix(in srgb, var(--act) 86%, var(--ink)); }
+  .fams a:hover { color: var(--ink); }
+  .types a:hover { border-color: var(--mute); }
+  .rules summary:hover, .more summary:hover { color: var(--ink); }
+}
+
+.foot { padding-block: 2.5rem 3rem; display: grid; gap: .5rem; color: var(--mute); font-size: .8125rem; }
+.foot p { max-width: 48em; }
+
 @media (max-width: 600px) {
-  .tabs { padding-right: 48px; mask-image: linear-gradient(to right, #000 calc(100% - 48px), transparent); }
-  .tabs a { padding: 0 11px; }
+  .fams { mask-image: linear-gradient(to right, #000 calc(100% - 2.5rem), transparent); padding-right: 2.5rem; }
+  .fams a { padding-inline: .7rem; }
+}
+
+@media (min-width: 860px) {
+  .spot { grid-template-columns: minmax(0, 1.75fr) minmax(16rem, 1fr); grid-template-areas: "title title" "work detail"; }
+  .title { margin-inline: 0; border-radius: 14px; }
+  .detail { position: sticky; top: 4rem; padding-top: 2.1rem; }
+  .p {
+    grid-template-columns: minmax(0, 1fr) minmax(12rem, 15rem); column-gap: 2rem;
+    grid-template-areas: "who per" "sum meter" "cert go" "more more";
+    align-items: start;
+  }
+  .per { justify-content: flex-end; text-align: right; }
+  .meter { align-self: center; }
+  .ts-button { align-self: start; }
+}
+
+@media (forced-colors: active) {
+  .ts-button { border: 1px solid; }
+  .types a[aria-current], .fams a[aria-current] { outline: 2px solid; }
 }
