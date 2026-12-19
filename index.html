@@ -37,9 +37,14 @@
   <main>
     <!-- 메인 화면: 찻집 진열장에서 차를 고른다 -->
     <section class="home" id="home" aria-labelledby="home-title">
-      <h1 id="home-title" tabindex="-1">타오바오 중국차 차림표</h1>
-      <p id="home-desc"></p>
-      <div class="cabinet" id="cabinet"></div>
+      <div class="scene">
+        <div class="sign">
+          <h1 id="home-title" tabindex="-1">타오바오 중국차 차림표</h1>
+          <p id="home-desc"></p>
+        </div>
+        <div class="window" id="window"></div>
+        <div class="cabinet" id="cabinet"></div>
+      </div>
     </section>
 
     <!-- 고른 차: 세로 한자 이름이 이 페이지의 그림이다 -->
@@ -54,6 +59,8 @@
           <dt id="sibs-title"></dt><dd id="sibs"></dd>
         </dl>
       </div>
+      <!-- 진열장에서 고른 차를 작은 선반 위에 -->
+      <div class="pick" id="pick"></div>
     </section>
 
     <!-- 차림표: 100g당 정가가 낮은 순 -->

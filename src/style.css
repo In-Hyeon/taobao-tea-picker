@@ -58,7 +58,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 main { padding: 48px 56px 64px; min-width: 0; }
 
 /* 고른 차: 세로 한자 이름 + 소개 */
-.head { display: grid; grid-template-columns: auto minmax(0, 34em); justify-content: start; gap: 40px; align-items: start; }
+.head { display: grid; grid-template-columns: auto minmax(0, 34em) minmax(0, 1fr); gap: 40px; align-items: start; }
 .v { writing-mode: vertical-rl; font: 700 88px/1 "Noto Serif SC", serif; letter-spacing: .08em; padding-right: 28px; border-right: 1px solid var(--line); }
 h1 { font-size: 40px; line-height: 1.2; font-weight: 700; text-wrap: balance; }
 .kind { display: flex; align-items: center; gap: 10px; margin-top: 8px; color: var(--ink2); }
@@ -126,53 +126,101 @@ footer:empty { display: none; }
   .p { font-size: 18px; }
 }
 
-/* ── 메인 화면: 월넛 진열장 ── */
+/* ── 메인 화면: 격자창 앞 월넛 진열장 ── */
 [data-view="shelf"] .page { display: block; }
 [data-view="shelf"] #nav, [data-view="shelf"] .bar, [data-view="shelf"] #intro, [data-view="shelf"] .menu, [data-view="tea"] #home { display: none; }
+[data-view="shelf"] main { padding-top: 32px; }
 #nav .title a, .bar a { text-decoration: none; }
 #nav .back { margin: 8px 0 -8px; font-size: 14px; }
 #nav .back a { display: inline-flex; align-items: center; min-height: 32px; }
 
-.home h1 { font-size: 32px; line-height: 1.3; font-weight: 700; }
-.home > p { margin-top: 8px; max-width: 36em; color: var(--ink2); }
-
-/* 나뭇결: SVG 잡음을 가로로 길게 늘여 월넛 결을 만든다 (외부 이미지 없음) */
-.cabinet {
+/* 나뭇결과 회벽: SVG 잡음 (외부 이미지 없음) */
+:root {
   --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1600' height='400'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.0025 .09' numOctaves='4' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 .1 0 0 0 0 .05 0 0 0 0 .02 1.9 0 0 0 -.75'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
-  display: flex; flex-wrap: wrap; gap: 14px;
-  margin-top: 32px; padding: 14px; border-radius: 6px;
-  background: var(--grain), linear-gradient(#6b4529, #573620);
-  box-shadow: 0 1px 0 rgb(255 255 255 / .12) inset, 0 -2px 0 rgb(0 0 0 / .3) inset, 0 18px 32px -16px rgb(0 0 0 / .45);
+  --plaster: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' seed='3'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 .95 0 0 0 0 .88 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)'/%3E%3C/svg%3E");
+  --walnut: linear-gradient(#6b4529, #573620);
+}
+
+/* 장면: 어두운 회벽, 오른쪽 위에 창, 창빛이 벽과 진열장 위로 번진다, 바닥은 짙은 마루 */
+.scene {
+  --wx: 70%; /* 창 가운데 가로 위치: 빛 번짐도 여기에 맞춘다 */
+  position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: minmax(300px, auto) auto;
+  padding: 48px 48px 52px; border-radius: 12px; overflow: hidden; isolation: isolate;
+  background:
+    linear-gradient(to top, #15100c 0 40px, #2a211a 40px 42px, transparent 42px),
+    radial-gradient(46% 64% at var(--wx) 32%, rgb(255 224 176 / .3), rgb(255 224 176 / .08) 55%, transparent 80%),
+    var(--plaster), linear-gradient(#2e2a25, #25221e);
+  color: #efe6d6;
+}
+.sign { grid-area: 1 / 1; align-self: center; padding-bottom: 24px; }
+.sign h1 { font-size: 32px; line-height: 1.3; font-weight: 700; text-wrap: balance; }
+.sign p { margin-top: 12px; max-width: 26em; color: #c8bba6; }
+.window { grid-area: 1 / 2 / 3 / 3; justify-self: center; width: min(100%, 440px); margin-top: -8px; z-index: -1; }
+.window svg { display: block; width: 100%; height: auto; filter: drop-shadow(0 6px 10px rgb(0 0 0 / .45)); }
+
+.cabinet {
+  grid-area: 2 / 1 / 3 / 3; position: relative;
+  display: flex; flex-wrap: wrap; gap: 14px; padding: 14px;
+  background:
+    radial-gradient(44% 80% at var(--wx) 0, rgb(255 214 160 / .3), transparent 75%),
+    var(--grain), var(--walnut);
+  box-shadow: inset 0 -2px 0 rgb(0 0 0 / .3), 0 24px 28px -18px rgb(0 0 0 / .8);
+}
+/* 윗장식 테: 창빛을 받아 윗면이 밝다 */
+.cabinet::before {
+  content: ""; position: absolute; left: -12px; right: -12px; top: -16px; height: 16px; border-radius: 3px 3px 0 0;
+  background: linear-gradient(90deg, transparent, rgb(255 222 170 / .28) var(--wx), transparent), linear-gradient(#94653f 0 3px, #5e3c23 3px 9px, #6e4729 9px 12px, #4a2e1a 12px);
+  box-shadow: 0 2px 4px rgb(0 0 0 / .4);
+}
+/* 받침과 다리 */
+.cabinet::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: -22px; height: 22px;
+  background:
+    linear-gradient(#4a2e1a 0 8px, transparent 8px) top / 100% 8px no-repeat,
+    linear-gradient(#3d2615, #2d1b0e) left 16px bottom / 28px 14px no-repeat,
+    linear-gradient(#3d2615, #2d1b0e) right 16px bottom / 28px 14px no-repeat;
 }
 .cubby {
-  flex: 1 1 min(100%, calc(var(--n) * 92px));
+  flex: 1 1 min(100%, calc(var(--n) * 74px + 24px));
   display: flex; flex-direction: column; position: relative;
   padding: 36px 12px 0; border-radius: 2px;
-  /* 안쪽 판: 더 어둡고, 위에서 조명이 비친다 */
-  background: radial-gradient(120% 70% at 50% 0, rgb(255 214 160 / .16), transparent 70%), var(--grain), linear-gradient(#3b2415, #2c1a0e);
+  /* 안쪽 판: 반투명이라 진열장 전체에 깔린 창빛이 창 가까운 칸에서 비쳐 보인다 */
+  background: radial-gradient(120% 70% at 50% 0, rgb(255 214 160 / .12), transparent 70%), var(--grain), linear-gradient(rgb(52 32 18 / .86), rgb(38 23 12 / .92));
   box-shadow: inset 0 10px 14px -6px rgb(0 0 0 / .6), inset 8px 0 12px -8px rgb(0 0 0 / .5), inset -8px 0 12px -8px rgb(0 0 0 / .5);
 }
 /* 놋쇠 이름판 */
 .cubby h2 {
   position: absolute; top: 8px; left: 50%; transform: translateX(-50%);
   padding: 0 10px; border-radius: 2px; font-size: 12px; line-height: 20px; font-weight: 500; color: #3a2a12; white-space: nowrap;
-  background: linear-gradient(#e2c98f, #b8955a); box-shadow: 0 1px 2px rgb(0 0 0 / .5), inset 0 1px 0 rgb(255 255 255 / .4);
+  background: linear-gradient(#e6cf98, #b18c52); box-shadow: 0 1px 2px rgb(0 0 0 / .5), inset 0 1px 0 rgb(255 255 255 / .45), inset 0 -1px 0 rgb(0 0 0 / .15);
 }
-.cubby ul { display: flex; flex-wrap: wrap; justify-content: space-evenly; align-items: flex-end; gap: 4px 8px; flex: 1; padding-bottom: 0; }
-/* 선반 판: 칸 바닥의 밝은 앞면 */
+.cubby ul { display: flex; justify-content: space-evenly; align-items: flex-end; gap: 4px 6px; flex: 1; }
+/* 선반 판 */
 .cubby::after { content: ""; display: block; height: 12px; margin: 0 -12px; background: var(--grain), linear-gradient(#8a5c37, #6a4426); box-shadow: inset 0 1px 0 rgb(255 255 255 / .18), 0 -3px 6px rgb(0 0 0 / .35); }
-.cubby a { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 8px 4px 6px; border-radius: 6px; text-decoration: none; color: #efe2cc; font-size: 13px; line-height: 1.3; text-align: center; }
+.cubby a { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 8px 2px 6px; border-radius: 6px; text-decoration: none; color: #efe2cc; font-size: 13px; line-height: 1.3; text-align: center; }
 .cubby svg { display: block; height: 108px; width: auto; overflow: visible; transition: transform 200ms var(--ease); }
 .cubby a:hover svg { transform: translateY(-4px); }
 .cubby a:hover span { text-decoration: underline; text-underline-offset: 3px; }
-.cubby a:focus-visible { outline-color: #e2c98f; }
+.cubby a:focus-visible, .sign :focus-visible { outline-color: #e6cf98; }
+
+/* 종류 화면: 진열장에서 고른 차를 작은 월넛 선반 위에 */
+.pick { justify-self: end; align-self: end; display: grid; justify-items: center; padding-bottom: 8px; }
+.pick svg { display: block; height: 128px; width: auto; overflow: visible; }
+.pick::after { content: ""; width: 148px; height: 10px; border-radius: 2px; background: var(--grain), linear-gradient(#80552f, #5e3c22); box-shadow: 0 6px 10px -4px rgb(0 0 0 / .45), inset 0 1px 0 rgb(255 255 255 / .2); }
+
 @media (prefers-reduced-motion: reduce) { .cubby svg { transition: none; } }
+@media (max-width: 960px) { .pick { display: none; } .head { grid-template-columns: auto minmax(0, 34em); } }
 @media (max-width: 760px) {
-  .home h1 { font-size: 26px; }
-  .cabinet { gap: 10px; padding: 10px; margin-top: 24px; }
-  .cubby { flex-basis: min(100%, calc(var(--n) * 80px)); padding: 34px 6px 0; }
+  [data-view="shelf"] main { padding: 12px 12px 32px; }
+  .scene { --wx: 50%; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto auto; padding: 32px 14px 44px; }
+  .sign { grid-area: 1 / 1; padding-bottom: 0; }
+  .sign h1 { font-size: 26px; }
+  .window { grid-area: 2 / 1; width: 248px; margin: 24px 0 0; }
+  .cabinet { grid-area: 3 / 1; margin-top: -60px; gap: 10px; padding: 10px; }
+  .cabinet::before { left: -8px; right: -8px; }
+  .cubby { flex-basis: min(100%, calc(var(--n) * 62px + 12px)); padding: 34px 6px 0; }
   .cubby::after { margin: 0 -6px; }
-  .cubby ul { gap: 4px 2px; }
+  .cubby ul { flex-wrap: wrap; gap: 4px 2px; }
   .cubby a { padding-inline: 2px; font-size: 12px; }
   .cubby svg { height: 88px; }
 }
