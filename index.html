@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>타오바오 차 추천</title>
-<meta name="claude:search" content="타오바오·티몰에서 살 수 있는 중국차를 종류별로 골라 한국어로 정리한 추천 목록. 차 종류로 거르고 100g당 가격이나 리뷰 수로 정렬하며, 상품마다 티몰·旗舰店·老字号·非遗 확인 도장, 입문/고급, 해외 배송 여부, 리뷰 요약과 타오바오 링크를 보여 준다. 짙은 찻빛 머리띠와 붉은 도장 배지를 단 카드 목록.">
+<meta name="claude:search" content="타오바오·티몰에서 살 수 있는 중국차를 종류별로 골라 한국어로 정리한 추천 목록. 차 종류로 거르고 100g당 가격이나 리뷰 수로 정렬하며, 상품마다 티몰·旗舰店·老字号·非遗 확인 도장, 정가(할인 전) 기준 100g당 가격과 최저가 표시, 리뷰 요약과 타오바오 링크를 보여 준다. 짙은 찻빛 머리띠와 붉은 도장 배지를 단 카드 목록.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Noto+Sans+SC:wght@400;700&display=swap">
@@ -28,18 +28,20 @@
       <div id="types" class="chips" role="group" aria-label="차 종류"></div>
       <label class="sort">정렬
         <select id="sort">
-          <option value="price">100g당 가격 낮은 순</option>
+          <option value="price">100g당 정가 낮은 순</option>
           <option value="reviews">리뷰 많은 순</option>
         </select>
       </label>
     </div>
+    <p class="info">가격은 확인 날짜의 정가(할인 전)입니다. 행사·쿠폰으로 실제 가격은 더 낮은 경우가 많으니 링크에서 확인하세요.</p>
+    <p class="info">해외 배송 가능 여부는 상품 페이지에서 확인하세요.</p>
     <p id="count" class="count" aria-live="polite"></p>
     <p id="note" class="note" hidden>예시 데이터입니다. 브랜드만 실제이고 상품명·가격·리뷰·링크는 가상값입니다.</p>
     <ul id="list" class="list"></ul>
   </div>
 </main>
 <footer class="band">
-  <p class="wrap">맛을 보장하는 목록이 아닙니다. 공식 스토어 여부, 판매량, 리뷰 내용을 근거로 골랐습니다. 가격은 쿠폰·회원가를 뺀 기본가이고, 확인 날짜 뒤에 바뀌었을 수 있습니다. 老字号·非遗는 상세페이지 로고로 확인한 것만 표시합니다.</p>
+  <p class="wrap">맛을 보장하는 목록이 아닙니다. 공식 스토어 여부, 판매량, 리뷰 내용을 근거로 골랐습니다. 가격은 쿠폰·회원가·행사를 뺀 정가(할인 전)이고, 확인 날짜 뒤에 바뀌었을 수 있습니다. 老字号·非遗는 상세페이지 로고로 확인한 것만 표시합니다.</p>
 </footer>
 <script type="module" src="./src/main.ts"></script>
 </body>
