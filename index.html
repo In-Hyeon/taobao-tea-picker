@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" content="#f7f6f2" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#131715" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#fafaf8" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#121413" media="(prefers-color-scheme: dark)">
   <title>타오바오 중국차 목록</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600&family=Noto+Sans+SC:wght@500&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&family=Noto+Sans+SC:wght@400;500&family=Noto+Serif+SC:wght@600&display=swap">
 </head>
 <body>
 <div class="shell">
@@ -26,25 +26,29 @@
   </nav>
 
   <main>
-    <!-- 벤토: 고른 차 종류 소개 -->
-    <section class="bento" id="intro" aria-labelledby="name">
-      <div class="tile hero">
-        <div id="art"></div>
+    <!-- 고른 차 종류 소개: 글은 왼쪽, 찻잔은 오른쪽 -->
+    <section class="intro" id="intro" aria-labelledby="name">
+      <div class="text">
+        <p class="family" id="family"></p>
         <h1 id="name" tabindex="-1"></h1>
-        <p><span id="zh" lang="zh-CN" translate="no"></span> <span id="family"></span></p>
-        <p id="desc"></p>
+        <p class="zh" id="zh" lang="zh-CN" translate="no"></p>
+        <p class="desc" id="desc"></p>
+        <dl class="facts">
+          <dt>맛과 향</dt><dd id="hint"></dd>
+          <dt id="fam-title"></dt><dd id="fam-desc"></dd>
+          <dt id="sibs-title"></dt><dd id="sibs"></dd>
+        </dl>
       </div>
-      <div class="tile taste"><p class="k">맛과 향</p><p id="hint"></p></div>
-      <div class="tile range"><p class="k">100g당 정가</p><p><span id="range"></span><small id="range-note"></small></p></div>
-      <div class="tile fam"><p class="k" id="fam-title"></p><p id="fam-desc"></p></div>
-      <div class="tile sibs"><p class="k" id="sibs-title"></p><div id="sibs"></div></div>
-      <div class="tile note"><p id="notice"></p></div>
+      <div class="cup" id="art"></div>
     </section>
 
-    <!-- 카드 그리드: 상품 비교 -->
+    <!-- 상품 비교: 같은 눈금의 100g당 정가 -->
     <section class="cmp" aria-labelledby="cmp-title">
-      <h2 id="cmp-title"></h2>
-      <ol class="cards" id="cards"></ol>
+      <div class="cmp-head">
+        <h2 id="cmp-title"></h2>
+        <p id="notice"></p>
+      </div>
+      <ol class="rows" id="cards"></ol>
     </section>
 
     <footer id="foot"></footer>
@@ -52,12 +56,16 @@
 </div>
 
 <template id="card-tpl">
-  <li class="card">
-    <p class="low">100g당 최저가</p>
-    <h3 class="brand" lang="zh-CN" translate="no"></h3>
-    <p class="shop" lang="zh-CN" translate="no"></p>
-    <p class="certs" lang="zh-CN"></p>
-    <p class="yuan"><span></span> <small>100g당 정가</small></p>
+  <li class="row">
+    <div class="who">
+      <h3 class="brand" lang="zh-CN" translate="no"></h3>
+      <p class="shop" lang="zh-CN" translate="no"></p>
+      <p class="certs" lang="zh-CN"></p>
+    </div>
+    <div class="price">
+      <p class="yuan"><span></span><small> / 100g</small></p>
+      <p class="low">100g당 가장 저렴</p>
+    </div>
     <div class="meter" aria-hidden="true"><i></i></div>
     <p class="sum"></p>
     <p class="spec"></p>

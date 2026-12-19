@@ -27,7 +27,7 @@ const card = (t: Tea, max: number) => {
   const c = (document.getElementById('card-tpl') as HTMLTemplateElement).content.cloneNode(true) as DocumentFragment;
   const q = (s: string) => c.querySelector<HTMLElement>(s)!;
   const p = pricePer100g(t);
-  if (t.tier !== '입문') q('.low').remove();
+  if (t.tier === '입문') q('.row').classList.add('cheap'); else q('.low').remove();
   q('.brand').textContent = t.brand;
   q('.shop').textContent = t.shop;
   const certs = [t.checks.laozihao && '中华老字号', t.checks.feiyi && '非遗'].filter(Boolean).join(', ');
@@ -61,7 +61,7 @@ const show = () => {
   if (!fam) { $('name').textContent = '아직 등록된 상품이 없습니다.'; return; }
   const cur = fam.types.find((i) => '#' + i.slug === location.hash) ?? fam.types[0];
   const rows = teas.filter((t) => t.type === cur.type).sort((a, b) => pricePer100g(a) - pricePer100g(b));
-  const lo = pricePer100g(rows[0]), hi = pricePer100g(rows.at(-1)!);
+  const hi = pricePer100g(rows.at(-1)!);
 
   for (const a of $('types').querySelectorAll('a')) {
     if (a.hash === '#' + cur.slug) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
@@ -69,24 +69,21 @@ const show = () => {
   document.documentElement.style.setProperty('--c', cur.color);
   document.title = `${cur.type}: 타오바오 중국차 목록`;
 
-  // 8. 종류 소개 (벤토)
+  // 8. 종류 소개
   $('art').innerHTML = art(cur);
   $('name').textContent = cur.type;
   $('zh').textContent = cur.zh;
-  $('family').textContent = fam.name;
   $('desc').textContent = cur.desc;
   $('hint').textContent = cur.hint;
-  $('range').innerHTML = rows.length > 1 ? `${yuan(lo)}~<wbr>${yuan(hi)}` : yuan(lo);
-  $('range-note').textContent = `상품 ${rows.length}개, 할인 전`;
   $('fam-title').textContent = `${fam.name}란`;
   $('fam-desc').textContent = fam.desc;
   const sibs = fam.types.filter((i) => i !== cur);
-  $('sibs').parentElement!.hidden = !sibs.length;
-  $('sibs-title').textContent = `다른 ${fam.name}`;
+  $('sibs').hidden = $('sibs-title').hidden = !sibs.length;
+  $('sibs-title').textContent = `같은 ${fam.name}`;
   $('sibs').innerHTML = sibs.map((i) => `<a href="#${i.slug}"><i class="dot" style="--k:${i.color}"></i>${i.type}</a>`).join('');
 
-  // 9. 상품 비교 (카드)
-  $('cmp-title').textContent = `${cur.type} 상품 ${rows.length}개, 100g당 정가가 낮은 순`;
+  // 9. 상품 비교 (한 눈금의 100g당 정가)
+  $('cmp-title').textContent = `${cur.type} ${rows.length}개, 100g당 정가가 낮은 순`;
   $('cards').replaceChildren(...rows.map((t) => card(t, hi)));
 };
 

@@ -85,8 +85,8 @@ export const art = (info: TeaInfo) => {
 <ellipse cx="112" cy="124" rx="76" ry="72" fill="#3b2a1a" opacity=".18" filter="url(#${id}s)"/>
 <circle cx="106" cy="114" r="74" fill="url(#${id}p)" stroke="#0000001a"/>
 <circle cx="106" cy="114" r="60" fill="url(#${id}l)" stroke="#00000026" stroke-width="1.5"/>
-<path d="M66 88a48 48 0 0 1 34-26" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".55"/>
-<ellipse cx="136" cy="146" rx="9" ry="4" fill="#fff" opacity=".22" transform="rotate(-30 136 146)"/>
+<circle cx="106" cy="114" r="59" fill="none" stroke="#fff" stroke-width="1" opacity=".35"/>
+<ellipse cx="84" cy="94" rx="14" ry="7" fill="#fff" opacity=".14" transform="rotate(-35 84 94)"/>
 <g filter="drop-shadow(1px 2px 1.5px #3b2a1a55)" transform="translate(232 118) scale(1.3) translate(-232 -118)">${leaves(info.slug)}</g>
 </svg>`;
 };
