@@ -91,3 +91,56 @@ export const windowArt = `<svg viewBox="0 0 400 400" aria-hidden="true">
   <polygon points="${IN}" fill="none" stroke="#d6a26a" stroke-width="1.5" opacity=".55"/>
   <polygon points="${OUT}" fill="none" stroke="#1d1209" stroke-width="2"/>
 </svg>`;
+
+// 간판 양옆에 거는 종이 등롱. 안에서 불이 비친다
+export const lanternArt = `<svg viewBox="0 0 80 176" aria-hidden="true">
+  <defs>
+    <radialGradient id="lan-glow" cx=".5" cy=".45" r=".6"><stop offset="0" stop-color="#ffd49a"/><stop offset=".45" stop-color="#e9824f"/><stop offset="1" stop-color="#9c3424"/></radialGradient>
+  </defs>
+  <path d="M40 0V30" stroke="#1d120a" stroke-width="2"/>
+  <rect x="26" y="28" width="28" height="9" rx="2" fill="#2b1a0f"/>
+  <ellipse cx="40" cy="84" rx="34" ry="48" fill="url(#lan-glow)"/>
+  <g fill="none" stroke="#7a2a1c" stroke-width="1" opacity=".45">
+    <path d="M40 36V132"/><ellipse cx="40" cy="84" rx="20" ry="48"/><ellipse cx="40" cy="84" rx="31" ry="48"/>
+  </g>
+  <g stroke="#5c2016" stroke-width=".8" opacity=".35"><path d="M10 60H70M7 84H73M10 108H70"/></g>
+  <rect x="26" y="130" width="28" height="9" rx="2" fill="#2b1a0f"/>
+  <path d="M40 139V148" stroke="#2b1a0f" stroke-width="3"/>
+  <g stroke="#a8372a" stroke-width="1.4"><path d="M35 148V174M38 148V176M40 148V176M42 148V176M45 148V174"/></g>
+</svg>`;
+
+// 진열장 윗면에 놓는 자사(紫砂) 찻주전자와 찻잔 둘
+export const teapotArt = `<svg class="teaset" viewBox="0 0 170 70" aria-hidden="true">
+  <defs>
+    <radialGradient id="clay" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#9a5a44"/><stop offset=".6" stop-color="#6b3527"/><stop offset="1" stop-color="#3f1d14"/></radialGradient>
+  </defs>
+  <ellipse cx="80" cy="68" rx="78" ry="3" fill="#000" opacity=".45"/>
+  <path d="M28 40 C14 36 8 26 6 18 C12 24 20 28 30 30 Z" fill="url(#clay)"/>
+  <path d="M96 34 C112 30 116 50 98 56" fill="none" stroke="#56291d" stroke-width="5" stroke-linecap="round"/>
+  <ellipse cx="62" cy="46" rx="38" ry="22" fill="url(#clay)"/>
+  <rect x="34" y="62" width="56" height="5" rx="2" fill="#3f1d14"/>
+  <ellipse cx="62" cy="26" rx="20" ry="4.5" fill="#56291d"/>
+  <ellipse cx="62" cy="24" rx="16" ry="3.5" fill="url(#clay)"/>
+  <circle cx="62" cy="18" r="4.5" fill="url(#clay)"/>
+  <path d="M40 38 C48 32 60 30 70 31" fill="none" stroke="#fff" stroke-width="1.5" opacity=".18" stroke-linecap="round"/>
+  <g>
+    <path d="M118 52 H140 L136 66 H122 Z" fill="#e9e2d2"/><ellipse cx="129" cy="52" rx="11" ry="2.5" fill="#c9bfa8"/>
+    <path d="M146 52 H168 L164 66 H150 Z" fill="#e9e2d2"/><ellipse cx="157" cy="52" rx="11" ry="2.5" fill="#c9bfa8"/>
+    <path d="M120 54 H138" stroke="#2f6b5a" stroke-width="1" opacity=".7"/><path d="M148 54 H166" stroke="#2f6b5a" stroke-width="1" opacity=".7"/>
+  </g>
+</svg>`;
+
+// 창 양옆 벽에 거는 족자: 비단 테두리, 종이에 큰 글자 하나와 붉은 인장
+export const scrollArt = (ch: string) => `<svg viewBox="0 0 92 196" aria-hidden="true">
+  <path d="M46 0 L20 16 M46 0 L72 16" stroke="#120b06" stroke-width="1.5" fill="none"/>
+  <circle cx="46" cy="1.5" r="2" fill="#6b5a3a"/>
+  <rect x="10" y="14" width="72" height="6" rx="3" fill="#3b2516"/>
+  <rect x="12" y="20" width="68" height="164" fill="#4b4336"/>
+  <rect x="12" y="20" width="68" height="164" fill="url(#round)" opacity=".35"/>
+  <rect x="20" y="40" width="52" height="124" fill="#e6dcc6"/>
+  <rect x="20" y="40" width="52" height="124" fill="url(#round)" opacity=".25"/>
+  <text x="46" y="98" text-anchor="middle" dominant-baseline="central" font-family="Noto Serif SC, serif" font-weight="700" font-size="44" fill="#1f1a16">${ch}</text>
+  <rect x="52" y="140" width="9" height="9" fill="#a4372a"/>
+  <rect x="6" y="184" width="80" height="7" rx="3.5" fill="#3b2516"/>
+  <rect x="2" y="184" width="8" height="7" rx="2" fill="#24150c"/><rect x="82" y="184" width="8" height="7" rx="2" fill="#24150c"/>
+</svg>`;

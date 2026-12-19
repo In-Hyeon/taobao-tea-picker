@@ -127,9 +127,9 @@ footer:empty { display: none; }
 }
 
 /* ── 메인 화면: 격자창 앞 월넛 진열장 ── */
-[data-view="shelf"] .page { display: block; }
+[data-view="shelf"] .page { display: block; max-width: none; }
 [data-view="shelf"] #nav, [data-view="shelf"] .bar, [data-view="shelf"] #intro, [data-view="shelf"] .menu, [data-view="tea"] #home { display: none; }
-[data-view="shelf"] main { padding-top: 32px; }
+[data-view="shelf"] main { padding: 0; }
 #nav .title a, .bar a { text-decoration: none; }
 #nav .back { margin: 8px 0 -8px; font-size: 14px; }
 #nav .back a { display: inline-flex; align-items: center; min-height: 32px; }
@@ -141,25 +141,41 @@ footer:empty { display: none; }
   --walnut: linear-gradient(#6b4529, #573620);
 }
 
-/* 장면: 어두운 회벽, 오른쪽 위에 창, 창빛이 벽과 진열장 위로 번진다, 바닥은 짙은 마루 */
+/* 장면: 화면 가득 어두운 회벽. 가운데 위에 간판, 그 아래 격자창, 창 앞에 진열장. 간판 양옆에 등롱 */
 .scene {
-  --wx: 70%; /* 창 가운데 가로 위치: 빛 번짐도 여기에 맞춘다 */
-  position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: minmax(300px, auto) auto;
-  padding: 48px 48px 52px; border-radius: 12px; overflow: hidden; isolation: isolate;
+  --wx: 50%; /* 창 가운데 가로 위치: 진열장 위 빛 번짐도 여기에 맞춘다 */
+  position: relative; display: grid; justify-items: center; min-height: 100vh;
+  padding: 0 32px 52px; overflow: hidden; isolation: isolate;
   background:
     linear-gradient(to top, #15100c 0 40px, #2a211a 40px 42px, transparent 42px),
-    radial-gradient(46% 64% at var(--wx) 32%, rgb(255 224 176 / .3), rgb(255 224 176 / .08) 55%, transparent 80%),
+    radial-gradient(560px 500px at 50% 420px, rgb(255 224 176 / .3), rgb(255 224 176 / .08) 55%, transparent 80%),
     var(--plaster), linear-gradient(#2e2a25, #25221e);
-  color: #efe6d6;
+  color: #efe6d6; text-align: center;
 }
-.sign { grid-area: 1 / 1; align-self: center; padding-bottom: 24px; }
-.sign h1 { font-size: 32px; line-height: 1.3; font-weight: 700; text-wrap: balance; }
-.sign p { margin-top: 12px; max-width: 26em; color: #c8bba6; }
-.window { grid-area: 1 / 2 / 3 / 3; justify-self: center; width: min(100%, 440px); margin-top: -8px; z-index: -1; }
+/* 간판(牌匾): 옻칠한 나무판에 금색 글자, 두 줄로 매단다 */
+.plaque {
+  position: relative; margin-top: 44px; padding: 14px 40px 16px; border-radius: 3px;
+  background: var(--grain), linear-gradient(#3b2516, #24150c);
+  box-shadow: inset 0 0 0 2px #b8955a, inset 0 0 0 6px #24150c, inset 0 0 0 7px rgb(184 149 90 / .55), 0 10px 18px -8px rgb(0 0 0 / .7);
+}
+.plaque::before, .plaque::after { content: ""; position: absolute; bottom: 100%; width: 2px; height: 44px; background: #120b06; }
+.plaque::before { left: 22%; } .plaque::after { right: 22%; }
+.plaque h1 { font-size: 30px; line-height: 1.3; font-weight: 700; letter-spacing: .04em; color: #e4c78d; text-shadow: 0 1px 0 rgb(0 0 0 / .7); }
+.sign { margin-top: 16px; max-width: 30em; color: #c8bba6; text-wrap: balance; }
+.window { width: min(100%, 420px); margin-top: 24px; z-index: -1; }
 .window svg { display: block; width: 100%; height: auto; filter: drop-shadow(0 6px 10px rgb(0 0 0 / .45)); }
+.lantern { position: absolute; top: 0; width: 72px; z-index: -1; }
+.lantern svg { display: block; width: 100%; height: auto; filter: drop-shadow(0 0 26px rgb(255 168 96 / .5)); }
+/* 족자: 창 양옆 벽, 진열장 위 찻주전자보다 높이 */
+.hang { position: absolute; top: 216px; width: 84px; z-index: -1; }
+.hang svg { display: block; width: 100%; height: auto; filter: drop-shadow(0 8px 10px rgb(0 0 0 / .45)); }
+.hang.l { left: calc(50% - 370px); } .hang.r { right: calc(50% - 370px); }
+@media (max-width: 960px) { .hang { display: none; } }
+.lantern.l { left: max(16px, calc(50% - 440px)); }
+.lantern.r { right: max(16px, calc(50% - 440px)); }
 
 .cabinet {
-  grid-area: 2 / 1 / 3 / 3; position: relative;
+  position: relative; width: min(100%, 1040px); margin-top: -168px; text-align: start;
   display: flex; flex-wrap: wrap; gap: 14px; padding: 14px;
   background:
     radial-gradient(44% 80% at var(--wx) 0, rgb(255 214 160 / .3), transparent 75%),
@@ -201,7 +217,9 @@ footer:empty { display: none; }
 .cubby svg { display: block; height: 108px; width: auto; overflow: visible; transition: transform 200ms var(--ease); }
 .cubby a:hover svg { transform: translateY(-4px); }
 .cubby a:hover span { text-decoration: underline; text-underline-offset: 3px; }
-.cubby a:focus-visible, .sign :focus-visible { outline-color: #e6cf98; }
+.cubby a:focus-visible, .plaque :focus-visible { outline-color: #e6cf98; }
+/* 진열장 윗면의 찻주전자와 찻잔 (윗장식 테 16px 위) */
+.cabinet .teaset { position: absolute; bottom: calc(100% + 16px); left: 5%; width: 170px; height: auto; }
 
 /* 종류 화면: 진열장에서 고른 차를 작은 월넛 선반 위에 */
 .pick { justify-self: end; align-self: end; display: grid; justify-items: center; padding-bottom: 8px; }
@@ -211,12 +229,19 @@ footer:empty { display: none; }
 @media (prefers-reduced-motion: reduce) { .cubby svg { transition: none; } }
 @media (max-width: 960px) { .pick { display: none; } .head { grid-template-columns: auto minmax(0, 34em); } }
 @media (max-width: 760px) {
-  [data-view="shelf"] main { padding: 12px 12px 32px; }
-  .scene { --wx: 50%; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto auto; padding: 32px 14px 44px; }
-  .sign { grid-area: 1 / 1; padding-bottom: 0; }
-  .sign h1 { font-size: 26px; }
-  .window { grid-area: 2 / 1; width: 248px; margin: 24px 0 0; }
-  .cabinet { grid-area: 3 / 1; margin-top: -60px; gap: 10px; padding: 10px; }
+  .scene { padding: 0 14px 44px; }
+  .scene { background:
+    linear-gradient(to top, #15100c 0 34px, #2a211a 34px 36px, transparent 36px),
+    radial-gradient(340px 320px at 50% 330px, rgb(255 224 176 / .3), rgb(255 224 176 / .08) 55%, transparent 80%),
+    var(--plaster), linear-gradient(#2e2a25, #25221e); }
+  .lantern { display: none; }
+  .plaque { margin-top: 32px; padding: 10px 20px 12px; }
+  .plaque::before, .plaque::after { height: 32px; }
+  .plaque h1 { font-size: 21px; }
+  .sign { font-size: 14px; }
+  .window { width: 240px; margin-top: 20px; }
+  .cabinet { margin-top: -84px; gap: 10px; padding: 10px; }
+  .cabinet .teaset { width: 116px; left: 3%; }
   .cabinet::before { left: -8px; right: -8px; }
   .cubby { flex-basis: min(100%, calc(var(--n) * 62px + 12px)); padding: 34px 6px 0; }
   .cubby::after { margin: 0 -6px; }

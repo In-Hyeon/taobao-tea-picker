@@ -2,7 +2,7 @@ import './style.css';
 import data from '../data/teas.json'; // 예시 데이터: '../data/sample.json'
 import { TEA_TYPES, pricePer100g, type Tea } from './types.ts';
 import { FAMILIES } from './guide.ts';
-import { teaArt, artWidth, windowArt } from './shelf.ts';
+import { teaArt, artWidth, windowArt, lanternArt, teapotArt, scrollArt } from './shelf.ts';
 
 // 타오바오에서 온 글(상품명, 상점, 요약, 리뷰 등)은 모두 textContent로만 넣는다.
 // innerHTML에는 guide.ts·shelf.ts의 상수만 들어간다.
@@ -27,8 +27,11 @@ $('home-desc').textContent = families.length
   ? `티몰 공식 스토어에서 파는 중국차 ${families.flatMap((f) => f.types).length}종을 진열장에 놓았습니다. 마음에 드는 차를 누르면 소개와 100g당 가격이 나옵니다.`
   : '아직 등록된 상품이 없습니다';
 $('window').innerHTML = windowArt;
+$('lantern-l').innerHTML = $('lantern-r').innerHTML = lanternArt;
+$('scroll-l').innerHTML = scrollArt('茶');
+$('scroll-r').innerHTML = scrollArt('香');
 $('cabinet').innerHTML = families.map((f) => `<section class="cubby" style="--n:${f.types.reduce((n, i) => n + artWidth(i), 0)}"><h2>${f.name}</h2><ul>${f.types.map((i) =>
-  `<li><a href="#${i.slug}">${teaArt(i)}<span>${i.type}</span></a></li>`).join('')}</ul></section>`).join('');
+  `<li><a href="#${i.slug}">${teaArt(i)}<span>${i.type}</span></a></li>`).join('')}</ul></section>`).join('') + teapotArt;
 
 // 차림표 한 줄
 const item = (t: Tea) => {
