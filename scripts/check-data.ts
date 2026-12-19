@@ -37,7 +37,7 @@ export function validate(data: unknown): string[] {
 
     if (!(TEA_TYPES as readonly unknown[]).includes(t.type)) at(`type: 대상 차 종류가 아님 (${String(t.type)})`);
     if (!(TIERS as readonly unknown[]).includes(t.tier)) at(`tier: 입문 또는 고급이어야 함`);
-    if (typeof t.shop === 'string' && !t.shop.includes('旗舰店')) at('shop: 상점명에 旗舰店이 없음');
+    if (typeof t.shop === 'string' && !t.shop.includes('旗舰')) at('shop: 상점명에 旗舰(店)이 없음');
 
     for (const f of ['price_cny', 'weight_g'] as const)
       if (typeof t[f] !== 'number' || !Number.isFinite(t[f]) || t[f] <= 0) at(`${f}: 0보다 큰 숫자여야 함`);

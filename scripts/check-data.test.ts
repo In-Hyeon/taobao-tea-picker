@@ -21,7 +21,7 @@ fails([ok, { ...pricier, id: '1' }], 'id 중복');
 fails([{ ...ok, url: 'https://evil.example/taobao.com' }], 'url');
 fails([{ ...ok, url: 'http://detail.tmall.com/x' }], 'url');
 fails([{ ...ok, type: '홍차' }], 'type');
-fails([{ ...ok, shop: '大益专营店' }], '旗舰店');
+fails([{ ...ok, shop: '大益专营店' }], '旗舰');
 fails([{ ...ok, checks: { ...ok.checks, tmall: false } }], 'checks.tmall');
 fails([{ ...ok, weight_g: 0 }], 'weight_g');
 fails([{ ...ok, reviews: 10.5 }], 'reviews');
