@@ -53,7 +53,9 @@ h1 { font-size: clamp(34px, 6vw, 52px); line-height: 1.05; font-weight: 900; let
 .chips button[aria-pressed=true] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
 .sort { display: flex; gap: 10px; align-items: center; color: var(--mute); font-size: 15px; }
 select { border-radius: 10px; padding-inline: 12px; }
-.count { margin-top: 20px; font-weight: 700; }
+.info { margin-top: 20px; font-size: 15px; }
+.info + .info { margin-top: 2px; }
+.count { margin-top: 16px; font-weight: 700; }
 .note { margin-top: 4px; font-size: 13px; color: var(--mute); }
 
 /* 카드 목록 */
@@ -61,9 +63,7 @@ select { border-radius: 10px; padding-inline: 12px; }
 .card { display: flex; flex-direction: column; gap: 8px; padding: 20px; background: var(--bg); border: 1px solid var(--line); border-radius: 16px; }
 .row { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
 .type { font-size: 14px; color: var(--mute); font-weight: 500; }
-.tier { font-size: 13px; font-weight: 700; padding: 3px 10px; border-radius: 999px; }
-.tier.easy { color: var(--jade); background: color-mix(in srgb, var(--jade) 14%, transparent); }
-.tier.fine { color: var(--bg); background: var(--ink); }
+.tier { font-size: 13px; font-weight: 700; padding: 3px 10px; border-radius: 999px; color: var(--jade); background: color-mix(in srgb, var(--jade) 14%, transparent); }
 h2 { font-size: 30px; line-height: 1.1; font-weight: 700; }
 .shop { margin-top: -6px; font-size: 14px; color: var(--mute); }
 .zh { font-size: 14px; color: var(--mute); }
