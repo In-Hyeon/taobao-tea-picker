@@ -269,18 +269,45 @@ body[data-view="tea"] {
   background: var(--plaster), linear-gradient(#2e2a25, #25221e) fixed;
 }
 body[data-view="tea"] .page {
-  position: relative; margin: 48px auto; min-height: calc(100vh - 96px);
-  background: var(--hanji), var(--paper);
+  position: relative; isolation: isolate; margin: 72px auto 64px; min-height: calc(100vh - 136px);
+  background:
+    linear-gradient(rgb(70 45 20 / .2), transparent 14px) top / 100% 14px no-repeat,
+    linear-gradient(to top, rgb(70 45 20 / .2), transparent 16px) bottom / 100% 16px no-repeat,
+    var(--hanji), var(--paper);
   box-shadow: 0 0 0 1px rgb(0 0 0 / .3), 0 28px 44px -16px rgb(0 0 0 / .7), inset 0 0 80px rgb(120 90 50 / .14);
 }
-/* 위아래 월넛 막대 */
-body[data-view="tea"] .page::before, body[data-view="tea"] .page::after {
-  content: ""; position: absolute; left: -16px; right: -16px; height: 16px; border-radius: 8px;
-  background: var(--grain), linear-gradient(#8a5c37, #5e3c22 60%, #3f2614);
-  box-shadow: 0 4px 8px rgb(0 0 0 / .5);
+/* 가장자리 구김: 구김 질감을 가장자리 띠에만 보이게 가린다 */
+.paper-edge { display: none; }
+body[data-view="tea"] .paper-edge {
+  --edge: 120px;
+  display: block; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: var(--crumple); mix-blend-mode: overlay; opacity: .85;
+  --m: linear-gradient(to right, #000, transparent var(--edge), transparent calc(100% - var(--edge)), #000), linear-gradient(#000, transparent calc(var(--edge) * .8), transparent calc(100% - var(--edge) * .8), #000);
+  -webkit-mask: var(--m); mask: var(--m);
 }
-body[data-view="tea"] .page::before { top: -12px; }
-body[data-view="tea"] .page::after { bottom: -12px; }
+/* 족자 막대: 둥근 원통 나무, 양 끝에 흑단 마개와 놋쇠 고리. 위 막대는 끈으로 벽 못에 건다, 아래 막대는 더 굵다 */
+body[data-view="tea"] .page::before, body[data-view="tea"] .page::after {
+  content: ""; position: absolute; pointer-events: none; filter: drop-shadow(0 3px 3px rgb(0 0 0 / .5));
+  --rod: linear-gradient(#5e3c22, #b0814f 22%, #8a5c37 40%, #5a381f 70%, #2f1c0e);
+}
+body[data-view="tea"] .page::before {
+  top: -54px; left: -22px; right: -22px; height: 58px;
+  background:
+    radial-gradient(circle at 50% 4px, #d9b46e 0 2.5px, #3a2816 3px 4px, transparent 4.5px),
+    var(--cord) center top / 56% 44px no-repeat,
+    var(--cap-l) left bottom / 30px 18px no-repeat,
+    var(--cap-r) right bottom / 30px 18px no-repeat,
+    var(--grain) center bottom 2px / calc(100% - 52px) 14px no-repeat,
+    var(--rod) center bottom 2px / calc(100% - 52px) 14px no-repeat;
+}
+body[data-view="tea"] .page::after {
+  bottom: -18px; left: -24px; right: -24px; height: 24px;
+  background:
+    var(--cap-bl) left center / 30px 24px no-repeat,
+    var(--cap-br) right center / 30px 24px no-repeat,
+    var(--grain) center / calc(100% - 54px) 20px no-repeat,
+    var(--rod) center / calc(100% - 54px) 20px no-repeat;
+}
 body[data-view="tea"] #nav { max-height: 100%; }
 body[data-view="tea"] #notice { border-bottom-color: rgb(43 38 34 / .75); }
 /* 종이 위에서는 선반 없이 차통만 (그림자는 그림 안에 있다) */
@@ -290,4 +317,13 @@ body[data-view="tea"] .pick::after { display: none; }
   body[data-view="tea"] .page::before, body[data-view="tea"] .page::after { display: none; }
   body[data-view="tea"] .bar, body[data-view="tea"] #nav { background: var(--hanji), var(--paper); }
   body[data-view="tea"] #nav { max-height: none; }
+  body[data-view="tea"] .paper-edge { --edge: 48px; }
 }
+body[data-view="tea"] #nav { scrollbar-color: rgb(43 38 34 / .3) transparent; }
+
+/* 페이지 스크롤바: 어두운 벽 위의 월넛 막대 */
+::-webkit-scrollbar { width: 14px; height: 14px; }
+::-webkit-scrollbar-track, ::-webkit-scrollbar-corner { background: #1f1b17; }
+::-webkit-scrollbar-thumb { border: 3px solid #1f1b17; border-radius: 7px; background: linear-gradient(90deg, #3f2614, #a0714a 35%, #7a4f2d 58%, #3f2614) padding-box; }
+::-webkit-scrollbar-thumb:hover { background: linear-gradient(90deg, #4a2e1a, #b88a5c 35%, #8a5c37 58%, #4a2e1a) padding-box; }
+@supports not selector(::-webkit-scrollbar) { html { scrollbar-color: #7a4f2d #1f1b17; } }

@@ -161,3 +161,30 @@ export const hanji = () => {
     <rect width="600" height="600" filter="url(#m)"/><rect width="600" height="600" filter="url(#g)"/>${fibers}</svg>`;
   return `url("data:image/svg+xml,${encodeURIComponent(svg)}")`;
 };
+
+const dataUrl = (svg: string) => `url("data:image/svg+xml,${encodeURIComponent(svg)}")`;
+
+// 종이 가장자리 구김: 주름 잡음에 빛을 비춰 그늘과 밝은 면을 만든다. 평평한 곳은 회색 50%라 soft-light로 얹으면 티가 안 난다
+export const crumple = () => dataUrl(`<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600">
+  <filter id="c" x="0" y="0" width="100%" height="100%">
+    <feTurbulence type="turbulence" baseFrequency=".007 .009" numOctaves="4" seed="9" stitchTiles="stitch"/>
+    <feDiffuseLighting surfaceScale="5" lighting-color="#fff"><feDistantLight azimuth="235" elevation="50"/></feDiffuseLighting>
+    <feComponentTransfer><feFuncR type="linear" slope=".65"/><feFuncG type="linear" slope=".65"/><feFuncB type="linear" slope=".65"/></feComponentTransfer>
+  </filter>
+  <rect width="600" height="600" filter="url(#c)"/></svg>`);
+
+// 족자 막대 끝 마개(軸頭): 흑단에 놋쇠 고리. side는 막대의 어느 쪽 끝인지
+export const rodCap = (side: 'l' | 'r', h: number) => {
+  const w = 30, ring = side === 'l' ? w - 6 : 3;
+  return dataUrl(`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">
+  <defs>
+    <linearGradient id="e" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a4434"/><stop offset=".22" stop-color="#8a705c"/><stop offset=".45" stop-color="#2c1d14"/><stop offset="1" stop-color="#120a06"/></linearGradient>
+    <linearGradient id="b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8c6a34"/><stop offset=".25" stop-color="#f0d79a"/><stop offset=".55" stop-color="#b38a48"/><stop offset="1" stop-color="#5e4520"/></linearGradient>
+  </defs>
+  <rect x="${side === 'l' ? 0 : 0}" y="0" width="${w}" height="${h}" rx="${h / 2.6}" fill="url(#e)"/>
+  <rect x="${ring}" y="0" width="3" height="${h}" fill="url(#b)"/></svg>`);
+};
+
+// 위 막대를 벽 못에 거는 끈 (가로로 늘려도 선 굵기는 그대로)
+export const rodCord = () => dataUrl(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 40" preserveAspectRatio="none">
+  <path d="M18 40 L50 2 L82 40" fill="none" stroke="#1a110a" stroke-width="1.6" vector-effect="non-scaling-stroke"/></svg>`);

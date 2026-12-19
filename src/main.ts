@@ -2,7 +2,7 @@ import './style.css';
 import data from '../data/teas.json'; // 예시 데이터: '../data/sample.json'
 import { TEA_TYPES, pricePer100g, type Tea } from './types.ts';
 import { FAMILIES } from './guide.ts';
-import { teaArt, artWidth, windowArt, lanternArt, teapotArt, scrollArt, hanji } from './shelf.ts';
+import { teaArt, artWidth, windowArt, lanternArt, teapotArt, scrollArt, hanji, crumple, rodCap, rodCord } from './shelf.ts';
 
 // 타오바오에서 온 글(상품명, 상점, 요약, 리뷰 등)은 모두 textContent로만 넣는다.
 // innerHTML에는 guide.ts·shelf.ts의 상수만 들어간다.
@@ -26,7 +26,11 @@ $('types').innerHTML = families.map((f) => `<section><h2>${f.name}</h2><ul>${f.t
 $('home-desc').textContent = families.length
   ? `티몰 공식 스토어에서 파는 중국차 ${families.flatMap((f) => f.types).length}종을 진열장에 놓았습니다. 마음에 드는 차를 누르면 소개와 100g당 가격이 나옵니다.`
   : '아직 등록된 상품이 없습니다';
-document.documentElement.style.setProperty('--hanji', hanji());
+// 종이·막대 질감은 CSS 변수로 넘긴다
+for (const [k, v] of Object.entries({
+  '--hanji': hanji(), '--crumple': crumple(), '--cord': rodCord(),
+  '--cap-l': rodCap('l', 18), '--cap-r': rodCap('r', 18), '--cap-bl': rodCap('l', 24), '--cap-br': rodCap('r', 24),
+})) document.documentElement.style.setProperty(k, v);
 $('window').innerHTML = windowArt;
 $('lantern-l').innerHTML = $('lantern-r').innerHTML = lanternArt;
 $('scroll-l').innerHTML = scrollArt('茶');
