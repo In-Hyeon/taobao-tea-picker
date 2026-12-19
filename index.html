@@ -12,20 +12,36 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&family=Noto+Serif+SC:wght@400;700&display=swap">
 </head>
 <body>
+<!-- 진열장 그림이 함께 쓰는 재질: 주석, 원통 그늘, 병차 포장지 -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="pewter"><stop offset="0" stop-color="#5f605c"/><stop offset=".28" stop-color="#b9bab5"/><stop offset=".4" stop-color="#e9eae5"/><stop offset=".62" stop-color="#9a9b96"/><stop offset="1" stop-color="#50514d"/></linearGradient>
+    <linearGradient id="round"><stop offset="0" stop-color="#000" stop-opacity=".28"/><stop offset=".35" stop-color="#fff" stop-opacity=".12"/><stop offset=".6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".32"/></linearGradient>
+    <radialGradient id="paper" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#f4eedf"/><stop offset=".75" stop-color="#e2d7bd"/><stop offset="1" stop-color="#c2b392"/></radialGradient>
+  </defs>
+</svg>
 <div class="page">
   <header class="bar">
-    <b>타오바오 중국차 차림표</b>
+    <a href="#">타오바오 중국차 차림표</a>
     <button type="button" popovertarget="nav">차 고르기</button>
   </header>
 
   <!-- 데스크톱: 왼쪽 차림표 목차, 휴대폰: '차 고르기'로 여는 전체 화면 목록 -->
   <nav id="nav" popover aria-label="차 종류">
-    <p class="title">타오바오 중국차 차림표</p>
+    <p class="title"><a href="#">타오바오 중국차 차림표</a></p>
+    <p class="back"><a href="#">진열장으로</a></p>
     <div class="close"><b>차 고르기</b><button type="button" popovertarget="nav" popovertargetaction="hide">닫기</button></div>
     <div id="types"></div>
   </nav>
 
   <main>
+    <!-- 메인 화면: 찻집 진열장에서 차를 고른다 -->
+    <section class="home" id="home" aria-labelledby="home-title">
+      <h1 id="home-title" tabindex="-1">타오바오 중국차 차림표</h1>
+      <p id="home-desc"></p>
+      <div class="cabinet" id="cabinet"></div>
+    </section>
+
     <!-- 고른 차: 세로 한자 이름이 이 페이지의 그림이다 -->
     <section class="head" id="intro" aria-labelledby="name">
       <p class="v" id="zh" lang="zh-CN" translate="no"></p>

@@ -2,9 +2,10 @@ import './style.css';
 import data from '../data/teas.json'; // 예시 데이터: '../data/sample.json'
 import { TEA_TYPES, pricePer100g, type Tea } from './types.ts';
 import { FAMILIES } from './guide.ts';
+import { teaArt, artWidth } from './shelf.ts';
 
 // 타오바오에서 온 글(상품명, 상점, 요약, 리뷰 등)은 모두 textContent로만 넣는다.
-// innerHTML에는 guide.ts의 상수만 들어간다.
+// innerHTML에는 guide.ts·shelf.ts의 상수만 들어간다.
 const teas = data as Tea[];
 const $ = (id: string) => document.getElementById(id)!;
 const yuan = (n: number) => '¥' + n.toLocaleString('ko-KR', { maximumFractionDigits: 0 });
@@ -20,6 +21,13 @@ const families = FAMILIES
 // 차 고르기: 분류별 목차 (휴대폰은 '차 고르기' 목록)
 $('types').innerHTML = families.map((f) => `<section><h2>${f.name}</h2><ul>${f.types.map((i) =>
   `<li><a href="#${i.slug}">${i.type}</a></li>`).join('')}</ul></section>`).join('');
+
+// 메인 화면: 분류마다 진열장 한 칸. 칸 너비는 놓인 차의 폭 합에 비례
+$('home-desc').textContent = families.length
+  ? `티몰 공식 스토어에서 파는 중국차 ${families.flatMap((f) => f.types).length}종을 진열장에 놓았습니다. 마음에 드는 차를 누르면 소개와 100g당 가격이 나옵니다.`
+  : '아직 등록된 상품이 없습니다';
+$('cabinet').innerHTML = families.map((f) => `<section class="cubby" style="--n:${f.types.reduce((n, i) => n + artWidth(i), 0)}"><h2>${f.name}</h2><ul>${f.types.map((i) =>
+  `<li><a href="#${i.slug}">${teaArt(i)}<span>${i.type}</span></a></li>`).join('')}</ul></section>`).join('');
 
 // 차림표 한 줄
 const item = (t: Tea) => {
@@ -52,10 +60,12 @@ const item = (t: Tea) => {
 };
 
 // 보는 종류는 주소 끝(#longjing)으로 정한다. 카톡으로 특정 차를 보낼 수 있고 뒤로 가기도 된다
+// 주소 끝이 없거나 모르는 값이면 메인 화면(진열장)
 const show = () => {
-  const fam = families.find((f) => f.types.some((i) => '#' + i.slug === location.hash)) ?? families[0];
-  if (!fam) { $('name').textContent = '아직 등록된 상품이 없습니다'; return; }
-  const cur = fam.types.find((i) => '#' + i.slug === location.hash) ?? fam.types[0];
+  const fam = families.find((f) => f.types.some((i) => '#' + i.slug === location.hash));
+  const cur = fam?.types.find((i) => '#' + i.slug === location.hash);
+  document.body.dataset.view = cur ? 'tea' : 'shelf';
+  if (!fam || !cur) { document.title = '타오바오 중국차 차림표'; return; }
   const rows = teas.filter((t) => t.type === cur.type).sort((a, b) => pricePer100g(a) - pricePer100g(b));
 
   for (const a of $('types').querySelectorAll('a')) {
@@ -79,13 +89,19 @@ const show = () => {
   $('cards').replaceChildren(...rows.map(item));
 };
 
-addEventListener('hashchange', () => {
+addEventListener('hashchange', (e) => {
   const nav = $('nav');
   const fromDrawer = nav.matches(':popover-open');
+  const before = document.body.dataset.view;
   show();
-  if (fromDrawer) {
-    // 휴대폰 목록에서 골랐으면 목록을 닫고, 숨겨진 링크 대신 종류 이름으로 초점을 옮긴다
-    nav.hidePopover();
+  if (fromDrawer) nav.hidePopover();
+  if (document.body.dataset.view === 'shelf') {
+    // 진열장으로 돌아오면 방금 보던 차에 초점을 둔다
+    scrollTo(0, 0);
+    const back = $('cabinet').querySelector<HTMLElement>(`a[href="#${new URL(e.oldURL).hash.slice(1)}"]`);
+    (back ?? $('home-title')).focus({ preventScroll: !back });
+  } else if (fromDrawer || before === 'shelf') {
+    // 진열장이나 휴대폰 목록에서 골랐으면 맨 위로 가서 종류 이름에 초점
     scrollTo(0, 0);
     $('name').focus();
   } else if ($('intro').getBoundingClientRect().top < 0) {
