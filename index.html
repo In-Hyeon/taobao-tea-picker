@@ -69,7 +69,10 @@
     <!-- 차림표: 100g당 정가가 낮은 순 -->
     <section class="menu" aria-labelledby="cmp-title">
       <h2 id="cmp-title"></h2>
-      <p id="notice">정가는 할인 전 가격입니다. 행사나 쿠폰으로 실제로는 더 싼 경우가 많으니 링크에서 확인하세요.</p>
+      <div id="notice">
+        <p>정가는 할인 전 가격입니다. 행사나 쿠폰으로 실제로는 더 싼 경우가 많으니 링크에서 확인하세요.</p>
+        <label class="won"><input type="checkbox" role="switch" id="won" aria-describedby="rate"> 원화로 보기 <small id="rate"></small></label>
+      </div>
       <ol id="cards"></ol>
     </section>
 

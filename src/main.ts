@@ -10,6 +10,21 @@ const teas = data as Tea[];
 const $ = (id: string) => document.getElementById(id)!;
 const yuan = (n: number) => '¥' + n.toLocaleString('ko-KR', { maximumFractionDigits: 0 });
 const num = (n: number) => n.toLocaleString('ko-KR');
+// 원화 보기: 고정 환율로 어림한다 (아티팩트라 환율을 불러올 수 없다)
+// ponytail: 고정 환율, 환율이 크게 바뀌면 이 숫자와 날짜만 고친다
+const KRW_PER_CNY = 200, RATE_DATE = '2026년 12월';
+const won = document.getElementById('won') as HTMLInputElement;
+const money = (n: number) => won.checked ? `약 ${num(Math.round((n * KRW_PER_CNY) / 100) * 100)}원` : yuan(n);
+const price = (n: number) => {
+  const e = document.createElement('span');
+  e.dataset.cny = String(n);
+  e.textContent = money(n);
+  return e;
+};
+document.getElementById('rate')!.textContent = `(1위안 약 ${KRW_PER_CNY}원, ${RATE_DATE} 기준)`;
+won.addEventListener('change', () => {
+  for (const e of document.querySelectorAll<HTMLElement>('[data-cny]')) e.textContent = money(Number(e.dataset.cny));
+});
 const ship = (s: boolean | null) => (s === null ? '상품 페이지에서 확인' : s ? '가능' : '불가');
 
 console.assert(FAMILIES.flatMap((f) => f.types).length === TEA_TYPES.length, 'guide.ts에 빠진 차 종류가 있다');
@@ -43,12 +58,12 @@ const item = (t: Tea) => {
   const c = (document.getElementById('card-tpl') as HTMLTemplateElement).content.cloneNode(true) as DocumentFragment;
   const q = (s: string) => c.querySelector<HTMLElement>(s)!;
   q('.brand').textContent = t.brand;
-  q('.p span').textContent = yuan(pricePer100g(t));
+  q('.p span').replaceWith(price(pricePer100g(t)));
   q('.shop').textContent = t.shop;
   if (t.tier !== '입문') q('.low').remove();
   const certs = [t.checks.laozihao && '老字号 (오래된 상호 인증)', t.checks.feiyi && '非遗 (무형문화유산)'].filter(Boolean).join(', ');
   if (certs) q('.certs').textContent = certs; else q('.certs').remove();
-  q('.spec').textContent = `정가 ${yuan(t.price_cny)}, ${num(t.weight_g)}g`;
+  q('.spec').replaceChildren('정가 ', price(t.price_cny), `, ${num(t.weight_g)}g`);
   q('.sum').textContent = t.summary_ko;
   const a = q('.go') as HTMLAnchorElement;
   if (t.url.startsWith('https://')) a.href = t.url; else a.setAttribute('aria-disabled', 'true');
