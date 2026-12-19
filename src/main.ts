@@ -38,6 +38,10 @@ $('types').innerHTML = families.map((f) => `<section><h2>${f.name}</h2><ul>${f.t
   `<li><a href="#${i.slug}">${i.type}</a></li>`).join('')}</ul></section>`).join('');
 
 // 메인 화면: 분류마다 진열장 한 칸. 칸 너비는 놓인 차의 폭 합에 비례
+// 바닥글: 개수와 가장 최근 확인 날짜
+const kinds = families.reduce((n, f) => n + f.types.length, 0);
+const lastChecked = teas.map((t) => t.checked_at).sort().at(-1);
+$('foot-count').textContent = teas.length ? `${kinds}종, 상품 ${teas.length}개. ${lastChecked}에 확인한 정보입니다.` : '아직 등록된 상품이 없습니다.';
 $('home-desc').textContent = families.length
   ? `티몰 공식 스토어에서 파는 중국차 ${families.flatMap((f) => f.types).length}종을 진열장에 놓았습니다. 마음에 드는 차를 누르면 소개와 100g당 가격이 나옵니다.`
   : '아직 등록된 상품이 없습니다';

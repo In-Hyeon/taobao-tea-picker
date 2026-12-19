@@ -120,8 +120,11 @@ h1 { font-size: 40px; line-height: 1.2; font-weight: 700; text-wrap: balance; }
 .more dt { color: var(--ink2); }
 #cards > li::after { content: ""; display: block; clear: both; }
 
-footer { margin-top: 48px; font-size: 13px; color: var(--ink2); }
-footer:empty { display: none; }
+/* 바닥글: 차림표 맨 아래 작은 글씨. 기준은 접어 둔다 */
+footer { display: grid; gap: 8px; max-width: 44em; margin-top: 64px; padding-top: 16px; border-top: 1px solid var(--line); font-size: 13px; color: var(--ink2); }
+#foot-count { color: var(--ink); font-weight: 500; }
+.rules summary { display: inline-flex; align-items: center; min-height: 44px; cursor: pointer; color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+.rules ul { display: grid; gap: 6px; margin: 0; padding-left: 1.2em; }
 
 /* 휴대폰: 목차는 '차 고르기' 버튼으로 여는 목록 */
 @media (max-width: 760px) {
@@ -162,6 +165,11 @@ footer:empty { display: none; }
 }
 
 /* ── 메인 화면: 격자창 앞 월넛 진열장 ── */
+/* 메인 화면에서는 마루 아래 어두운 띠에 둔다 */
+[data-view="shelf"] footer {
+  max-width: none; margin: 0; padding: 24px max(20px, calc(50% - 22em)) 40px; border-top: 1px solid rgb(0 0 0 / .4);
+  background: #1b1815; color: #b5a892; --ink: #e6d9c2; --line: rgb(230 217 194 / .2);
+}
 [data-view="shelf"] .page { display: block; max-width: none; }
 [data-view="shelf"] #nav, [data-view="shelf"] .bar, [data-view="shelf"] #intro, [data-view="shelf"] .menu, [data-view="tea"] #home { display: none; }
 [data-view="shelf"] main { padding: 0; }
