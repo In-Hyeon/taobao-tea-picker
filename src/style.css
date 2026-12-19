@@ -33,7 +33,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 /* 틀: 데스크톱은 왼쪽 목차 + 본문 */
-.page { display: grid; grid-template-columns: 216px minmax(0, 1fr); max-width: 1120px; margin: 0 auto; min-height: 100vh; }
+.page { display: grid; grid-template-columns: 216px minmax(0, 1fr); max-width: 1120px; margin: 0 auto; min-height: 100svh; }
 .bar { display: none; }
 .bar button, #nav .close button {
   min-height: 44px; padding: 0 16px; border: 1px solid var(--ink); border-radius: 8px; background: transparent; font-weight: 500;
@@ -43,7 +43,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 
 #nav {
   /* popover 기본 모양을 지우고 목차로 쓴다 */
-  display: block; position: sticky; inset: auto; top: 0; width: auto; height: 100vh; margin: 0;
+  display: block; position: sticky; inset: auto; top: 0; width: auto; height: 100svh; margin: 0;
   overflow: auto; scrollbar-width: thin; padding: 40px 24px; border: 0; border-right: 1px solid var(--line);
   background: transparent; color: inherit;
 }
@@ -74,15 +74,16 @@ h1 { font-size: 40px; line-height: 1.2; font-weight: 700; text-wrap: balance; }
 #notice { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 24px; margin-top: 4px; padding-bottom: 8px; border-bottom: 1px solid var(--ink); font-size: 13px; color: var(--ink2); }
 #notice p { flex: 1 1 24em; }
 /* 원화 스위치: 먹색 선으로 그린 작은 토글, 켜면 먹으로 채운다 */
-.won { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-size: 14px; font-weight: 500; color: var(--ink); cursor: pointer; white-space: nowrap; }
+.won { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-size: 14px; font-weight: 500; color: var(--ink); cursor: pointer; flex-wrap: wrap; }
+.won small { white-space: nowrap; }
 .won small { font-size: 12px; font-weight: 400; color: var(--ink2); }
 .won input {
   appearance: none; flex: none; position: relative; width: 36px; height: 20px; margin: 0; border: 1px solid var(--ink); border-radius: 10px; cursor: pointer;
-  background: transparent; transition: background-color 150ms var(--ease);
+  background: transparent;
 }
 .won input::before {
   content: ""; position: absolute; top: 3px; left: 3px; width: 12px; height: 12px; border-radius: 50%; background: var(--ink);
-  transition: transform 150ms var(--ease), background-color 150ms var(--ease);
+  transition: transform 150ms var(--ease);
 }
 .won input:checked { background: var(--ink); }
 .won input:checked::before { transform: translateX(16px); background: var(--bg); }
@@ -150,6 +151,16 @@ footer:empty { display: none; }
   .p { font-size: 18px; }
 }
 
+/* 아주 좁은 폰(320~400px): 상단 바는 한 줄, 설명표는 위아래로 */
+@media (max-width: 400px) {
+  .bar a { font-size: 14px; white-space: nowrap; }
+  .bar button { white-space: nowrap; }
+  .head { gap: 16px; }
+  .v { font-size: 44px; padding-right: 12px; }
+  .facts { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+  .facts dd { margin-bottom: 10px; }
+}
+
 /* ── 메인 화면: 격자창 앞 월넛 진열장 ── */
 [data-view="shelf"] .page { display: block; max-width: none; }
 [data-view="shelf"] #nav, [data-view="shelf"] .bar, [data-view="shelf"] #intro, [data-view="shelf"] .menu, [data-view="tea"] #home { display: none; }
@@ -168,7 +179,7 @@ footer:empty { display: none; }
 /* 장면: 화면 가득 어두운 회벽. 가운데 위에 간판, 그 아래 격자창, 창 앞에 진열장. 간판 양옆에 등롱 */
 .scene {
   --wx: 50%; /* 창 가운데 가로 위치: 진열장 위 빛 번짐도 여기에 맞춘다 */
-  position: relative; display: grid; justify-items: center; min-height: 100vh;
+  position: relative; display: grid; justify-items: center; min-height: 100svh;
   padding: 0 32px 52px; overflow: hidden; isolation: isolate;
   background:
     linear-gradient(to top, #15100c 0 40px, #2a211a 40px 42px, transparent 42px),
@@ -239,8 +250,11 @@ footer:empty { display: none; }
 .cubby::after { content: ""; display: block; height: 12px; margin: 0 -12px; background: var(--grain), linear-gradient(#8a5c37, #6a4426); box-shadow: inset 0 1px 0 rgb(255 255 255 / .18), 0 -3px 6px rgb(0 0 0 / .35); }
 .cubby a { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 8px 2px 6px; border-radius: 6px; text-decoration: none; color: #efe2cc; font-size: 13px; line-height: 1.3; text-align: center; }
 .cubby svg { display: block; height: 108px; width: auto; overflow: visible; transition: transform 200ms var(--ease); }
-.cubby a:hover svg { transform: translateY(-4px); }
-.cubby a:hover span { text-decoration: underline; text-underline-offset: 3px; }
+/* 터치 화면에서는 눌린 뒤 떠 있는 상태가 남지 않게 마우스일 때만 */
+@media (hover: hover) {
+  .cubby a:hover svg { transform: translateY(-4px); }
+  .cubby a:hover span { text-decoration: underline; text-underline-offset: 3px; }
+}
 .cubby a:focus-visible, .plaque :focus-visible { outline-color: #e6cf98; }
 /* 진열장 윗면의 찻주전자와 찻잔 (윗장식 테 16px 위) */
 .cabinet .teaset { position: absolute; bottom: calc(100% + 16px); left: 5%; width: 170px; height: auto; }
@@ -285,7 +299,7 @@ body[data-view="tea"] {
   background: var(--plaster), linear-gradient(#2e2a25, #25221e) fixed;
 }
 body[data-view="tea"] .page {
-  position: relative; isolation: isolate; margin: 72px auto 64px; min-height: calc(100vh - 136px);
+  position: relative; isolation: isolate; width: min(1120px, calc(100% - 64px)); margin: 72px auto 64px; min-height: calc(100svh - 136px);
   background:
     linear-gradient(rgb(70 45 20 / .2), transparent 14px) top / 100% 14px no-repeat,
     linear-gradient(to top, rgb(70 45 20 / .2), transparent 16px) bottom / 100% 16px no-repeat,
@@ -329,7 +343,7 @@ body[data-view="tea"] #notice { border-bottom-color: rgb(43 38 34 / .75); }
 /* 종이 위에서는 선반 없이 차통만 (그림자는 그림 안에 있다) */
 body[data-view="tea"] .pick::after { display: none; }
 @media (max-width: 760px) {
-  body[data-view="tea"] .page { margin: 0; min-height: 100vh; box-shadow: none; }
+  body[data-view="tea"] .page { width: auto; margin: 0; min-height: 100svh; box-shadow: none; }
   body[data-view="tea"] .page::before, body[data-view="tea"] .page::after { display: none; }
   body[data-view="tea"] .bar, body[data-view="tea"] #nav { background: var(--hanji), var(--paper); }
   body[data-view="tea"] #nav { max-height: none; }
