@@ -13,14 +13,14 @@ flowchart TD
   B -- 없음 --> C[첫 종류 화면<br/>녹차 > 서호용정]
   C --> D
   D --> E[종류 소개 읽기<br/>세로 한자 이름, 맛과 향, 분류 설명]
-  E --> F[상품 카드 2~3개 비교<br/>100g당 정가 낮은 순]
+  E --> F[차림표에서 상품 2~3개 비교<br/>100g당 정가 낮은 순]
   F --> G{더 알고 싶나?}
-  G -- 예 --> H[자세히 보기 펼치기<br/>상품명, 옵션, 리뷰, 배송]
+  G -- 예 --> H['자세히' 펼치기<br/>상품명, 옵션, 리뷰, 배송]
   H --> I
-  G -- 아니오 --> I[타오바오에서 보기]
+  G -- 아니오 --> I[타오바오에서 열기]
   I --> J[새 탭에서 타오바오 상품 페이지<br/>또는 타오바오 앱]
   D --> K[다른 차 고르기]
-  K -- 데스크톱 --> L[왼쪽 사이드바에서 종류 누르기]
+  K -- 데스크톱 --> L[왼쪽 목차에서 종류 누르기]
   K -- 휴대폰 --> M[차 고르기 버튼 > 목록 > 종류 누르기]
   K -- 같은 분류 --> N['같은 녹차' 링크 누르기]
   L --> D
@@ -81,8 +81,8 @@ flowchart TD
 | 휴대폰 목록에서 종류를 고름 | 목록이 닫히고 그 종류 화면 맨 위로 간다 |
 | 아래쪽에서 다른 종류로 이동 | 종류 소개가 화면 위에 오도록 올린다 |
 | 상품이 없는 종류 | 목록에서 뺀다 (지금은 17종 모두 2~3개 있음) |
-| 데이터가 비어 있음 | "아직 등록된 상품이 없습니다."만 보여 준다 |
-| 링크 주소가 `https://`로 시작하지 않음 | 버튼을 누를 수 없게 한다 |
+| 데이터가 비어 있음 | "아직 등록된 상품이 없습니다"만 보여 준다 |
+| 링크 주소가 `https://`로 시작하지 않음 | '타오바오에서 열기'를 누를 수 없게 한다 |
 | 뒤로 가기 | 이전 종류로 돌아간다 (주소 끝 기록 덕분) |
 
 ## 4. 링크로 보내기 예
@@ -93,4 +93,4 @@ flowchart TD
 | 보이차 숙차 | `#shou` |
 | 자스민차 | `#jasmine` |
 
-전체 이름 목록은 지운 `src/guide.ts`(커밋 5264406)의 `slug`를 따른다: longjing, biluochun, maofeng, houkui, guapian, baicha, yinzhen, jasmine, tieguanyin, dahongpao, dancong, keemun, lapsang, jinjunmei, anhua, sheng, shou.
+전체 이름 목록은 `src/guide.ts`의 `slug`를 따른다: longjing, biluochun, maofeng, houkui, guapian, baicha, yinzhen, jasmine, tieguanyin, dahongpao, dancong, keemun, lapsang, jinjunmei, anhua, sheng, shou.
