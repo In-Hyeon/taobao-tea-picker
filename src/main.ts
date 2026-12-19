@@ -12,7 +12,7 @@ const yuan = (n: number) => '¥' + n.toLocaleString('ko-KR', { maximumFractionDi
 const num = (n: number) => n.toLocaleString('ko-KR');
 // 원화 보기: 고정 환율로 어림한다 (아티팩트라 환율을 불러올 수 없다)
 // ponytail: 고정 환율, 환율이 크게 바뀌면 이 숫자와 날짜만 고친다
-const KRW_PER_CNY = 200, RATE_DATE = '2026년 12월';
+const KRW_PER_CNY = 200.37, RATE_DATE = '2026년 12월';
 const won = document.getElementById('won') as HTMLInputElement;
 const money = (n: number) => won.checked ? `약 ${num(Math.round((n * KRW_PER_CNY) / 100) * 100)}원` : yuan(n);
 const price = (n: number) => {
@@ -21,7 +21,7 @@ const price = (n: number) => {
   e.textContent = money(n);
   return e;
 };
-document.getElementById('rate')!.textContent = `(1위안 약 ${KRW_PER_CNY}원, ${RATE_DATE} 기준)`;
+document.getElementById('rate')!.textContent = `(1위안 ${KRW_PER_CNY}원, ${RATE_DATE} 기준)`;
 won.addEventListener('change', () => {
   for (const e of document.querySelectorAll<HTMLElement>('[data-cny]')) e.textContent = money(Number(e.dataset.cny));
 });
