@@ -67,11 +67,15 @@
 - 스택: TypeScript + Vite. 메인이 만들어 둔 뼈대(`package.json`, `tsconfig.json`, `vite.config.ts`, `src/types.ts`) 위에서 작업한다. 구글 폰트(한글 Noto Sans KR, 중국어 Noto Sans SC) 외에 런타임 라이브러리 없음
 - 담당 밖 파일: `package.json`, 설정 파일, `src/types.ts`는 고치지 않는다. 바꿔야 하면 메인에 요청한다.
 - 시작하면 `npm install`부터 한다. `node_modules`는 git에 없어서 새 작업 공간에는 없다.
-- JSON은 `import teas from '../data/sample.json'` 후 `as Tea[]`로 쓴다.
+- JSON은 `import data from '../data/teas.json'` 후 `as Tea[]`로 쓴다 (`data/sample.json`은 실제 데이터로 바꾼 뒤 삭제했다).
 - 상품 이미지는 쓰지 않는다. 아티팩트가 외부 이미지를 막고, 이미지를 복사해 오는 것은 저작권 문제가 있다. 텍스트와 배지로 디자인한다.
 - 스킬과 순서 (**필수**는 세션 지시에도 "반드시 호출"로 적는다. "가능하면"으로 쓰면 건너뛴다):
   1. **필수** 아티팩트 가이드의 `pages`, `design` 주제를 먼저 읽는다. 아티팩트로 공유할 때 지켜야 할 규칙(외부 요청 차단, 다크 모드, 모바일 폭 등)이 들어 있다.
-  2. **필수** `frontend-design` 스킬 (플러그인 `frontend-design@claude-plugins-official`, 사용자 범위 설치): 디자인 방향(타이포그래피, 색, 레이아웃)을 정할 때 호출한다. 아티팩트 가이드와 겹치면 플랫폼 규칙(외부 요청·외부 이미지 차단, 다크 모드, 폭)은 가이드를 따르고, 미적 방향은 이 스킬을 따른다.
+  2. **필수** `ui-ux-pro-max` 스킬 (UI UX Pro Max, `nextlevelbuilder/ui-ux-pro-max-skill`, 페이지 worktree `.claude/skills/`에 설치, 커밋 안 함): 디자인 시스템 추천과 접근성·UX 점검표에 쓴다. 아티팩트 가이드와 겹치면 플랫폼 규칙(외부 요청·외부 이미지 차단, 다크 모드, 폭)은 가이드를 따른다. 추천 색(보라·분홍)과 영문 글꼴은 차 주제·한국어 페이지에 맞지 않아 걸러 쓴다.
+     - 같이 설치된 `design-system`: 색·간격·글자 크기 토큰 정리에 쓴다.
+     - 같이 설치됐지만 쓰지 않는 것: `ui-styling`(Tailwind·shadcn 기반이라 런타임 라이브러리 금지와 충돌), `design`·`banner-design`·`slides`·`brand`(외부 AI 이미지 생성이나 Chart.js가 필요).
+     - 쓰지 않기로 한 것: `frontend-design` 플러그인 (2026-12-20 사용자 결정, 결과물이 마음에 들지 않음), `design-taste-frontend`·`web-design-guidelines`·`agent-browser` 프로젝트 스킬 (2026-12-20 설치 후 삭제). 같은 계열이 겹치지 않게 세션 지시에 "디자인 스킬은 `ui-ux-pro-max`만 호출"이라고 적는다.
+  2-1. `unslop` (사용자 범위 플러그인): 다 만든 화면에서 AI 티 나는 부분을 다듬는다.
   3. `ponytail`: UI 프레임워크 없이 최소한의 코드로 만든다. 타입은 `src/types.ts`의 `Tea`를 쓰고 새로 정의하지 않는다.
   4. `dataviz`: 가격대 막대처럼 숫자를 그림으로 보여 줄 때만 쓴다.
   5. **필수** `run`: `npm run dev`로 띄워 브라우저에서 실제 동작을 확인한다. 마지막에 `npm run build`도 통과해야 한다.
@@ -165,19 +169,20 @@ TypeScript 코드를 Dart로 다시 짜야 하고, 앱스토어 비용·심사�
 
 | 도구 | 상태 | 역할 | 주의 |
 |---|---|---|---|
-| `frontend-design` | 설치됨 (사용자 범위) | 디자인 방향 (색, 글꼴, 분위기) | 지금의 찻빛 띠·붉은 도장 정체성을 유지한다 |
+| `ui-ux-pro-max`, `design-system` | 설치됨 (페이지 worktree) | 디자인 시스템 추천, 접근성·UX 점검, 토큰 정리 | 지금의 찻집·한지 차림표 정체성을 유지한다. 추천 색·영문 글꼴은 걸러 쓴다 |
+| `unslop` | 설치됨 (사용자 범위 플러그인) | 다 만든 화면 다듬기 | |
 | 아티팩트 가이드 | 사용 가능 | 플랫폼 규칙 (외부 요청 차단, 폭, 다크 모드) | GitHub Pages로 옮기면 일부 규칙은 해당 없음 |
 | Apple Design (커뮤니티, lifefarmer) | 미설치 | **모바일 사용성 검토 전용**: 누르기 영역, 안전 영역, 글자 크기, 대비 | 애플처럼 보이게 바꾸는 용도로 쓰지 않는다. 웹 페이지라 안드로이드에서 어색해지고, SF 글꼴은 웹에 못 쓴다. 설치 전 스킬 내용을 읽어 본다 |
 | Superpowers (Jesse Vincent, v7.1) | 미설치 | 계획 → 서브에이전트 구현 → 리뷰 → 브랜치 마무리를 정해진 절차로 연습 | 아래 "Superpowers 시험 방법"을 따른다 |
 | Design (Anthropic) | 미설치, 선택 | 접근성 검토, 디자인 비평, UX 문구 | Figma·Slack 등 딸린 연결은 쓰지 않는다 |
-| Impeccable (Paul Bakaus, `pbakaus/impeccable`) | 미설치, **`frontend-design` 교체 후보** | 이미 있는 화면 비평·점검·다듬기 (`/critique`, `/audit`, 다듬기 등 명령 약 20개) | 아래 "Impeccable 교체 기준"을 따른다 |
+| Impeccable (Paul Bakaus, `pbakaus/impeccable`) | 미설치, **`ui-ux-pro-max` 교체 후보** | 이미 있는 화면 비평·점검·다듬기 (`/critique`, `/audit`, 다듬기 등 명령 약 20개) | 아래 "Impeccable 교체 기준"을 따른다 |
 
 **Impeccable 교체 기준**
-- 바꾸는 시점: 모바일 확장 때 `frontend-design`으로 다듬어 봤는데 비평·점검이 부족하다고 느껴질 때만. 그 전에는 바꾸지 않는다 (공식·설치됨·스크립트 없음인 `frontend-design`이 기본).
-- 둘은 같은 계열이라 **동시에 켜지 않는다.** 바꿀 때 `frontend-design`을 끄고 Impeccable 하나만 둔다.
+- 바꾸는 시점: 모바일 확장 때 `ui-ux-pro-max`로 다듬어 봤는데 비평·점검이 부족하다고 느껴질 때만. 그 전에는 바꾸지 않는다.
+- 둘은 같은 계열이라 **동시에 켜지 않는다.** 바꿀 때 `ui-ux-pro-max`를 지우고 Impeccable 하나만 둔다.
 - Anthropic 디렉터리에 없는 커뮤니티 스킬이라 공식 저장소나 impeccable.style 기준으로 설치한다. 검색되는 사본·복제본은 쓰지 않는다.
 - 세션마다 맥락 스크립트를, 새 프로젝트면 색상 스크립트를 실행하므로 설치 전에 스크립트 내용을 읽는다.
-- 참고로 검토한 Taste(`Leonxlnx/taste-skill`)는 쓰지 않는다. 랜딩 페이지·애니메이션(GSAP) 지향이라 목록 페이지와 "런타임 라이브러리 없음" 규칙에 맞지 않는다.
+- Taste(`Leonxlnx/taste-skill`)는 2026-12-20에 2.6판 `design-taste-frontend`를 잠시 기본으로 정했다가 삭제했다 (v1도 삭제). 지금 기본 디자인 스킬은 `ui-ux-pro-max`다.
 
 **Superpowers 시험 방법**
 - 이 프로젝트에만 적용되게 **프로젝트 범위로 설치**한다 (CLI `--scope project` 옵션은 설치 전에 확인). 세션 시작 훅이 있어 사용자 범위로 깔면 모든 프로젝트에 적용된다.
