@@ -41,3 +41,9 @@ export function kstMinutes(now = new Date(), search = location.search): number {
   if (t) return (+t[1] * 60 + +t[2]) % 1440;
   return (now.getUTCHours() * 60 + now.getUTCMinutes() + 540) % 1440;
 }
+
+export type Phase = 'dawn' | 'morning' | 'day' | 'dusk' | 'evening' | 'night';
+/** 하루 중 분 → 시간대 (배경 음악이 고를 곡). 새벽 04:30, 아침 06:00, 낮 09:00, 황혼 17:00, 저녁 19:00, 밤 20:30 */
+export function phaseAt(m: number): Phase {
+  return m < 270 ? 'night' : m < 360 ? 'dawn' : m < 540 ? 'morning' : m < 1020 ? 'day' : m < 1140 ? 'dusk' : m < 1230 ? 'evening' : 'night';
+}

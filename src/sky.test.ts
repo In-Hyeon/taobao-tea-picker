@@ -1,6 +1,6 @@
 // node src/sky.test.ts
 import assert from 'node:assert/strict';
-import { skyAt, kstMinutes } from './sky.ts';
+import { skyAt, kstMinutes, phaseAt } from './sky.ts';
 
 // 낮은 지금까지의 크림색 그대로
 assert.equal(skyAt(12 * 60)['--sky-1'], '#fff7e6');
@@ -27,4 +27,6 @@ assert.equal(skyAt(0)['--evening'], '0');
 // 한국 시각: UTC 15:10 = 다음 날 00:10, ?t= 미리보기
 assert.equal(kstMinutes(new Date('2026-12-21T15:10:00Z'), ''), 10);
 assert.equal(kstMinutes(new Date(), '?t=18:30'), 1110);
+// 시간대: 경계 시각에서 다음 단계로 넘어간다
+assert.deepEqual([0, 270, 359, 360, 540, 1020, 1140, 1230, 1439].map(phaseAt), ['night', 'dawn', 'dawn', 'morning', 'day', 'dusk', 'evening', 'night', 'night']);
 console.log('✓ sky 테스트 통과');
