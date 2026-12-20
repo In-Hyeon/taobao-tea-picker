@@ -56,7 +56,8 @@ $('window').innerHTML = windowArt;
 $('lantern-l').innerHTML = $('lantern-r').innerHTML = lanternArt;
 $('scroll-l').innerHTML = scrollArt('茶');
 $('scroll-r').innerHTML = scrollArt('香');
-const cubby = (f: (typeof families)[number]) => `<section class="cubby" style="--n:${f.types.reduce((n, i) => n + artWidth(i), 0)}"><h2>${f.name}</h2><ul>${f.types.map((i) =>
+// --cols: 휴대폰에서 한 줄에 놓을 개수. 6개까지는 한 줄, 넘으면 줄마다 고르게 (7 → 4+3, 11 → 6+5)
+const cubby = (f: (typeof families)[number]) => `<section class="cubby" style="--n:${f.types.reduce((n, i) => n + artWidth(i), 0)};--cols:${Math.ceil(f.types.length / Math.ceil(f.types.length / 6))}"><h2>${f.name}</h2><ul>${f.types.map((i) =>
   `<li><a href="#${i.slug}"${i.taiwan ? ` aria-label="${i.type}, 대만차"` : ''}>${teaArt(i)}<span>${i.type}</span></a></li>`).join('')}</ul></section>`;
 // 진열장 줄 배치 (사용자 지정). 여기 없는 분류는 맨 아래 한 줄씩
 const ROWS = [['녹차'], ['백차'], ['황차', '화차'], ['우롱차'], ['홍차', '흑차'], ['보이차']];

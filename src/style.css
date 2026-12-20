@@ -241,9 +241,9 @@ footer { display: grid; gap: 8px; max-width: 44em; margin-top: 64px; padding-top
     linear-gradient(#3d2615, #2d1b0e) left 16px bottom / 28px 14px no-repeat,
     linear-gradient(#3d2615, #2d1b0e) right 16px bottom / 28px 14px no-repeat;
 }
-/* 진열장 한 줄. 휴대폰에서는 줄을 풀어 칸이 알아서 감긴다 */
+/* 진열장 한 줄. 좁으면 줄 안에서 칸이 감긴다 */
 .shelf-row { display: flex; flex-wrap: wrap; gap: 14px; width: 100%; }
-@media (max-width: 760px) { .shelf-row { display: contents; } }
+@media (max-width: 760px) { .shelf-row { gap: 10px; } }
 .cubby {
   flex: 1 1 min(100%, calc(var(--n) * 70px + 24px));
   display: flex; flex-direction: column; position: relative;
@@ -307,11 +307,13 @@ footer { display: grid; gap: 8px; max-width: 44em; margin-top: 64px; padding-top
   .cabinet { margin-top: -84px; gap: 10px; padding: 10px; }
   .cabinet .teaset { width: 148px; left: 2%; bottom: calc(100% + 8px); }
   .cabinet::before { left: -8px; right: -8px; }
-  .cubby { flex-basis: min(100%, calc(var(--n) * 62px + 12px)); padding: 34px 6px 0; }
+  .cubby { flex-basis: min(100%, calc(var(--n) * 46px + 12px)); padding: 34px 6px 0; }
   .cubby::after { margin: 0 -6px; }
-  .cubby ul { flex-wrap: wrap; gap: 4px 2px; }
-  .cubby a { padding-inline: 2px; font-size: 12px; }
-  .cubby svg { height: 88px; }
+  /* 칸마다 --cols개씩 같은 폭으로, 마지막 줄은 가운데. 차통 높이는 화면 폭에 맞춰 모든 칸이 같다 */
+  .cubby ul { flex-wrap: wrap; justify-content: center; align-items: flex-start; gap: 6px 0; }
+  .cubby li { flex: 0 0 calc(100% / var(--cols) - .5px); display: flex; justify-content: center; min-width: 0; padding-inline: 2px; box-sizing: border-box; }
+  .cubby a { padding-inline: 0; font-size: 11px; word-break: keep-all; }
+  .cubby svg { height: min(68px, 17vw); max-width: 100%; }
 }
 
 /* ── 종류 화면: 찻집 벽에 족자처럼 건 한지 차림표 ── */
