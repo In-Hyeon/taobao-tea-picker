@@ -25,6 +25,7 @@ document.getElementById('rate')!.textContent = `(1위안 ${KRW_PER_CNY}원, ${RA
 won.addEventListener('change', () => {
   for (const e of document.querySelectorAll<HTMLElement>('[data-cny]')) e.textContent = money(Number(e.dataset.cny));
 });
+const taiwan = (t: Tea) => FAMILIES.find((f) => f.name === '대만차')!.types.some((i) => i.type === t.type);
 const ship = (s: boolean | null) => (s === null ? '상품 페이지에서 확인' : s ? '가능' : '불가');
 
 console.assert(FAMILIES.flatMap((f) => f.types).length === TEA_TYPES.length, 'guide.ts에 빠진 차 종류가 있다');
@@ -43,7 +44,7 @@ const kinds = families.reduce((n, f) => n + f.types.length, 0);
 const lastChecked = teas.map((t) => t.checked_at).sort().at(-1);
 $('foot-count').textContent = teas.length ? `${kinds}종, 상품 ${teas.length}개. ${lastChecked}에 확인한 정보입니다.` : '아직 등록된 상품이 없습니다.';
 $('home-desc').textContent = families.length
-  ? `티몰 공식 스토어에서 파는 중국차 ${families.flatMap((f) => f.types).length}종을 진열장에 놓았습니다. 마음에 드는 차를 누르면 소개와 100g당 가격이 나옵니다.`
+  ? `티몰 공식 스토어에서 파는 ${families.some((f) => f.name === '대만차') ? '중국차와 대만차' : '중국차'} ${families.flatMap((f) => f.types).length}종을 진열장에 놓았습니다. 마음에 드는 차를 누르면 소개와 100g당 가격이 나옵니다.`
   : '아직 등록된 상품이 없습니다';
 // 종이·막대 질감은 CSS 변수로 넘긴다
 for (const [k, v] of Object.entries({
@@ -65,7 +66,9 @@ const item = (t: Tea) => {
   q('.p span').replaceWith(price(pricePer100g(t)));
   q('.shop').textContent = t.shop;
   if (t.tier !== '입문') q('.low').remove();
-  const certs = [t.checks.laozihao && '老字号 (오래된 상호 인증)', t.checks.feiyi && '非遗 (무형문화유산)'].filter(Boolean).join(', ');
+  // 대만 브랜드는 중국 인증(老字号·非遗) 대상이 아니다: '없음'이 아니라 '해당 없음'
+  const certs = taiwan(t) ? '老字号·非遗 해당 없음 (대만 브랜드)'
+    : [t.checks.laozihao && '老字号 (오래된 상호 인증)', t.checks.feiyi && '非遗 (무형문화유산)'].filter(Boolean).join(', ');
   if (certs) q('.certs').textContent = certs; else q('.certs').remove();
   q('.spec').replaceChildren('정가 ', price(t.price_cny), `, ${num(t.weight_g)}g`);
   q('.sum').textContent = t.summary_ko;
@@ -145,7 +148,7 @@ addEventListener('hashchange', (e) => {
 addEventListener('claude:export', (e) => (e as CustomEvent).detail.setRows('#cards', teas.map((t) => ({
   종류: t.type, '100g당 최저가': t.tier === '입문' ? 'O' : '', 브랜드: t.brand, 상점: t.shop, 상품명: t.title_zh, 설명: t.summary_ko,
   옵션: t.sku, '정가(위안, 할인 전)': t.price_cny, '무게(g)': t.weight_g, '100g당 정가(위안)': Math.round(pricePer100g(t)),
-  老字号: t.checks.laozihao ? 'O' : '', 非遗: t.checks.feiyi ? 'O' : '', 해외배송: ship(t.ships_abroad),
+  老字号: taiwan(t) ? '해당 없음' : t.checks.laozihao ? 'O' : '', 非遗: taiwan(t) ? '해당 없음' : t.checks.feiyi ? 'O' : '', 해외배송: ship(t.ships_abroad),
   리뷰수: t.reviews, 판매량: t.sales, 좋은점: t.review_pros, 불만: t.review_cons, 확인일: t.checked_at, 링크: t.url,
 }))));
 
