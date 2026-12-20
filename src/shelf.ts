@@ -124,18 +124,19 @@ const CUP = (x: number, tea: string) => `
     <path d="M${x + 8} 86 C${x + 9} 91 ${x + 6} 95 ${x + 3} 97" fill="none" stroke="#fffaf0" stroke-width="1.2" opacity=".5" stroke-linecap="round"/>
   </g>`;
 const STEAM = (x: number, y: number, h: number, delays: number[]) => delays.map((d, k) => {
-  const w = k % 2 ? -4 : 4;
+  const w = k % 2 ? -7 : 7;
   return `<path style="animation-delay:${d}s" d="M${x} ${y} C${x - w} ${y - h * .25} ${x + w} ${y - h * .45} ${x} ${y - h * .65} C${x - w * .8} ${y - h * .8} ${x + w * .5} ${y - h * .9} ${x} ${y - h}"/>`;
 }).join('');
 export const teapotArt = `<svg class="teaset" viewBox="0 0 220 124" aria-hidden="true">
   <defs>
-    <radialGradient id="tp-clay" cx=".34" cy=".3" r=".85"><stop offset="0" stop-color="#a8634a"/><stop offset=".45" stop-color="#7a3d2b"/><stop offset=".85" stop-color="#4a2217"/><stop offset="1" stop-color="#36180f"/></radialGradient>
-    <linearGradient id="tp-spout" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8a4a35"/><stop offset="1" stop-color="#4a2217"/></linearGradient>
+    <linearGradient id="tp-clay" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2e150e"/><stop offset=".18" stop-color="#6e3a2a"/><stop offset=".38" stop-color="#8a4c38"/><stop offset=".62" stop-color="#6a3424"/><stop offset=".88" stop-color="#3c1b11"/><stop offset="1" stop-color="#261009"/></linearGradient>
+    <linearGradient id="tp-lid" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#4a2316"/><stop offset=".35" stop-color="#93533e"/><stop offset=".7" stop-color="#6a3424"/><stop offset="1" stop-color="#3a1a10"/></linearGradient>
+    <linearGradient id="tp-spout" x1="0" y1="1" x2=".7" y2="0"><stop offset="0" stop-color="#3a1a10"/><stop offset=".55" stop-color="#7e4331"/><stop offset="1" stop-color="#5a2a1c"/></linearGradient>
     <linearGradient id="tp-porc" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#d8cfba"/><stop offset=".35" stop-color="#f6f1e6"/><stop offset=".7" stop-color="#ece5d5"/><stop offset="1" stop-color="#bdb39b"/></linearGradient>
     <linearGradient id="tp-tray" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a98451"/><stop offset="1" stop-color="#7d5c32"/></linearGradient>
     <filter id="tp-speck" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="1.3" numOctaves="2" seed="4"/><feColorMatrix values="0 0 0 0 .12 0 0 0 0 .05 0 0 0 0 .03 0 0 0 1.6 -.9"/></filter>
     <filter id="tp-blur" x="-50%" y="-20%" width="200%" height="140%"><feGaussianBlur stdDeviation="1.4"/></filter>
-    <clipPath id="tp-body"><path d="M34 98 C26 96 22 86 22 76 C22 60 40 50 66 50 C92 50 110 60 110 76 C110 86 106 96 98 98 Z"/></clipPath>
+    <clipPath id="tp-body"><path d="M49 57 C45 62 31 77 25 88 C22.5 93 25.5 97.5 33 97.5 H99 C106.5 97.5 109.5 93 107 88 C101 77 87 62 83 57 Z"/></clipPath>
   </defs>
   <!-- 대나무 차판 -->
   <ellipse cx="110" cy="119" rx="106" ry="3.5" fill="#000" opacity=".45"/>
@@ -145,30 +146,32 @@ export const teapotArt = `<svg class="teaset" viewBox="0 0 220 124" aria-hidden=
   <rect x="6" y="108" width="208" height="8" rx="2" fill="#5a3d1f"/>
   <rect x="6" y="108" width="208" height="1" fill="#2e1d0d" opacity=".6"/>
   <rect x="14" y="116" width="10" height="3" rx="1" fill="#3a2612"/><rect x="196" y="116" width="10" height="3" rx="1" fill="#3a2612"/>
-  <!-- 찻주전자: 손잡이, 몸통(잔 무늬 질감), 굽, 주둥이, 뚜껑 -->
-  <ellipse cx="66" cy="101" rx="36" ry="2.4" fill="#000" opacity=".4"/>
-  <path d="M31 63 C9 58 6 93 31 91" fill="none" stroke="#4a2217" stroke-width="7" stroke-linecap="round"/>
-  <path d="M29 65 C14 63 12 88 29 88" fill="none" stroke="#a8634a" stroke-width="1.2" opacity=".45" stroke-linecap="round"/>
-  <path d="M104 70 C116 70 121 63 128 53 L133.5 56.5 C127 70 121 84 106 89 Z" fill="url(#tp-spout)"/>
-  <ellipse cx="130.8" cy="54.8" rx="3.2" ry="1.4" transform="rotate(33 130.8 54.8)" fill="#22100a"/>
-  <path d="M108 72 C116 71 120 66 126 57" fill="none" stroke="#e7b48d" stroke-width=".9" opacity=".35" stroke-linecap="round"/>
-  <rect x="38" y="95" width="56" height="5" rx="2" fill="#3a1a10"/>
-  <path d="M34 98 C26 96 22 86 22 76 C22 60 40 50 66 50 C92 50 110 60 110 76 C110 86 106 96 98 98 Z" fill="url(#tp-clay)"/>
-  <rect x="20" y="48" width="92" height="52" filter="url(#tp-speck)" clip-path="url(#tp-body)" opacity=".55"/>
-  <path d="M27 67 C44 59 88 59 105 67" fill="none" stroke="#2e130b" stroke-width=".8" opacity=".55"/>
-  <ellipse cx="50" cy="64" rx="15" ry="5.5" fill="#fff" opacity=".13" filter="url(#tp-blur)"/>
-  <path d="M101 60 C110 68 110 86 101 95" fill="none" stroke="#f3d9a4" stroke-width="1.4" opacity=".28" stroke-linecap="round"/>
-  <ellipse cx="66" cy="51" rx="22" ry="4.6" fill="#3e1c12"/>
-  <path d="M46 51 C46 43.5 56 40.5 66 40.5 C76 40.5 86 43.5 86 51 Z" fill="url(#tp-clay)"/>
-  <path d="M46.5 50.5 A19.5 3.4 0 0 0 85.5 50.5" fill="none" stroke="#2a110a" stroke-width=".7" opacity=".7"/>
-  <rect x="63" y="36.5" width="6" height="4.5" rx="1.5" fill="#4a2217"/>
-  <ellipse cx="66" cy="35.5" rx="5.2" ry="3.6" fill="url(#tp-clay)"/>
-  <ellipse cx="64.4" cy="34.4" rx="1.8" ry="1" fill="#fff" opacity=".35"/>
-  <circle cx="76" cy="45" r=".9" fill="#1d0b06"/>
-  <path d="M52 45 C56 42.5 62 41.6 66 41.6" fill="none" stroke="#fff" stroke-width="1" opacity=".22" stroke-linecap="round"/>
+  <!-- 찻주전자: 석표(石瓢)형 자사호. 넓은 바닥에서 좁아지는 몸통, 곧은 주둥이, 다리 모양 꼭지, 짧은 발 셋 -->
+  <ellipse cx="66" cy="100.6" rx="44" ry="2.2" fill="#000" opacity=".45"/>
+  <path d="M45 63 C30 59 14 63 13 73 C12 82 20 88 33 89.5" fill="none" stroke="#3a1a11" stroke-width="6.5" stroke-linecap="round"/>
+  <path d="M38 63.6 C27 62 17.5 65.5 16.5 73 C16 79 21 84 30 86" fill="none" stroke="#c48a6a" stroke-width="1" opacity=".35" stroke-linecap="round"/>
+  <rect x="29" y="95.5" width="8" height="4.6" rx="1.6" fill="#2a120b"/><rect x="95" y="95.5" width="8" height="4.6" rx="1.6" fill="#2a120b"/><rect x="62" y="96" width="8" height="4.4" rx="1.6" fill="#341810"/>
+  <path d="M49 57 C45 62 31 77 25 88 C22.5 93 25.5 97.5 33 97.5 H99 C106.5 97.5 109.5 93 107 88 C101 77 87 62 83 57 Z" fill="url(#tp-clay)"/>
+  <rect x="20" y="54" width="92" height="46" filter="url(#tp-speck)" clip-path="url(#tp-body)" opacity=".35"/>
+  <g clip-path="url(#tp-body)">
+    <ellipse cx="66" cy="58.5" rx="20" ry="4.5" fill="#1a0905" opacity=".55" filter="url(#tp-blur)"/>
+    <path d="M42 68 C36 75 32 83 30.5 91" fill="none" stroke="#f2c9a6" stroke-width="5" opacity=".2" filter="url(#tp-blur)" stroke-linecap="round"/>
+    <path d="M47 63 C44 66 42 69 40.5 72" fill="none" stroke="#fff1e0" stroke-width="1.4" opacity=".45" stroke-linecap="round"/>
+    <path d="M25 93 C40 97.5 92 97.5 107 93" fill="none" stroke="#150704" stroke-width="3" opacity=".45" filter="url(#tp-blur)"/>
+  </g>
+  <path d="M85 60 C95 69 103 79 106.6 89.5" fill="none" stroke="#f3d9a4" stroke-width="1.3" opacity=".4" stroke-linecap="round"/>
+  <path d="M100 76 L127.5 58.8 C129.3 57.8 131.6 59.4 130.9 61.3 L106.5 91 C104 88 101.5 82 100 76 Z" fill="url(#tp-spout)"/>
+  <path d="M102 77.5 L127.6 60.4" stroke="#f0c39f" stroke-width=".9" opacity=".45" stroke-linecap="round"/>
+  <ellipse cx="129.6" cy="59.9" rx="2.5" ry="1.25" transform="rotate(48 129.6 59.9)" fill="#1a0905"/>
+  <ellipse cx="66" cy="57" rx="17.5" ry="3.3" fill="#24100a"/>
+  <path d="M49.5 57 C49.5 52.6 57 50.6 66 50.6 C75 50.6 82.5 52.6 82.5 57 Z" fill="url(#tp-lid)"/>
+  <path d="M49.6 56.6 A16.4 2.8 0 0 0 82.4 56.6" fill="none" stroke="#e3a886" stroke-width=".7" opacity=".45"/>
+  <path d="M59.6 51.2 C59.6 44.6 72.4 44.6 72.4 51.2" fill="none" stroke="#3f1d13" stroke-width="3.4" stroke-linecap="round"/>
+  <path d="M60.6 49.6 C61.4 46.4 64 45.4 66 45.4" fill="none" stroke="#d9a07e" stroke-width=".9" opacity=".55" stroke-linecap="round"/>
+  <path d="M54 53 C57 51.8 61 51.3 64 51.3" fill="none" stroke="#fff" stroke-width=".9" opacity=".25" stroke-linecap="round"/>
   ${CUP(156, '#b7802f')}${CUP(190, '#a8722a')}
   <!-- 김 -->
-  <g class="steam" filter="url(#tp-blur)">${STEAM(131, 50, 40, [0, -3.2])}${STEAM(156, 78, 34, [-1.4, -4.6])}${STEAM(190, 78, 30, [-2.6, -5.8])}</g>
+  <g class="steam" filter="url(#tp-blur)">${STEAM(130, 56, 42, [0, -3.2])}${STEAM(156, 78, 34, [-1.4, -4.6])}${STEAM(190, 78, 30, [-2.6, -5.8])}</g>
 </svg>`;
 
 // 창 양옆 벽에 거는 족자: 비단 테두리, 종이에 큰 글자 하나와 붉은 인장
