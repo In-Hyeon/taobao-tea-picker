@@ -56,8 +56,13 @@ $('window').innerHTML = windowArt;
 $('lantern-l').innerHTML = $('lantern-r').innerHTML = lanternArt;
 $('scroll-l').innerHTML = scrollArt('茶');
 $('scroll-r').innerHTML = scrollArt('香');
-$('cabinet').innerHTML = families.map((f) => `<section class="cubby" style="--n:${f.types.reduce((n, i) => n + artWidth(i), 0)}"><h2>${f.name}</h2><ul>${f.types.map((i) =>
-  `<li><a href="#${i.slug}"${i.taiwan ? ` aria-label="${i.type}, 대만차"` : ''}>${teaArt(i)}<span>${i.type}</span></a></li>`).join('')}</ul></section>`).join('') + teapotArt;
+const cubby = (f: (typeof families)[number]) => `<section class="cubby" style="--n:${f.types.reduce((n, i) => n + artWidth(i), 0)}"><h2>${f.name}</h2><ul>${f.types.map((i) =>
+  `<li><a href="#${i.slug}"${i.taiwan ? ` aria-label="${i.type}, 대만차"` : ''}>${teaArt(i)}<span>${i.type}</span></a></li>`).join('')}</ul></section>`;
+// 진열장 줄 배치 (사용자 지정). 여기 없는 분류는 맨 아래 한 줄씩. 차가 많은 줄(dense)은 차통을 작게
+const ROWS = [['녹차'], ['백차'], ['황차', '화차'], ['우롱차', '보이차'], ['홍차', '흑차']];
+const shelfRows = [...ROWS.map((r) => families.filter((f) => r.includes(f.name))), ...families.filter((f) => !ROWS.flat().includes(f.name)).map((f) => [f])].filter((r) => r.length);
+$('cabinet').innerHTML = shelfRows.map((r) =>
+  `<div class="shelf-row${r.reduce((n, f) => n + f.types.length, 0) > 12 ? ' dense' : ''}">${r.map(cubby).join('')}</div>`).join('') + teapotArt;
 $('tw-note').hidden = !teas.some(taiwan);
 
 // 차림표 한 줄

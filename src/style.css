@@ -241,6 +241,16 @@ footer { display: grid; gap: 8px; max-width: 44em; margin-top: 64px; padding-top
     linear-gradient(#3d2615, #2d1b0e) left 16px bottom / 28px 14px no-repeat,
     linear-gradient(#3d2615, #2d1b0e) right 16px bottom / 28px 14px no-repeat;
 }
+/* 진열장 한 줄. 휴대폰에서는 줄을 풀어 칸이 알아서 감긴다 */
+.shelf-row { display: flex; flex-wrap: wrap; gap: 14px; width: 100%; }
+@media (min-width: 761px) {
+  .dense .cubby { flex-basis: min(100%, calc(var(--n) * 44px + 24px)); }
+  .dense .cubby ul { align-items: stretch; }
+  .dense .cubby a { justify-content: flex-start; font-size: 11px; word-break: keep-all; }
+  .dense .cubby svg { height: 76px; }
+}
+@media (min-width: 761px) and (max-width: 1100px) { .dense .cubby svg { height: 64px; } }
+@media (max-width: 760px) { .shelf-row { display: contents; } }
 .cubby {
   flex: 1 1 min(100%, calc(var(--n) * 70px + 24px));
   display: flex; flex-direction: column; position: relative;
