@@ -2,6 +2,7 @@ import './style.css';
 import data from '../data/teas.json'; // 예시 데이터: '../data/sample.json'
 import { TEA_TYPES, pricePer100g, type Tea } from './types.ts';
 import { FAMILIES } from './guide.ts';
+import { skyAt, kstMinutes } from './sky.ts';
 import { teaArt, artWidth, windowArt, lanternArt, teapotArt, scrollArt, hanji, crumple, rodCap, rodCord } from './shelf.ts';
 
 // 타오바오에서 온 글(상품명, 상점, 요약, 리뷰 등)은 모두 textContent로만 넣는다.
@@ -53,6 +54,9 @@ for (const [k, v] of Object.entries({
   '--cap-l': rodCap('l', 18), '--cap-r': rodCap('r', 18), '--cap-bl': rodCap('l', 24), '--cap-br': rodCap('r', 24),
 })) document.documentElement.style.setProperty(k, v);
 $('window').innerHTML = windowArt;
+// 창 하늘을 한국 시간에 맞춘다. 1분마다 다시 섞어 계단 없이 바뀐다
+const paintSky = () => { for (const [k, v] of Object.entries(skyAt(kstMinutes()))) document.documentElement.style.setProperty(k, v); };
+paintSky(); setInterval(paintSky, 60_000);
 $('lantern-l').innerHTML = $('lantern-r').innerHTML = lanternArt;
 $('scroll-l').innerHTML = scrollArt('茶');
 $('scroll-r').innerHTML = scrollArt('香');

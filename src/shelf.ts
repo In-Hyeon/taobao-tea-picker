@@ -67,15 +67,24 @@ const BARS = [
 export const windowArt = `<svg viewBox="0 0 400 400" aria-hidden="true">
   <defs>
     <clipPath id="win-in"><polygon points="${IN}"/></clipPath>
-    <radialGradient id="win-light" cx=".45" cy=".4" r=".65"><stop offset="0" stop-color="#fff7e6"/><stop offset=".55" stop-color="#f3e0bb"/><stop offset="1" stop-color="#d4b483"/></radialGradient>
+    <radialGradient id="win-light" cx=".45" cy=".4" r=".65"><stop offset="0" style="stop-color:var(--sky-1)"/><stop offset=".55" style="stop-color:var(--sky-2)"/><stop offset="1" style="stop-color:var(--sky-3)"/></radialGradient>
+    <!-- 새벽 하늘: 진열장에 가리지 않는 창 윗부분(y 43–228)에 사진 그라데이션이 다 보이게 -->
+    <linearGradient id="win-dawn" gradientUnits="userSpaceOnUse" x1="0" y1="43" x2="0" y2="228"><stop offset="0" stop-color="#404366"/><stop offset="0.2" stop-color="#585374"/><stop offset="0.4" stop-color="#756983"/><stop offset="0.55" stop-color="#8f7c8f"/><stop offset="0.7" stop-color="#b09397"/><stop offset="0.85" stop-color="#d6ad9e"/><stop offset="1" stop-color="#f8c38c"/></linearGradient>
+    <!-- 아침 하늘: 위쪽은 번루색(#70B3DC), 아래로 갈수록 투명해져 원래 흰금색이 드러난다 -->
+    <linearGradient id="win-morning" gradientUnits="userSpaceOnUse" x1="0" y1="43" x2="0" y2="228"><stop offset="0" stop-color="#70b3dc"/><stop offset=".3" stop-color="#70b3dc" stop-opacity=".8"/><stop offset=".65" stop-color="#70b3dc" stop-opacity=".3"/><stop offset="1" stop-color="#70b3dc" stop-opacity="0"/></linearGradient>
+    <!-- 저녁 하늘: 사용자가 준 사진 색, 새벽과 같은 범위 -->
+    <linearGradient id="win-evening" gradientUnits="userSpaceOnUse" x1="0" y1="43" x2="0" y2="228"><stop offset="0" stop-color="#1f295b"/><stop offset="0.2" stop-color="#424684"/><stop offset="0.4" stop-color="#6d64a5"/><stop offset="0.55" stop-color="#9379b0"/><stop offset="0.7" stop-color="#b78bad"/><stop offset="0.85" stop-color="#ce9695"/><stop offset="1" stop-color="#d57f51"/></linearGradient>
     <linearGradient id="win-frame" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6e472b"/><stop offset="1" stop-color="#3c2414"/></linearGradient>
     <filter id="win-blur" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="3.5"/></filter>
   </defs>
   <g clip-path="url(#win-in)">
     <rect width="400" height="400" fill="url(#win-light)"/>
-    <g filter="url(#win-blur)" fill="#56664a" opacity=".5">
-      <path d="M318 400 C322 300 326 200 336 40" stroke="#5d6b4f" stroke-width="7" fill="none"/>
-      <path d="M296 400 C300 310 302 240 300 150" stroke="#5d6b4f" stroke-width="5" fill="none"/>
+    <rect width="400" height="400" fill="url(#win-dawn)" style="opacity:var(--dawn)"/>
+    <rect width="400" height="400" fill="url(#win-morning)" style="opacity:var(--morning)"/>
+    <rect width="400" height="400" fill="url(#win-evening)" style="opacity:var(--evening)"/>
+    <g filter="url(#win-blur)" style="fill:var(--bamboo);opacity:var(--bamboo-a)">
+      <path d="M318 400 C322 300 326 200 336 40" style="stroke:var(--bamboo)" stroke-width="7" fill="none"/>
+      <path d="M296 400 C300 310 302 240 300 150" style="stroke:var(--bamboo)" stroke-width="5" fill="none"/>
       <ellipse cx="292" cy="96" rx="34" ry="7" transform="rotate(-28 292 96)"/>
       <ellipse cx="356" cy="120" rx="30" ry="6" transform="rotate(22 356 120)"/>
       <ellipse cx="270" cy="150" rx="28" ry="6" transform="rotate(-12 270 150)"/>
