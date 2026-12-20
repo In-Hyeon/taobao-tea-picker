@@ -1,7 +1,7 @@
 // 배경 음악: 파일 없이 브라우저가 직접 연주하는 잔잔한 피아노 (Web Audio).
 // 일본 앰비언트 피아노(haruka nakamura 풍)를 참고한 자작곡 여섯 개. 창 하늘과 같은 한국 시간대마다 곡이 다르다.
 // 곡마다 박자·반주 짜임·음역·리듬을 다르게 해서 빠르기만 다른 같은 곡처럼 들리지 않게 한다.
-//   새벽: 박 없이 화음을 하프처럼 굴려 치고 높은 음 몇 개, 뒤에 옅은 현 소리
+//   새벽: 박 없이 화음을 하프처럼 굴려 치고 높은 음 몇 개
 //   아침: 오른손이 높은 음역에서 8분음표로 반짝이고 왼손은 2분음표 베이스
 //   낮:   왼손이 쉬지 않고 굴러가는 펼친 화음 위에 노래하는 멜로디
 //   황혼: 3박자 왈츠. 베이스 한 번, 화음 두 번, 길게 끄는 멜로디
@@ -15,7 +15,7 @@ import { kstMinutes, phaseAt, type Phase } from './sky.ts';
 // 'block' = 위 세 음을 함께, 'roll' = 다섯 음을 아래부터 굴려서. 세 번째 값 뒤의 +12는 한 옥타브 위
 type Hit = [number, number | 'block' | 'roll', number, number?];
 type Song = {
-  bpm: number; beats: number; swing: number; bright: number; vol: number; pad: boolean;
+  bpm: number; beats: number; swing: number; bright: number; vol: number;
   hits: Hit[];
   chords: number[][]; // 마디마다 [베이스, 4음]
   melody: [number, number][][]; // 마디마다 [8분음표 위치, 음]
@@ -24,37 +24,37 @@ type Song = {
 const FORM: Song['form'] = ['none', 'full', 'sparse', 'full'];
 const SONGS: Record<Phase, Song> = {
   dawn: {
-    bpm: 50, beats: 8, swing: 0, bright: .8, vol: .9, pad: true, form: FORM,
+    bpm: 50, beats: 8, swing: 0, bright: .8, vol: .9, form: FORM,
     hits: [[0, 'roll', .2]],
     chords: [[41, 48, 53, 57, 64], [40, 48, 55, 60, 64], [38, 45, 53, 57, 60], [34, 41, 50, 57, 60], [45, 48, 53, 57, 64], [46, 53, 57, 62, 65], [43, 50, 53, 58, 62], [36, 43, 53, 55, 60]],
     melody: [[[3, 81], [6, 79]], [[4, 79]], [[2, 77], [6, 81]], [[4, 84]], [[3, 81], [5, 84]], [[4, 82]], [[2, 82], [6, 79]], [[4, 77]]],
   },
   morning: {
-    bpm: 80, beats: 8, swing: 0, bright: 1.15, vol: .95, pad: false, form: FORM,
+    bpm: 80, beats: 8, swing: 0, bright: 1.15, vol: .95, form: FORM,
     hits: [[0, 0, .36], [4, 1, .3], ...[2, 3, 4, 3, 2, 3, 4, 3].map((k, s): Hit => [s, k, s % 2 ? .13 : .17, 12])],
     chords: [[43, 50, 57, 59, 62], [42, 50, 54, 57, 62], [40, 47, 55, 59, 62], [36, 43, 52, 55, 59], [47, 50, 55, 59, 62], [48, 55, 62, 64, 67], [45, 52, 55, 60, 64], [38, 45, 55, 57, 62]],
     melody: [[[0, 83], [4, 81]], [[0, 78]], [[0, 79], [4, 78]], [[0, 76]], [[0, 83], [4, 86]], [[0, 84], [4, 83]], [[0, 81], [4, 79]], [[0, 79], [6, 78]]],
   },
   day: {
-    bpm: 72, beats: 8, swing: 0, bright: 1, vol: 1, pad: false, form: FORM,
+    bpm: 72, beats: 8, swing: 0, bright: 1, vol: 1, form: FORM,
     hits: [0, 1, 2, 3, 4, 3, 2, 1].map((k, s): Hit => [s, k, s ? .26 - Math.abs(s - 4) * .008 : .42]),
     chords: [[38, 45, 52, 54, 57], [37, 45, 52, 57, 61], [35, 42, 47, 50, 54], [43, 50, 57, 59, 62], [42, 45, 50, 54, 57], [43, 50, 55, 58, 62], [40, 47, 52, 55, 59], [45, 52, 57, 62, 64]],
     melody: [[[0, 78], [4, 76], [6, 74]], [[0, 76], [6, 69]], [[0, 74], [4, 73], [6, 71]], [[0, 74]], [[0, 78], [4, 81], [6, 78]], [[0, 81], [4, 79], [6, 74]], [[0, 76], [2, 78], [4, 79], [6, 78]], [[0, 76], [6, 73]]],
   },
   dusk: {
-    bpm: 58, beats: 6, swing: 0, bright: .9, vol: .95, pad: false, form: FORM,
+    bpm: 58, beats: 6, swing: 0, bright: .9, vol: .95, form: FORM,
     hits: [[0, 0, .4], [2, 'block', .17], [4, 'block', .13]],
     chords: [[39, 46, 51, 55, 62], [36, 43, 51, 55, 58], [44, 51, 55, 60, 63], [46, 53, 58, 63, 65], [43, 46, 51, 55, 58], [44, 51, 56, 59, 63], [41, 48, 51, 56, 60], [46, 53, 56, 60, 65]],
     melody: [[[0, 82]], [[0, 79], [4, 77]], [[0, 75]], [[0, 77], [4, 75]], [[0, 79], [2, 82], [4, 84]], [[0, 83]], [[0, 80], [4, 79]], [[0, 77]]],
   },
   evening: {
-    bpm: 70, beats: 8, swing: .3, bright: .8, vol: .9, pad: false, form: FORM,
+    bpm: 70, beats: 8, swing: .3, bright: .8, vol: .9, form: FORM,
     hits: [[0, 0, .4], [5, 1, .28], [3, 'block', .2], [6, 'block', .15]],
     chords: [[45, 52, 60, 64, 67], [38, 45, 53, 57, 64], [43, 50, 59, 64, 69], [36, 43, 52, 59, 62], [41, 48, 57, 60, 64], [47, 53, 57, 62, 65], [40, 47, 57, 62, 64], [40, 47, 56, 59, 62]],
     melody: [[[1, 76], [3, 72], [4, 74]], [[0, 77], [3, 76]], [[1, 74], [3, 71]], [[0, 72], [4, 71]], [[1, 72], [3, 69], [4, 72]], [[0, 74], [3, 77]], [[1, 76], [4, 74]], [[0, 71], [3, 68]]],
   },
   night: {
-    bpm: 50, beats: 8, swing: 0, bright: .7, vol: .8, pad: false, form: ['none', 'full', 'full', 'sparse'],
+    bpm: 50, beats: 8, swing: 0, bright: .7, vol: .8, form: ['none', 'full', 'full', 'sparse'],
     hits: [[0, 0, .34], [.4, 'block', .14]],
     chords: [[36, 43, 52, 55, 59], [45, 52, 55, 60, 64], [41, 48, 52, 57, 60], [43, 50, 55, 60, 62], [40, 47, 50, 55, 59], [41, 48, 55, 57, 64], [38, 45, 53, 57, 60], [43, 50, 53, 60, 62]],
     melody: [[[4, 76]], [[2, 72], [5, 76]], [[4, 69]], [[4, 74]], [[2, 71], [5, 74]], [[4, 72]], [[2, 74], [5, 69]], [[4, 67]]],
@@ -89,17 +89,6 @@ function play(m: number, t: number, v: number) {
   h.connect(hp).connect(hg).connect(lp); h.start(t); h.stop(t + .1);
 }
 
-// 옅은 현 소리: 화음 위 세 음을 천천히 부풀었다 사라지게 (새벽)
-function pad(notes: number[], t: number, dur: number) {
-  const c = ctx!, lp = c.createBiquadFilter(), g = c.createGain();
-  lp.type = 'lowpass'; lp.frequency.value = 900; lp.connect(g).connect(bus);
-  g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.022 * song.vol, t + dur * .4); g.gain.setTargetAtTime(0, t + dur * .75, dur * .25);
-  for (const m of notes) for (const cents of [-7, 7]) {
-    const o = c.createOscillator(); o.type = 'sawtooth'; o.frequency.value = 440 * 2 ** ((m - 69) / 12); o.detune.value = cents;
-    o.connect(lp); o.start(t); o.stop(t + dur * 2);
-  }
-}
-
 function playBar(t0: number) {
   // 8마디마다 지금 시간대를 보고, 바뀌었으면 새 곡을 처음(반주만)부터
   const k = bar % 8;
@@ -118,7 +107,6 @@ function playBar(t0: number) {
     else if (what === 'roll') ch.forEach((m, i) => play(m + up, t + i * .11, vel * (i ? 1 : 1.6)));
     else play(ch[what] + up, t, vel);
   }
-  if (song.pad) pad(ch.slice(2), t0, song.beats * e);
   if (part === 'full') for (const [s, m] of song.melody[k]) play(m, at(s) + .015, rand(.4, .48));
   if (part === 'sparse') play(song.melody[k][0][1], at(song.melody[k][0][0]) + .03, .36);
   return song.beats * e;
