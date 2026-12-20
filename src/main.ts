@@ -25,7 +25,8 @@ document.getElementById('rate')!.textContent = `(1위안 ${KRW_PER_CNY}원, ${RA
 won.addEventListener('change', () => {
   for (const e of document.querySelectorAll<HTMLElement>('[data-cny]')) e.textContent = money(Number(e.dataset.cny));
 });
-const taiwan = (t: Tea) => FAMILIES.find((f) => f.name === '대만차')!.types.some((i) => i.type === t.type);
+const TAIWAN = new Set(FAMILIES.flatMap((f) => f.types).filter((i) => i.taiwan).map((i) => i.type));
+const taiwan = (t: Tea) => TAIWAN.has(t.type);
 const ship = (s: boolean | null) => (s === null ? '상품 페이지에서 확인' : s ? '가능' : '불가');
 
 console.assert(FAMILIES.flatMap((f) => f.types).length === TEA_TYPES.length, 'guide.ts에 빠진 차 종류가 있다');
@@ -44,7 +45,7 @@ const kinds = families.reduce((n, f) => n + f.types.length, 0);
 const lastChecked = teas.map((t) => t.checked_at).sort().at(-1);
 $('foot-count').textContent = teas.length ? `${kinds}종, 상품 ${teas.length}개. ${lastChecked}에 확인한 정보입니다.` : '아직 등록된 상품이 없습니다.';
 $('home-desc').textContent = families.length
-  ? `티몰 공식 스토어에서 파는 ${families.some((f) => f.name === '대만차') ? '중국차와 대만차' : '중국차'} ${families.flatMap((f) => f.types).length}종을 진열장에 놓았습니다. 마음에 드는 차를 누르면 소개와 100g당 가격이 나옵니다.`
+  ? `티몰 공식 스토어에서 파는 ${teas.some(taiwan) ? '중국차와 대만차' : '중국차'} ${families.flatMap((f) => f.types).length}종을 진열장에 놓았습니다. 마음에 드는 차를 누르면 소개와 100g당 가격이 나옵니다.`
   : '아직 등록된 상품이 없습니다';
 // 종이·막대 질감은 CSS 변수로 넘긴다
 for (const [k, v] of Object.entries({
@@ -56,7 +57,8 @@ $('lantern-l').innerHTML = $('lantern-r').innerHTML = lanternArt;
 $('scroll-l').innerHTML = scrollArt('茶');
 $('scroll-r').innerHTML = scrollArt('香');
 $('cabinet').innerHTML = families.map((f) => `<section class="cubby" style="--n:${f.types.reduce((n, i) => n + artWidth(i), 0)}"><h2>${f.name}</h2><ul>${f.types.map((i) =>
-  `<li><a href="#${i.slug}">${teaArt(i)}<span>${i.type}</span></a></li>`).join('')}</ul></section>`).join('') + teapotArt;
+  `<li><a href="#${i.slug}"${i.taiwan ? ` aria-label="${i.type}, 대만차"` : ''}>${teaArt(i)}<span>${i.type}</span></a></li>`).join('')}</ul></section>`).join('') + teapotArt;
+$('tw-note').hidden = !teas.some(taiwan);
 
 // 차림표 한 줄
 const item = (t: Tea) => {
@@ -110,7 +112,7 @@ const show = () => {
   $('pick').innerHTML = teaArt(cur);
   $('zh').textContent = cur.zh;
   $('name').textContent = cur.type;
-  $('kind').textContent = `${fam.name}, ${cur.hint}`;
+  $('kind').textContent = `${fam.name}${cur.taiwan ? ' (대만차)' : ''}, ${cur.hint}`;
   $('desc').textContent = cur.desc;
   $('fam-title').textContent = `${fam.name}란`;
   $('fam-desc').textContent = fam.desc;

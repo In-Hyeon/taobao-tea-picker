@@ -2,7 +2,8 @@
 // color는 우린 찻물 색의 근사값, slug는 주소 끝(#longjing)에 쓰는 이름.
 import type { TeaType } from './types.ts';
 
-export interface TeaInfo { type: TeaType; zh: string; slug: string; color: string; hint: string; desc: string }
+// taiwan: 대만차. 진열장에서 차통 색을 달리하고, 老字号·非遗는 '해당 없음'으로 보인다
+export interface TeaInfo { type: TeaType; zh: string; slug: string; color: string; hint: string; desc: string; taiwan?: true }
 export interface Family { name: string; desc: string; types: TeaInfo[] }
 
 export const FAMILIES: Family[] = [
@@ -66,6 +67,18 @@ export const FAMILIES: Family[] = [
         desc: '푸젠성 장핑의 우롱차. 찻잎을 종이로 싸서 네모난 작은 덩이로 눌러 만들고, 난초 같은 꽃향과 부드러운 맛이 난다.' },
       { type: '무이육계', zh: '武夷肉桂', slug: 'rougui', color: '#a8581e', hint: '계피 같은 맵싸한 향',
         desc: '푸젠성 우이산의 바위 차(암차). 육계 품종으로 만들고, 이름처럼 계피를 닮은 맵싸한 향과 구운 향이 난다.' },
+      { taiwan: true, type: '동정우롱', zh: '冻顶乌龙', slug: 'dongding', color: '#d4a83e', hint: '둥근 잎, 은은한 구운 향',
+        desc: '대만 난터우현 루구 일대의 우롱차. 공처럼 둥글게 말았고, 가볍게 구워 꽃향 위로 은은한 구운 향과 단맛이 난다.' },
+      { taiwan: true, type: '아리산 고산차', zh: '阿里山高山茶', slug: 'alishan', color: '#d9cf6a', hint: '맑은 꽃향, 부드러운 맛',
+        desc: '대만 자이현 아리산처럼 해발 1000m가 넘는 높은 산에서 나는 우롱차. 발효와 굽기를 가볍게 해 맑은 꽃향과 부드럽고 단 맛이 난다. 리산 등 다른 고산차도 함께 묶었다.' },
+      { taiwan: true, type: '동방미인', zh: '东方美人', slug: 'dongfang', color: '#c47a2a', hint: '꿀·익은 과일 향',
+        desc: '대만 신주·먀오리 일대의 우롱차. 작은 매미충이 빨아 먹은 찻잎으로 만들어 꿀과 익은 과일 같은 향이 난다. 발효를 많이 해 찻물이 호박색이다. 백호우롱이라고도 한다.' },
+      { taiwan: true, type: '금선 우롱', zh: '金萱乌龙', slug: 'jinxuan', color: '#dccb64', hint: '우유 같은 부드러운 향',
+        desc: '대만에서 개량한 금선(대차12호) 품종으로 만든 우롱차. 은은한 우유 같은 향과 부드러운 맛이 난다.' },
+      { taiwan: true, type: '문산포종', zh: '文山包种', slug: 'baozhong', color: '#d6d888', hint: '가볍게 발효한 맑은 꽃향',
+        desc: '대만 신베이시 핑린 일대의 우롱차. 우롱차 가운데 발효가 가벼운 편이고, 잎을 둥글게 말지 않고 길게 꼬아 만든다. 녹차에 가까운 맑은 꽃향이 난다.' },
+      { taiwan: true, type: '홍우롱', zh: '红乌龙', slug: 'hongwulong', color: '#a5461c', hint: '홍차처럼 발효한 우롱차',
+        desc: '대만 타이둥 일대에서 2000년대에 만들기 시작한 우롱차. 홍차에 가깝게 많이 발효해 찻물이 붉고, 과일·꿀 같은 단 향이 난다.' },
     ],
   },
   {
@@ -80,6 +93,8 @@ export const FAMILIES: Family[] = [
         desc: '정산소종 산지에서 싹만 따서 만든 홍차. 연기 향 없이 꿀·고구마 같은 단 향이 난다. 2000년대에 처음 나왔다.' },
       { type: '전홍', zh: '滇红', slug: 'dianhong', color: '#b5501e', hint: '금빛 싹, 진하고 단 맛',
         desc: '윈난성의 홍차. 잎이 큰 대엽종으로 만들어 금빛 솜털 싹이 많고, 맛이 진하며 꿀 같은 단 향이 난다.' },
+      { taiwan: true, type: '일월담 홍차', zh: '日月潭红茶', slug: 'sunmoonlake', color: '#9a3418', hint: '진한 아삼, 계피·박하 향 홍옥',
+        desc: '대만 난터우현 르웨탄(일월담) 호수 일대의 홍차. 아삼 품종(대차8호)은 진하고 묵직하며, 홍옥 품종(대차18호)은 계피·박하 같은 향이 난다.' },
     ],
   },
   {
@@ -102,26 +117,6 @@ export const FAMILIES: Family[] = [
         desc: '찻잎을 쌓아 빠르게 발효시킨 보이차. 찻물이 검붉고 맛이 진하고 부드럽다. 새 차는 묵은 냄새가 날 수 있다.' },
       { type: '소청감', zh: '小青柑', slug: 'xiaoqinggan', color: '#5a2410', hint: '귤 속 숙차, 귤껍질 향',
         desc: '광둥성 신후이의 덜 익은 작은 귤 속을 파내고 보이차 숙차를 채워 말린 차. 숙차의 부드러운 맛에 귤껍질의 상큼한 향이 더해진다. 귤째 우린다.' },
-    ],
-  },
-  {
-    name: '대만차',
-    desc: '대만차는 대만에서 나는 차. 둥글게 만 우롱차가 많고, 맑은 꽃향부터 구운 향과 꿀 향까지 폭이 넓다.',
-    types: [
-      { type: '동정우롱', zh: '冻顶乌龙', slug: 'dongding', color: '#d4a83e', hint: '둥근 잎, 은은한 구운 향',
-        desc: '대만 난터우현 루구 일대의 우롱차. 공처럼 둥글게 말았고, 가볍게 구워 꽃향 위로 은은한 구운 향과 단맛이 난다.' },
-      { type: '아리산 고산차', zh: '阿里山高山茶', slug: 'alishan', color: '#d9cf6a', hint: '맑은 꽃향, 부드러운 맛',
-        desc: '대만 자이현 아리산처럼 해발 1000m가 넘는 높은 산에서 나는 우롱차. 발효와 굽기를 가볍게 해 맑은 꽃향과 부드럽고 단 맛이 난다. 리산 등 다른 고산차도 함께 묶었다.' },
-      { type: '동방미인', zh: '东方美人', slug: 'dongfang', color: '#c47a2a', hint: '꿀·익은 과일 향',
-        desc: '대만 신주·먀오리 일대의 우롱차. 작은 매미충이 빨아 먹은 찻잎으로 만들어 꿀과 익은 과일 같은 향이 난다. 발효를 많이 해 찻물이 호박색이다. 백호우롱이라고도 한다.' },
-      { type: '금선 우롱', zh: '金萱乌龙', slug: 'jinxuan', color: '#dccb64', hint: '우유 같은 부드러운 향',
-        desc: '대만에서 개량한 금선(대차12호) 품종으로 만든 우롱차. 은은한 우유 같은 향과 부드러운 맛이 난다.' },
-      { type: '문산포종', zh: '文山包种', slug: 'baozhong', color: '#d6d888', hint: '가볍게 발효한 맑은 꽃향',
-        desc: '대만 신베이시 핑린 일대의 우롱차. 우롱차 가운데 발효가 가벼운 편이고, 잎을 둥글게 말지 않고 길게 꼬아 만든다. 녹차에 가까운 맑은 꽃향이 난다.' },
-      { type: '홍우롱', zh: '红乌龙', slug: 'hongwulong', color: '#a5461c', hint: '홍차처럼 발효한 우롱차',
-        desc: '대만 타이둥 일대에서 2000년대에 만들기 시작한 우롱차. 홍차에 가깝게 많이 발효해 찻물이 붉고, 과일·꿀 같은 단 향이 난다.' },
-      { type: '일월담 홍차', zh: '日月潭红茶', slug: 'sunmoonlake', color: '#9a3418', hint: '진한 아삼, 계피·박하 향 홍옥',
-        desc: '대만 난터우현 르웨탄(일월담) 호수 일대의 홍차. 아삼 품종(대차8호)은 진하고 묵직하며, 홍옥 품종(대차18호)은 계피·박하 같은 향이 난다.' },
     ],
   },
 ];

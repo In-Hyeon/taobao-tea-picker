@@ -2,7 +2,7 @@
 // 재질(주석, 원통 그늘, 포장지)의 그라데이션은 index.html 맨 위 <defs>에 있다
 import type { TeaInfo } from './guide.ts';
 
-// 병차(둥근 떡 모양으로 눌러 종이에 싼 차)와 벽돌차. 나머지는 주석 차통
+// 병차(둥근 떡 모양으로 눌러 종이에 싼 차)와 벽돌차. 나머지는 주석 차통, 대만차는 청자색 칠 차통
 const CAKE = new Set(['sheng', 'shou']); // 푸딩 백차는 세 상품 모두 잎차라 차통으로
 const BRICK = new Set(['anhua']);
 
@@ -14,14 +14,14 @@ const label = (i: TeaInfo, x: number, y: number, w: number, h: number) => `
   <rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#efe7d4"/>
   <rect x="${x}" y="${y}" width="${w}" height="7" fill="${i.color}"/>
   <rect x="${x + 2.5}" y="${y + 9.5}" width="${w - 5}" height="${h - 12}" fill="none" stroke="#8c7a5c" stroke-width=".6"/>
-  ${vtext(x + w / 2, y + 7 + (h - 19) / 2, i.zh.length > 3 ? 11.5 : 13, '#2a2420', i.zh)}
+  ${vtext(x + w / 2, y + 7 + (h - 19) / 2, i.zh.length > 4 ? 9.6 : i.zh.length > 3 ? 11.5 : 13, '#2a2420', i.zh)}
   <rect x="${x + w / 2 - 3}" y="${y + h - 11}" width="6" height="6" fill="#a4372a"/>`;
 
 const tin = (i: TeaInfo) => `<svg viewBox="0 0 64 108" width="64" height="108" aria-hidden="true">
   <ellipse cx="32" cy="104.5" rx="30" ry="3.5" fill="#000" opacity=".5"/>
-  <rect x="4" y="18" width="56" height="86" rx="2.5" fill="url(#pewter)"/>
+  <rect x="4" y="18" width="56" height="86" rx="2.5" fill="url(#${i.taiwan ? 'celadon' : 'pewter'})"/>
   <rect x="4" y="99" width="56" height="5" rx="2" fill="#000" opacity=".22"/>
-  <rect x="3" y="5" width="58" height="15" rx="3" fill="url(#pewter)"/>
+  <rect x="3" y="5" width="58" height="15" rx="3" fill="url(#${i.taiwan ? 'celadon' : 'pewter'})"/>
   <rect x="3" y="5" width="58" height="1.5" rx=".75" fill="#fff" opacity=".55"/>
   <rect x="3" y="18.5" width="58" height="2.5" fill="#000" opacity=".35"/>
   ${label(i, 16, 30, 32, 64)}
