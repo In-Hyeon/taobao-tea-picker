@@ -3,8 +3,8 @@
 import type { TeaInfo } from './guide.ts';
 
 // 병차(둥근 떡 모양으로 눌러 종이에 싼 차)와 벽돌차. 나머지는 주석 차통, 대만차는 청자색 칠 차통
-const CAKE = new Set(['sheng', 'shou']); // 푸딩 백차는 세 상품 모두 잎차라 차통으로
-const BRICK = new Set(['anhua']);
+const CAKE = new Set(['sheng', 'shou', 'laobai', 'yueguang']); // 푸딩 백차는 세 상품 모두 잎차라 차통으로
+const BRICK = new Set(['anhua', 'fuzhuan', 'zangcha']);
 
 const vtext = (x: number, y: number, size: number, fill: string, s: string) =>
   `<text x="${x}" y="${y}" writing-mode="vertical-rl" text-anchor="middle" dominant-baseline="central" font-family="Noto Serif SC, serif" font-weight="700" font-size="${size}" letter-spacing="1" fill="${fill}">${s}</text>`;
