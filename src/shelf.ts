@@ -124,7 +124,7 @@ const CUP = (x: number, tea: string) => `
     <path d="M${x + 8} 86 C${x + 9} 91 ${x + 6} 95 ${x + 3} 97" fill="none" stroke="#fffaf0" stroke-width="1.2" opacity=".5" stroke-linecap="round"/>
   </g>`;
 const STEAM = (x: number, y: number, h: number, delays: number[]) => delays.map((d, k) => {
-  const w = k % 2 ? -7 : 7;
+  const w = k % 2 ? -10 : 10;
   return `<path style="animation-delay:${d}s" d="M${x} ${y} C${x - w} ${y - h * .25} ${x + w} ${y - h * .45} ${x} ${y - h * .65} C${x - w * .8} ${y - h * .8} ${x + w * .5} ${y - h * .9} ${x} ${y - h}"/>`;
 }).join('');
 export const teapotArt = `<svg class="teaset" viewBox="0 0 220 124" aria-hidden="true">
@@ -152,9 +152,9 @@ export const teapotArt = `<svg class="teaset" viewBox="0 0 220 124" aria-hidden=
   <path d="M38 60 C20 52 8 64 10 76 C12 88 24 92 34 87" fill="none" stroke="#3a1a11" stroke-width="6.4" stroke-linecap="round"/>
   <path d="M32 57.4 C19.5 54.6 12 65 13.4 75.6" fill="none" stroke="#c48a6a" stroke-width=".9" opacity=".4" stroke-linecap="round"/>
   <rect x="52" y="95" width="28" height="5" rx="2" fill="#2a120b"/>
-  <path d="M99 72 C108 72 114 68 118 62 L121.5 58.5 C123 57.4 125.2 58.6 124.8 60.4 C122 69 115 84 100 90 Z" fill="url(#tp-spout)"/>
-  <path d="M103 73.6 C109.6 73.4 114.6 69.6 118.4 63.4" fill="none" stroke="#f0c39f" stroke-width=".9" opacity=".45" stroke-linecap="round"/>
-  <ellipse cx="123.3" cy="59.5" rx="2.4" ry="1.15" transform="rotate(50 123.3 59.5)" fill="#1a0905"/>
+  <path d="M97.5 64.5 C105.5 65.5 110.5 62.5 114.5 57.6 C116.6 55 119.4 53.4 123.4 53.8 L124.8 56.9 C121.8 56.9 119.8 58.4 118.7 61 C115.2 70 110 79.5 101.2 84.6 Z" fill="url(#tp-spout)"/>
+  <path d="M101 66.6 C107 66.8 111.4 63.8 114.8 59.4" fill="none" stroke="#f0c39f" stroke-width=".9" opacity=".45" stroke-linecap="round"/>
+  <ellipse cx="124.1" cy="55.3" rx="1.7" ry=".9" transform="rotate(72 124.1 55.3)" fill="#1a0905"/>
   <path d="M66 50 C88 50 102 60 102 76 C102 90 88 98 66 98 C44 98 30 90 30 76 C30 60 44 50 66 50 Z" fill="url(#tp-clay)"/>
   <rect x="26" y="46" width="80" height="54" filter="url(#tp-speck)" clip-path="url(#tp-body)" opacity=".3"/>
   <g clip-path="url(#tp-body)">
@@ -174,7 +174,7 @@ export const teapotArt = `<svg class="teaset" viewBox="0 0 220 124" aria-hidden=
   <ellipse cx="64.7" cy="33.5" rx="1.4" ry=".9" fill="#fff" opacity=".45"/>
   ${CUP(156, '#b7802f')}${CUP(190, '#a8722a')}
   <!-- 김 -->
-  <g class="steam" filter="url(#tp-blur)">${STEAM(123, 56, 42, [0, -3.2])}${STEAM(156, 78, 34, [-1.4, -4.6])}${STEAM(190, 78, 30, [-2.6, -5.8])}</g>
+  <g class="steam" filter="url(#tp-blur)">${STEAM(124.5, 52, 44, [0, -2.1])}${STEAM(156, 78, 36, [-0.9, -3])}${STEAM(190, 78, 32, [-1.7, -3.8])}</g>
 </svg>`;
 
 // 창 양옆 벽에 거는 족자: 비단 테두리, 종이에 큰 글자 하나와 붉은 인장

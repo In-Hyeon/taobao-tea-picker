@@ -268,15 +268,15 @@ footer { display: grid; gap: 8px; max-width: 44em; margin-top: 64px; padding-top
 .cabinet .teaset { position: absolute; bottom: calc(100% + 7px); left: 4%; width: 220px; height: auto; overflow: visible; }
 /* 찻주전자 주둥이와 잔에서 오르는 김: 천천히 피어올라 흩어진다. 줄마다 시작 시점이 달라 끊기지 않는다 */
 .teaset .steam path {
-  fill: none; stroke: #f4e8d2; stroke-width: 2.6; stroke-linecap: round; opacity: 0;
+  fill: none; stroke: #f4e8d2; stroke-width: 3.2; stroke-linecap: round; opacity: 0;
   transform-box: fill-box; transform-origin: 50% 100%;
-  animation: steam 6.4s ease-in-out infinite;
+  animation: steam 4.2s ease-out infinite;
 }
 @keyframes steam {
   0% { opacity: 0; transform: translateY(6px) scale(.7, .8); }
   30% { opacity: .5; }
   65% { opacity: .28; }
-  100% { opacity: 0; transform: translateY(-12px) scale(1.5, 1.1); }
+  100% { opacity: 0; transform: translateY(-18px) scale(2.4, 1.25); }
 }
 @media (prefers-reduced-motion: reduce) { .teaset .steam path { animation: none; opacity: .22; } }
 
