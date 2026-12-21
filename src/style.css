@@ -92,6 +92,8 @@ h1 { font-size: 40px; line-height: 1.2; font-weight: 700; text-wrap: balance; }
 #cards > li { padding: 24px 0; border-bottom: 1px solid var(--line); }
 .line { display: flex; align-items: baseline; gap: 12px; }
 .brand { font: 700 24px/1.3 "Noto Serif SC", serif; }
+/* 브랜드 한자 옆 한국 한자음: 한자를 못 읽는 사람용 읽는 법이라 작고 옅게 */
+.brand .ko { font: 400 15px/1.3 "IBM Plex Sans KR", sans-serif; color: var(--ink2); word-break: keep-all; }
 .dots { flex: 1; min-width: 24px; border-bottom: 2px dotted var(--line); transform: translateY(-6px); }
 .p { font-size: 22px; font-weight: 500; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .p small { font-size: 13px; font-weight: 400; color: var(--ink2); }

@@ -76,7 +76,8 @@ $('tw-note').hidden = !teas.some(taiwan);
 const item = (t: Tea) => {
   const c = (document.getElementById('card-tpl') as HTMLTemplateElement).content.cloneNode(true) as DocumentFragment;
   const q = (s: string) => c.querySelector<HTMLElement>(s)!;
-  q('.brand').textContent = t.brand;
+  q('.brand [lang="zh-CN"]').textContent = t.brand;
+  q('.brand .ko').textContent = t.brand_ko;
   q('.p span').replaceWith(price(pricePer100g(t)));
   q('.shop').textContent = t.shop;
   if (t.tier !== '입문') q('.low').remove();
@@ -160,7 +161,7 @@ addEventListener('hashchange', (e) => {
 
 // 아티팩트의 Markdown 내보내기가 보고 있는 종류와 상관없이 전체 목록을 받게
 addEventListener('claude:export', (e) => (e as CustomEvent).detail.setRows('#cards', teas.map((t) => ({
-  종류: t.type, '100g당 최저가': t.tier === '입문' ? 'O' : '', 브랜드: t.brand, 상점: t.shop, 상품명: t.title_zh, 설명: t.summary_ko,
+  종류: t.type, '100g당 최저가': t.tier === '입문' ? 'O' : '', 브랜드: t.brand, '브랜드(한국어)': t.brand_ko, 상점: t.shop, 상품명: t.title_zh, 설명: t.summary_ko,
   옵션: t.sku, '정가(위안, 할인 전)': t.price_cny, '무게(g)': t.weight_g, '100g당 정가(위안)': Math.round(pricePer100g(t)),
   老字号: taiwan(t) ? '해당 없음' : t.checks.laozihao ? 'O' : '', 非遗: taiwan(t) ? '해당 없음' : t.checks.feiyi ? 'O' : '', 해외배송: ship(t.ships_abroad),
   리뷰수: t.reviews, 판매량: t.sales, 좋은점: t.review_pros, 불만: t.review_cons, 확인일: t.checked_at, 링크: t.url,
