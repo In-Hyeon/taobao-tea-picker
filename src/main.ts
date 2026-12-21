@@ -85,7 +85,7 @@ const item = (t: Tea) => {
   const certs = taiwan(t) ? '老字号·非遗 해당 없음 (대만 브랜드)'
     : [t.checks.laozihao && '老字号 (오래된 상호 인증)', t.checks.feiyi && '非遗 (무형문화유산)'].filter(Boolean).join(', ');
   if (certs) q('.certs').textContent = certs; else q('.certs').remove();
-  q('.spec').replaceChildren('정가 ', price(t.price_cny), `, ${num(t.weight_g)}g`);
+  q('.spec').replaceChildren('평소 가격 ', price(t.price_cny), `, ${num(t.weight_g)}g`);
   q('.sum').textContent = t.summary_ko;
   const a = q('.go') as HTMLAnchorElement;
   if (t.url.startsWith('https://')) a.href = t.url; else a.setAttribute('aria-disabled', 'true');
@@ -134,7 +134,7 @@ const show = () => {
   $('sibs-title').textContent = `같은 ${fam.name}`;
   $('sibs').innerHTML = sibs.map((i) => `<a href="#${i.slug}">${i.type}</a>`).join('');
 
-  $('cmp-title').textContent = `${cur.type} ${rows.length}개, 100g당 정가가 낮은 순`;
+  $('cmp-title').textContent = `${cur.type} ${rows.length}개, 100g당 평소 가격이 낮은 순`;
   $('cards').replaceChildren(...rows.map(item));
 };
 
@@ -162,7 +162,7 @@ addEventListener('hashchange', (e) => {
 // 아티팩트의 Markdown 내보내기가 보고 있는 종류와 상관없이 전체 목록을 받게
 addEventListener('claude:export', (e) => (e as CustomEvent).detail.setRows('#cards', teas.map((t) => ({
   종류: t.type, '100g당 최저가': t.tier === '입문' ? 'O' : '', 브랜드: t.brand, '브랜드(한국어)': t.brand_ko, 상점: t.shop, 상품명: t.title_zh, 설명: t.summary_ko,
-  옵션: t.sku, '정가(위안, 할인 전)': t.price_cny, '무게(g)': t.weight_g, '100g당 정가(위안)': Math.round(pricePer100g(t)),
+  옵션: t.sku, '평소 가격(위안, 할인 전)': t.price_cny, '무게(g)': t.weight_g, '100g당 평소 가격(위안)': Math.round(pricePer100g(t)),
   老字号: taiwan(t) ? '해당 없음' : t.checks.laozihao ? 'O' : '', 非遗: taiwan(t) ? '해당 없음' : t.checks.feiyi ? 'O' : '', 해외배송: ship(t.ships_abroad),
   리뷰수: t.reviews, 판매량: t.sales, 좋은점: t.review_pros, 불만: t.review_cons, 확인일: t.checked_at, 링크: t.url,
 }))));
