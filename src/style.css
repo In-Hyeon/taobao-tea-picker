@@ -388,15 +388,21 @@ body[data-view="tea"] #nav { scrollbar-color: rgb(43 38 34 / .3) transparent; }
 ::-webkit-scrollbar-thumb:hover { background: linear-gradient(90deg, #4a2e1a, #b88a5c 35%, #8a5c37 58%, #4a2e1a) padding-box; }
 @supports not selector(::-webkit-scrollbar) { html { scrollbar-color: #7a4f2d #1f1b17; } }
 
-/* 배경 음악 단추: 화면 오른쪽 위에 늘 떠 있다. 고른 차 화면의 휴대폰에선 위 막대와 겹치지 않게 아래로 */
-.music {
+/* 배경 음악 음량 막대 + 끄기 단추: 화면 오른쪽 위에 늘 떠 있다. 휴대폰에선 제목판·위 막대와 겹치지 않게 아래로 */
+.sound {
   position: fixed; top: max(12px, env(safe-area-inset-top)); right: 12px; z-index: 6;
-  display: grid; place-items: center; width: 40px; height: 40px; padding: 0; border-radius: 50%;
-  border: 1px solid rgb(228 199 141 / .45); background: rgb(36 24 14 / .72); color: #e4c78d; cursor: pointer;
+  display: flex; align-items: center; gap: 4px; padding-left: 14px; border-radius: 21px;
+  border: 1px solid rgb(228 199 141 / .45); background: rgb(36 24 14 / .72); color: #e4c78d;
   -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px);
 }
-.music:hover { background: rgb(36 24 14 / .9); }
-.music:focus-visible { outline: 2px solid #e4c78d; outline-offset: 2px; }
+.sound input { width: 84px; margin: 0; accent-color: #e4c78d; cursor: pointer; }
+.sound:has([aria-pressed="false"]) input { opacity: .45; }
+.music {
+  display: grid; place-items: center; width: 40px; height: 40px; padding: 0; border: 0; border-radius: 50%;
+  background: none; color: inherit; cursor: pointer;
+}
+.music:hover { background: rgb(228 199 141 / .14); }
+.sound :focus-visible { outline: 2px solid #e4c78d; outline-offset: 2px; }
 .music svg { width: 22px; height: 22px; }
 .music[aria-pressed="true"] .mute, .music[aria-pressed="false"] .wave { display: none; }
-@media (max-width: 760px) { [data-view="tea"] .music { top: auto; bottom: max(16px, env(safe-area-inset-bottom)); } }
+@media (max-width: 760px) { .sound { top: auto; bottom: max(16px, env(safe-area-inset-bottom)); } }

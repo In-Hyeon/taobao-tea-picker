@@ -142,12 +142,19 @@ function setup() {
   setInterval(tick, 300);
 }
 
-export function initMusic(btn: HTMLButtonElement) {
+export function initMusic(btn: HTMLButtonElement, vol: HTMLInputElement) {
   let on = localStorage.getItem('music') !== 'off';
+  vol.value = localStorage.getItem('music-vol') ?? '50';
+  // 50(처음 값)이 예전 고정 음량 .14, 100이 그 두 배
+  const level = () => .28 * +vol.value / 100;
+  vol.addEventListener('input', () => {
+    localStorage.setItem('music-vol', vol.value);
+    if (on && ctx?.state === 'running') master.gain.setTargetAtTime(level(), ctx.currentTime, .05);
+  });
   const start = () => {
     if (!on || document.hidden) return;
     if (!ctx) setup();
-    ctx!.resume().then(() => { master.gain.setTargetAtTime(.14, ctx!.currentTime, .8); tick(); }, () => {});
+    ctx!.resume().then(() => { master.gain.setTargetAtTime(level(), ctx!.currentTime, .8); tick(); }, () => {});
   };
   const stop = () => {
     if (!ctx) return;

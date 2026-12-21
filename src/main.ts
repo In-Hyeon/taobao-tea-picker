@@ -58,7 +58,7 @@ $('window').innerHTML = windowArt;
 // 창 하늘을 한국 시간에 맞춘다. 1분마다 다시 섞어 계단 없이 바뀐다
 const paintSky = () => { for (const [k, v] of Object.entries(skyAt(kstMinutes()))) document.documentElement.style.setProperty(k, v); };
 paintSky(); setInterval(paintSky, 60_000);
-initMusic($('music') as HTMLButtonElement);
+initMusic($('music') as HTMLButtonElement, $('volume') as HTMLInputElement);
 $('lantern-l').innerHTML = $('lantern-r').innerHTML = lanternArt;
 $('scroll-l').innerHTML = scrollArt('茶');
 $('scroll-r').innerHTML = scrollArt('香');
