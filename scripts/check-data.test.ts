@@ -3,12 +3,12 @@ import assert from 'node:assert/strict';
 import { validate } from './check-data.ts';
 
 const ok = {
-  id: '1', url: 'https://detail.tmall.com/item.htm?id=1', type: '보이차 숙차', brand: '大益', shop: '大益官方旗舰店',
+  id: '1', url: 'https://detail.tmall.com/item.htm?id=1', type: '보이차 숙차', brand: '大益', brand_ko: '대익', shop: '大益官方旗舰店',
   title_zh: '大益 熟茶', summary_ko: '설명', sku: '357g 饼茶', price_cny: 100, weight_g: 357,
   checks: { tmall: true, flagship: true, laozihao: true, feiyi: true }, ships_abroad: null,
   sales: '已售 1万+', reviews: 1000, review_pros: '좋음', review_cons: '없음', tier: '입문', checked_at: '2026-12-19',
 };
-const pricier = { ...ok, id: '2', brand: '下关沱茶', shop: '下关沱茶旗舰店', price_cny: 300, tier: '고급' };
+const pricier = { ...ok, id: '2', brand: '下关沱茶', brand_ko: '하관타차', shop: '下关沱茶旗舰店', price_cny: 300, tier: '고급' };
 
 const fails = (data: unknown, part: string) =>
   assert.ok(validate(data).some((e) => e.includes(part)), `"${part}" 오류를 기대함: ${JSON.stringify(validate(data))}`);
@@ -28,6 +28,7 @@ fails([{ ...ok, reviews: 10.5 }], 'reviews');
 fails([{ ...ok, ships_abroad: 'yes' }], 'ships_abroad');
 fails([{ ...ok, checked_at: '2026-02-30' }], 'checked_at');
 fails([{ ...ok, summary_ko: '' }], 'summary_ko');
+fails([{ ...ok, brand_ko: '大益' }], 'brand_ko');
 fails([ok, { ...pricier, brand: '大益' }], '브랜드 중복');
 fails([{ ...ok, tier: '고급' }, pricier], 'tier');
 fails([ok, { ...pricier, tier: '입문' }], 'tier');

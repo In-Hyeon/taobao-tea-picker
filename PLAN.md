@@ -244,6 +244,7 @@ TypeScript 코드를 Dart로 다시 짜야 하고, 앱스토어 비용·심사�
   "url": "https://detail.tmall.com/item.htm?id=...",
   "type": "보이차 숙차",
   "brand": "大益",
+  "brand_ko": "대익",
   "shop": "大益官方旗舰店",
   "title_zh": "중국어 상품명 원문",
   "summary_ko": "한국어 설명 한두 문장",
@@ -263,6 +264,7 @@ TypeScript 코드를 Dart로 다시 짜야 하고, 앱스토어 비용·심사�
 
 - `id`: 파일 안에서 중복될 수 없다
 - `type`: 아래 "대상 차 종류" 표의 한국어 이름 중 하나
+- `brand_ko`: `brand`의 한국 한자음, 한글로 (예: 大益 → 대익, 八马 → 팔마). 괄호 안 제조사도 같이 읽는다
 - `sku`: 가격을 적은 옵션 이름 (원문 그대로)
 - `price_cny`: 그 옵션의 기본가 (위안, 숫자)
 - `weight_g`: 그 옵션의 총 무게 (그램, 숫자). 페이지는 `price_cny / weight_g × 100`으로 100g당 가격을 계산한다

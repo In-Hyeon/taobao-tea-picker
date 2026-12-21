@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url';
 import { TEA_TYPES, TIERS, pricePer100g, type Tea } from '../src/types.ts';
 
 const URL_HOSTS = ['taobao.com', 'tmall.com'];
-const STRING_FIELDS = ['id', 'url', 'brand', 'shop', 'title_zh', 'summary_ko', 'sku', 'sales', 'review_pros', 'review_cons', 'checked_at'] as const;
+const STRING_FIELDS = ['id', 'url', 'brand', 'brand_ko', 'shop', 'title_zh', 'summary_ko', 'sku', 'sales', 'review_pros', 'review_cons', 'checked_at'] as const;
 
 const isObj = (v: unknown): v is Record<string, unknown> => typeof v === 'object' && v !== null && !Array.isArray(v);
 
@@ -37,6 +37,7 @@ export function validate(data: unknown): string[] {
 
     if (!(TEA_TYPES as readonly unknown[]).includes(t.type)) at(`type: 대상 차 종류가 아님 (${String(t.type)})`);
     if (!(TIERS as readonly unknown[]).includes(t.tier)) at(`tier: 입문 또는 고급이어야 함`);
+    if (typeof t.brand_ko === 'string' && /\p{Script=Han}/u.test(t.brand_ko)) at('brand_ko: 한자 없이 한글로');
     if (typeof t.shop === 'string' && !t.shop.includes('旗舰')) at('shop: 상점명에 旗舰(店)이 없음');
 
     for (const f of ['price_cny', 'weight_g'] as const)

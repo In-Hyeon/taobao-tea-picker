@@ -23,6 +23,7 @@ export interface Tea {
   url: string;
   type: TeaType;
   brand: string;
+  brand_ko: string; // 브랜드의 한국 한자음 (예: 大益 → 대익)
   shop: string;
   title_zh: string;
   summary_ko: string;
